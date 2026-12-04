@@ -17,5 +17,6 @@
   {"id":"D16","text":"The shared folder is unavailable on the old team. My only request is a new team drive.","queue":null,"citation":null},
   {"id":"D17","text":"Both printers are showing offline during this shift.","queue":"Print Support","citation":"RB-PRINT"},
   {"id":"D18","text":"Meeting invites are showing up twice after lunch.","queue":"Collaboration","citation":"RB-CAL"},
-  {"id":"D19","text":"The room display had no signal last week. This morning the projector flickers at every start.","queue":"Room Technology","citation":"RB-ROOM"}
+  {"id":"D19","text":"The room display had no signal last week. This morning the projector flickers at every start.","queue":"Room Technology","citation":"RB-ROOM"},
+  {"id":"D20","text":"The team drive has been unavailable since yesterday and is still unavailable this morning.","queue":"Collaboration","citation":"RB-FILE"}
 ]

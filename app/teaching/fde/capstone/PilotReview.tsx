@@ -4,6 +4,7 @@ import { useState } from "react";
 import s from "../course.module.css";
 import c from "./capstone.module.css";
 
+const precisionFloor = 0.9;
 const bands = [
   { minimum: 90, correct: 19, wrong: 1 },
   { minimum: 80, correct: 16, wrong: 3 },
@@ -35,6 +36,12 @@ export default function PilotReview() {
   const precision = correct / proposed;
   const coverage = proposed / eligible;
   const [low, high] = precisionInterval(correct, proposed);
+  let intervalReading = "includes 90%. Population precision could fall on either side of the floor.";
+  if (high < precisionFloor) {
+    intervalReading = "lies entirely below 90%. Under the sampling assumptions, the evidence favors a population precision below the floor.";
+  } else if (low > precisionFloor) {
+    intervalReading = "lies entirely above 90%. Under the sampling assumptions, the evidence favors a population precision above the floor.";
+  }
   const weeklyMinutes = (500 / eligible) * (correct - 4 * wrong - proposed / 6);
 
   return (
@@ -67,11 +74,14 @@ export default function PilotReview() {
           · {wrong} wrong · {eligible - proposed} abstentions
         </p>
         <p>
-          Precision {correct}/{proposed} = {percent(precision)} ({precision >= 0.9 ? "meets" : "misses"} 90%).
-          Coverage {proposed}/{eligible} = {percent(coverage)} ({coverage >= 0.5 ? "meets" : "misses"} 50%).
+          The precision point estimate is {correct}/{proposed} = {percent(precision)},{" "}
+          {precision < precisionFloor ? "below" : "at or above"} the 90% target.
+          Observed coverage is {proposed}/{eligible} = {percent(coverage)},{" "}
+          {coverage < 0.5 ? "below" : "at or above"} the 50% target.
         </p>
         <p>
-          The approximate 95% Wilson interval for precision is {percent(low)}–{percent(high)}.
+          The approximate 95% Wilson interval for population precision is{" "}
+          {percent(low)}–{percent(high)} and {intervalReading}
         </p>
         <p>
           The model projects <strong>{signedMinutes(weeklyMinutes)} minutes</strong> saved weekly{" "}
@@ -105,10 +115,11 @@ export default function PilotReview() {
       </details>
       <h3>Decide what happens next</h3>
       <p>
-        None of these settings clears both proposed live gates on the development
-        set. At 80, correcting one of the four errors would move precision from
-        35/39 to 36/39. At 90, the high precision rests on just 20 suggestions.
-        Both are reasonable candidates for another study.
+        At 80, one additional supported suggestion among the same 39 would move
+        the point estimate from 35/39 to 36/39, crossing 90%. At 90, the higher
+        estimate rests on just 20 suggestions. Either threshold merits a fresh
+        study. Choose the one that addresses the desk’s most consequential
+        uncertainty, then explain what result would change your recommendation.
       </p>
       <p>
         <strong>Wait</strong> if access, staffing or the labeling rule is
@@ -121,8 +132,10 @@ export default function PilotReview() {
       <p>
         <strong>Supervised live</strong> means operators can see suggestions
         before deciding. First test the frozen policy on fresh representative
-        tickets with independent labels. Check both point gates, interval
-        width, access and fallback. If the sample is too small, collect more.
+        tickets with independent labels. Compare the observed precision and
+        coverage with the agreed targets. Inspect the precision interval to see
+        which population rates remain plausible, then check access and fallback.
+        Collect more cases if uncertainty would change the decision.
         Agree on exposure and rollback with the desk lead. If you tune after
         reading those results, use another untouched set for confirmation.
       </p>

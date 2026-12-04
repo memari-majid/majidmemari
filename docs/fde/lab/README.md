@@ -16,11 +16,11 @@ python3 -B lab.py evaluate --policy baseline --split dev --errors
 python3 -B -m unittest discover -s tests -v
 ```
 
-The starter suggests **Print Support** and cites **RB-PRINT**. Read that entry in `data/runbooks.json`. A request about ownership gives no evidence of a print fault. On the 19 development tickets, the baseline makes 17 suggestions, nine of them supported. Eight of the 17 tests fail on the untouched starter. Keep the first scorecard for comparison.
+The starter suggests **Print Support** and cites **RB-PRINT**. Read that entry in `data/runbooks.json`. A request about ownership gives no evidence of a print fault. On the 20 development tickets, the baseline makes 18 suggestions, ten of them supported. Eight of the 18 tests fail on the untouched starter. Keep the first scorecard for comparison.
 
 ## 2. Decide what evidence the analyst needs
 
-Examine the runbook scopes and a few labeled rows in `data/dev.json`. A row with two null fields belongs in manual review. Ask what the analyst would need to distinguish an incident from a reservation, a request for new storage, or a description of a past fault. Look for cases where similar words imply different actions.
+Examine the runbook scopes and a few labeled rows in `data/dev.json`. A row with two null fields belongs in manual review. Ask what the analyst would need to distinguish an incident from a reservation, a request for new storage, or a description of a past fault. Compare a closed incident with a fault that began earlier and persists today. What evidence tells the analyst whether to act now?
 
 Before editing, write a rule in ordinary language and name one approach you considered. Which real fault might your preferred approach miss? Which unsupported suggestion would it prevent? For the exercise, use the following gates on the supplied development and held-out sets.
 

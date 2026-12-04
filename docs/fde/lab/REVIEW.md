@@ -12,7 +12,7 @@ python3 -B lab.py evaluate --policy reference --split holdout --errors --require
 python3 -B -m unittest discover -s tests -v
 ```
 
-The baseline misses the gates on both splits. The reference passes both gates and all 17 tests. To score your own frozen implementation, run this sibling-directory command from the review-kit folder. It executes the learner’s code with the independent case file.
+The baseline misses the gates on both splits. The reference passes both gates and all 18 tests. To score your own frozen implementation, run this sibling-directory command from the review-kit folder. It executes the learner’s code with the independent case file.
 
 ```sh
 python3 -B ../fde-service-desk/lab.py evaluate --policy starter --cases data/holdout.json --require-pass
@@ -20,19 +20,19 @@ python3 -B ../fde-service-desk/lab.py evaluate --policy starter --cases data/hol
 
 | Performance | Baseline dev | Reference dev | Baseline holdout | Reference holdout |
 |---|---:|---:|---:|---:|
-| Decision accuracy | 11/19 | 18/19 | 13/22 | 21/22 |
-| Suggestion precision | 9/17 | 8/8 | 10/19 | 9/9 |
-| In-scope recall | 9/9 | 8/9 | 10/10 | 9/10 |
+| Decision accuracy | 12/20 | 19/20 | 13/22 | 21/22 |
+| Suggestion precision | 10/18 | 9/9 | 10/19 | 9/9 |
+| In-scope recall | 10/10 | 9/10 | 10/10 | 9/10 |
 | Required abstentions | 2/10 | 10/10 | 3/12 | 12/12 |
-| Approved citations | 17/17 | 8/8 | 19/19 | 9/9 |
-| Valid outputs | 19/19 | 19/19 | 22/22 | 22/22 |
-| Coverage | 17/19 | 8/19 | 19/22 | 9/22 |
+| Approved citations | 18/18 | 9/9 | 19/19 | 9/9 |
+| Valid outputs | 20/20 | 20/20 | 22/22 | 22/22 |
+| Coverage | 18/20 | 9/20 | 19/22 | 9/22 |
 
 ## What changed a decision
 
 Read `reference/assistant.py` alongside `data/runbooks.json`. This implementation considers candidate fault evidence within clauses, uses a short list of resolved and historical phrases, and checks the runbook’s structured `excluded_intents` against the request. The runbook owner maintains these examples alongside the prose scope. Subject and symptom phrases come from that same entry. An unclear issue or multiple qualifying runbooks sends the case to a person.
 
-In development case D13, “no longer flickers” describes a resolved fault. The baseline suggests Room Technology because it sees “projector.” In D19, the ticket also mentions an old fault, but a separate clause identifies a projector that flickers this morning. Rejecting every ticket that mentions history would lose this suggestion. Cases D15 and D16 use plausible fault vocabulary inside reservation and new-storage requests.
+In development case D13, “no longer flickers” describes a resolved fault. The baseline suggests Room Technology because it sees “projector.” In D19, the ticket also mentions an old fault, but a separate clause identifies a projector that flickers this morning. In D20 the team drive became unavailable yesterday and remains unavailable today. Its start date and its present status both belong to the same fault. Cases D15 and D16 use plausible fault vocabulary inside reservation and new-storage requests.
 
 On the holdout, the reference avoids nine unsupported suggestions and misses one routable ticket the baseline handled. H08 describes a folder that stopped mirroring edits, a paraphrase missing from the symptom vocabulary. The reference sends it to an analyst. Real ticket prevalence, handling times, reviewer agreement and impact are unmeasured.
 

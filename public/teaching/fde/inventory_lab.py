@@ -52,13 +52,19 @@ def apply_event(db, event):
 
 def main(handler, reconcile_sql=RECONCILE):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--through", type=int, choices=range(1, 11), default=10,
-                        help="stop after this many arrivals")
+    stream = parser.add_mutually_exclusive_group()
+    stream.add_argument("--through", type=int, choices=range(1, len(EVENTS) + 1),
+                        default=len(EVENTS), help="stop after this many original arrivals")
+    stream.add_argument("--reused-revision", action="store_true",
+                        help="keep all ten arrivals and append W3B for A revision 3")
     parser.add_argument("--db", default=":memory:", help="optional local SQLite file to replay across runs")
     args = parser.parse_args()
+    arrivals = EVENTS[:args.through]
+    if args.reused_revision:
+        arrivals.append(("WH", "W3B", "A", 3, 14))
     with closing(sqlite3.connect(args.db)) as db:
         db.executescript(SCHEMA)
-        for event in EVENTS[:args.through]:
+        for event in arrivals:
             with db:
                 db.execute("BEGIN IMMEDIATE")
                 outcome = handler(db, event)

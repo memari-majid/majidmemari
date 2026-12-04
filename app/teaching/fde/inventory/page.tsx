@@ -91,9 +91,20 @@ export default function InventoryLab() {
       <p>
         Start with a fresh database for each design. Save the outputs of both
         runs. Check that a repeated stream creates no new stock effects or
-        duplicate exception records. Then replace one delivery ID with a new one
-        at the same SKU revision. Document which contract was broken and what
-        evidence survives.
+        duplicate exception records. For the final drill, keep the original W3
+        delivery. The command below replays all ten arrivals and appends W3B as
+        the eleventh. W3B reports the same warehouse, SKU A, revision 3, and 14
+        units as W3. Only the delivery ID differs.
+      </p>
+      <pre tabIndex={0} aria-label="Reused revision drill command">
+        <code>
+          python3 inventory_lab.py --db my-trial.sqlite --reused-revision
+        </code>
+      </pre>
+      <p>
+        Compare receipts, balances, and exceptions before and after W3B. Which
+        contract did the producer break, and what evidence should the operator
+        retain? Repeat the drill to see what happens when W3B itself is retried.
       </p>
       <h2>Write the owner’s decision</h2>
       <p>
@@ -130,7 +141,15 @@ export default function InventoryLab() {
         <p>
           Save the solution beside the starter and run{" "}
           <code>python3 inventory_solution.py --db reference.sqlite</code>{" "}
-          twice. Compare intermediate outputs as well as final state.
+          twice. Then run{" "}
+          <code>
+            python3 inventory_solution.py --db reference.sqlite
+            --reused-revision
+          </code>
+          . W3B is quarantined as a reused revision. The database still holds
+          eight accepted receipts, with A at 12, B at 5, and C at 4. The
+          original W5 exception and the new W3B exception each appear once,
+          including after you run the drill again.
         </p>
         <a href={base + "/inventory_solution.py"} download>
           Download the worked implementation

@@ -47,6 +47,13 @@ class PolicyTests(unittest.TestCase):
         result = self.suggest("Last week the printer had a paper jam. The projector flickers today.", self.books)
         self.assertEqual(("Room Technology", "RB-ROOM"), (result["queue"], result["citation"]))
 
+    def test_fault_started_yesterday_and_continues_today(self):
+        text = "Since yesterday each meeting invitation still arrives twice."
+        result = self.suggest(text, self.books)
+        self.assertTrue(valid_shape(result))
+        self.assertEqual(("suggest", "Collaboration", "RB-CAL"),
+                         (result["decision"], result["queue"], result["citation"]))
+
     def test_ordinary_paraphrases(self):
         for text, source in [("Both printers are showing offline.", "RB-PRINT"),
                              ("Meeting invites are showing up twice.", "RB-CAL")]:

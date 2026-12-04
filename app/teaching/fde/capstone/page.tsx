@@ -123,7 +123,8 @@ export default function Capstone() {
         at 1/3 minute each. That is 48% of 500 tickets. The lead rounds the
         proposed <strong>coverage floor to 50%</strong>, or 250 opportunities
         to assist. These policy choices depend on the desk’s volume, costs and
-        tolerance for errors. Use the unrounded observations when checking a gate.
+        tolerance for errors. Compare unrounded sample estimates with the targets
+        and report uncertainty about the underlying precision separately.
       </p>
       <details>
         <summary>Check the model at 60% coverage</summary>
@@ -162,8 +163,9 @@ export default function Capstone() {
         <summary>Compare two full-credit decision memos</summary>
         <p>
           <strong>Wait.</strong> “At 80, four of 39 suggestions were wrong.
-          Coverage clears half the tickets, but 35/39 falls short of 90% and the
-          interval is wide. The four-minute correction estimate came from our
+          We cover 39/60 tickets. Our point estimate of 35/39 is below 90%,
+          and the 95% interval of 76.4%–95.9% includes 90%. The four-minute
+          correction estimate came from our
           planning exercise. The desk lead will keep manual routing
           until a reviewer has approved access. That reviewer can time corrections
           and independently label fresh cases. Revisit the shadow plan when the
@@ -171,8 +173,9 @@ export default function Capstone() {
         </p>
         <p>
           <strong>Run bounded shadow at 90.</strong> “We would like to learn
-          whether the high-score band holds up. We found 19 supported suggestions
-          out of 20, with a wide interval and just 20/60 coverage. An hour of
+          whether the high-score band holds up. Our 19/20 supported suggestions
+          put the point estimate above 90%, but the 95% interval of 76.4%–99.1%
+          includes rates below that floor. Coverage was just 20/60. An hour of
           weekly oversight may consume much of the benefit. For one approved
           queue over two shifts, the reviewer will label fresh tickets before
           inspecting the frozen assistant’s hidden output. Operators keep routing
