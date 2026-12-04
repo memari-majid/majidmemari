@@ -3,7 +3,7 @@ import Link from "next/link";
 import { NavBar } from "@/app/components/NavBar";
 
 const description =
-  "Explore Majid Memari’s AI teaching, including AI Solution Studio, the AI in Business Analytics field reference, and hands-on workshops.";
+  "Explore Majid Memari’s AI teaching, including Forward Deployed Engineering, AI Solution Studio, the AI in Business Analytics field reference, and hands-on workshops.";
 
 export const metadata: Metadata = {
   title: "Teaching",
@@ -13,6 +13,12 @@ export const metadata: Metadata = {
 };
 
 const teachingLinks = [
+  {
+    id: "fde",
+    title: "Forward Deployed Engineering",
+    summary: "A free course in customer discovery, AI prototyping, evaluation, and pilot delivery, with a Python lab.",
+    href: "/teaching/fde",
+  },
   {
     id: "studio",
     title: "AI Solution Studio",

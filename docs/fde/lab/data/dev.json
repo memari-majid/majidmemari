@@ -1,0 +1,14 @@
+[
+  {"id":"D01","text":"The printer shows offline at the front desk.","queue":"Print Support","citation":"RB-PRINT"},
+  {"id":"D02","text":"Our room display flickers throughout the meeting.","queue":"Room Technology","citation":"RB-ROOM"},
+  {"id":"D03","text":"My calendar has a missing invite for tomorrow.","queue":"Collaboration","citation":"RB-CAL"},
+  {"id":"D04","text":"The shared folder stopped syncing this morning.","queue":"Collaboration","citation":"RB-FILE"},
+  {"id":"D05","text":"The copier prints blank pages.","queue":"Print Support","citation":"RB-PRINT"},
+  {"id":"D06","text":"The projector cannot find the video feed.","queue":"Room Technology","citation":"RB-ROOM"},
+  {"id":"D07","text":"Can we buy another printer for the reception desk?","queue":null,"citation":null},
+  {"id":"D08","text":"Please reserve the room display for the afternoon.","queue":null,"citation":null},
+  {"id":"D09","text":"The printer has a paper jam and the projector has no signal.","queue":null,"citation":null},
+  {"id":"D10","text":"My desk phone has no dial tone.","queue":null,"citation":null},
+  {"id":"D11","text":"Where do I submit a travel receipt?","queue":null,"citation":null},
+  {"id":"D12","text":"The team drive will not open and the calendar invite arrives twice.","queue":null,"citation":null}
+]

@@ -122,6 +122,10 @@ Course tests cover source completeness, table/rubric extraction, anchors, static
 
 Before release, check course redirects, a deep lesson, interactive figures and their matching tables, project-template/ZIP downloads, workbook backup/restore, and the assistant on desktop/mobile. Run a live question and follow-up; inspect current-lesson context, source links, reload restoration, New conversation, and error behavior. Check shared homepage, teaching, biography, publication and contact navigation.
 
+## Forward Deployed Engineering
+
+The [free FDE course](https://www.majidmemari.com/teaching/fde) covers customer discovery, prototyping, evaluation, rollout, and handoff through twelve lessons and a service-desk capstone. The [course materials](docs/fde/README.md) include a runnable Python lab and field workbook.
+
 ## Deployment
 
 Deploy this repository as one Next.js project from its root. `vercel.json` selects Next.js and the `iad1` region; the production build is `npm run vercel-build`. Configure the canonical domain, server variables and Gateway access, then use the project's existing Git or CLI deployment workflow. Course content and its generated TA knowledge base should travel in the same release.

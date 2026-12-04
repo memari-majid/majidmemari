@@ -20,9 +20,12 @@ export function HomePageContent() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
             I design hands-on AI courses, simulations and learning tools for learners, teams and organizations.
           </p>
-          <Link href="/teaching" className={`mt-5 inline-flex min-h-11 items-center gap-2 text-sm ${linkClass}`}>
-            Explore teaching <span aria-hidden="true">→</span>
-          </Link>
+          <div className="flex flex-wrap items-baseline gap-x-6">
+            <Link href="/teaching/fde" className={`mt-5 inline-flex min-h-11 items-center text-sm ${linkClass}`}>Learn Forward Deployed Engineering</Link>
+            <Link href="/teaching" className={`mt-5 inline-flex min-h-11 items-center gap-2 text-sm ${linkClass}`}>
+              Explore teaching <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
         <Image
           src="/majid-memari.png"

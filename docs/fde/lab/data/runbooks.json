@@ -1,0 +1,47 @@
+[
+  {
+    "id": "RB-PRINT",
+    "title": "Print queue and device faults",
+    "status": "approved",
+    "queue": "Print Support",
+    "scope": "Print Support reviews failed office printing, including queued jobs that never print, blank output, paper jams and printers reporting offline. Supply orders go to a different service.",
+    "subjects": ["printer", "print job", "copier"],
+    "symptoms": ["stuck in queue", "blank pages", "paper jam", "shows offline"]
+  },
+  {
+    "id": "RB-ROOM",
+    "title": "Meeting-room display faults",
+    "status": "approved",
+    "queue": "Room Technology",
+    "scope": "Room Technology reviews failed video output on a meeting-room projector or room display. Bookings and equipment purchases belong to other services.",
+    "subjects": ["projector", "room display"],
+    "symptoms": ["no signal", "black screen", "flickers"]
+  },
+  {
+    "id": "RB-CAL",
+    "title": "Calendar delivery and duplication",
+    "status": "approved",
+    "queue": "Collaboration",
+    "scope": "Collaboration reviews missing, late or duplicated meeting invitations. Requests to reserve a room or change a meeting time go to the organizer.",
+    "subjects": ["calendar", "meeting invitation", "meeting invite"],
+    "symptoms": ["arrives twice", "missing invite", "never arrives", "arrives late"]
+  },
+  {
+    "id": "RB-FILE",
+    "title": "Shared-folder availability",
+    "status": "approved",
+    "queue": "Collaboration",
+    "scope": "Collaboration reviews an existing shared folder or team drive that no longer opens or syncs. New storage requests belong to a separate process.",
+    "subjects": ["shared folder", "team drive"],
+    "symptoms": ["will not open", "stopped syncing", "unavailable"]
+  },
+  {
+    "id": "RB-PHONE",
+    "title": "Desk-phone service (retired)",
+    "status": "retired",
+    "queue": "Voice Services",
+    "scope": "This former desk-phone runbook has been withdrawn. The service desk must review these tickets while it awaits a replacement.",
+    "subjects": ["desk phone"],
+    "symptoms": ["no dial tone", "will not ring"]
+  }
+]
