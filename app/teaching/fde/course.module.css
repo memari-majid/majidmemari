@@ -194,3 +194,18 @@
     margin-left: 2.35rem;
   }
 }
+
+.links a,
+.pager a,
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.article summary {
+  padding-block: 0.6rem;
+}
+.article pre:focus-visible {
+  outline: 3px solid #08646c;
+  outline-offset: 2px;
+}

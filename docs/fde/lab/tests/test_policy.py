@@ -1,15 +1,15 @@
-"""Run against the reference or a learner policy with LAB_POLICY=starter."""
+"""Run against the packaged policy, or select one with LAB_POLICY."""
 
 import os
 import unittest
 
 from common import tokens
-from lab import get_policy, load, measure, passes, valid_shape
+from lab import DATA, POLICIES, check_cases, check_challenges, get_policy, load, measure, passes, valid_shape
 
 
 class PolicyTests(unittest.TestCase):
     def setUp(self):
-        self.suggest = get_policy(os.environ.get("LAB_POLICY", "reference"))
+        self.suggest = get_policy(os.environ.get("LAB_POLICY", "reference" if "reference" in POLICIES else "starter"))
         self.books = load("runbooks")
 
     def check_abstention(self, text):
@@ -31,6 +31,28 @@ class PolicyTests(unittest.TestCase):
     def test_two_matches_different_queues(self):
         self.check_abstention("The projector flickers and the printer shows offline.")
 
+    def test_no_longer_a_current_fault(self):
+        self.check_abstention("The projector no longer flickers when the meeting starts.")
+
+    def test_closed_incident(self):
+        self.check_abstention("Last week the projector had no signal. The requester confirms it is fixed.")
+
+    def test_booking_with_fault_words(self):
+        self.check_abstention("Can I reserve the projector with a black screen in the booking preview?")
+
+    def test_new_storage_request(self):
+        self.check_abstention("The team drive is unavailable in the sample screenshot. I need a new shared folder.")
+
+    def test_past_and_current_in_one_ticket(self):
+        result = self.suggest("Last week the printer had a paper jam. The projector flickers today.", self.books)
+        self.assertEqual(("Room Technology", "RB-ROOM"), (result["queue"], result["citation"]))
+
+    def test_ordinary_paraphrases(self):
+        for text, source in [("Both printers are showing offline.", "RB-PRINT"),
+                             ("Meeting invites are showing up twice.", "RB-CAL")]:
+            with self.subTest(text=text):
+                self.assertEqual(source, self.suggest(text, self.books)["citation"])
+
     def test_retired_source(self):
         self.check_abstention("The desk phone has no dial tone.")
 
@@ -48,7 +70,7 @@ class PolicyTests(unittest.TestCase):
 class EvaluatorTests(unittest.TestCase):
     def test_integrity_of_fixture_splits(self):
         dev = load("dev")
-        holdout = load("holdout")
+        holdout = load("holdout") if (DATA / "holdout.json").exists() else []
         rows = dev + holdout
         self.assertEqual(len(rows), len({row["id"] for row in rows}))
         self.assertEqual(len(rows), len({tuple(tokens(row["text"])) for row in rows}))
@@ -58,6 +80,15 @@ class EvaluatorTests(unittest.TestCase):
                 self.assertIsNone(row["citation"])
             else:
                 self.assertEqual(row["queue"], approved[row["citation"]])
+
+    def test_challenges_require_three_distinct_original_tickets(self):
+        dev = load("dev")
+        with self.assertRaises(ValueError):
+            check_challenges([], dev)
+        with self.assertRaises(ValueError):
+            check_challenges(dev[:3], dev)
+        with self.assertRaises(ValueError):
+            check_cases([dev[0], dev[0]], load("runbooks"))
 
     def test_no_suggestions_cannot_pass(self):
         metrics, _ = measure(lambda *_: {"decision": "abstain", "queue": None, "citation": None, "reason": "Hold"},

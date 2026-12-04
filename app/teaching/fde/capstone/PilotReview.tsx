@@ -2,62 +2,130 @@
 
 import { useState } from "react";
 import s from "../course.module.css";
+import c from "./capstone.module.css";
 
-// Fixed synthetic review set. Confidence is a model score, not a calibrated probability.
 const bands = [
-  { min: 90, correct: 19, wrong: 1 },
-  { min: 80, correct: 16, wrong: 3 },
-  { min: 70, correct: 13, wrong: 8 },
+  { minimum: 90, correct: 19, wrong: 1 },
+  { minimum: 80, correct: 16, wrong: 3 },
+  { minimum: 70, correct: 13, wrong: 8 },
 ];
+
+function precisionInterval(correct: number, proposed: number) {
+  const p = correct / proposed;
+  const z = 1.96;
+  const denominator = 1 + z ** 2 / proposed;
+  const center = (p + z ** 2 / (2 * proposed)) / denominator;
+  const radius =
+    (z / denominator) *
+    Math.sqrt((p * (1 - p)) / proposed + z ** 2 / (4 * proposed ** 2));
+  return [center - radius, center + radius];
+}
+
+const percent = (value: number) => (value * 100).toFixed(1) + "%";
+const signedMinutes = (minutes: number) =>
+  (minutes < 0 ? "−" : "+") + Math.round(Math.abs(minutes));
+
 export default function PilotReview() {
   const [threshold, setThreshold] = useState(80);
-  const selected = bands.filter((band) => band.min >= threshold);
-  const correct = selected.reduce((sum, b) => sum + b.correct, 0);
-  const wrong = selected.reduce((sum, b) => sum + b.wrong, 0);
+  const selected = bands.filter((band) => band.minimum >= threshold);
+  const correct = selected.reduce((sum, band) => sum + band.correct, 0);
+  const wrong = selected.reduce((sum, band) => sum + band.wrong, 0);
   const proposed = correct + wrong;
+  const eligible = bands.reduce((sum, band) => sum + band.correct + band.wrong, 0);
+  const precision = correct / proposed;
+  const coverage = proposed / eligible;
+  const [low, high] = precisionInterval(correct, proposed);
+  const weeklyMinutes = (500 / eligible) * (correct - 4 * wrong - proposed / 6);
+
   return (
-    <section className={s.panel}>
-      <h2>Try the pilot decision</h2>
+    <section className={s.panel} aria-labelledby="threshold-heading">
+      <h2 id="threshold-heading">Choose a threshold to investigate</h2>
       <p>
-        On a separate fictional review set of 60 tickets, a higher threshold
-        sends more cases straight to the human reviewer. The draft pilot gate
-        requires at least 90% correct among suggestions and suggestions on at
-        least half of the tickets.
+        This development set represents 60 fictional tickets grouped into invented
+        score bands. A reviewer judged each proposed queue and citation. Higher
+        scores rank first. A score of 80 has no calibrated probability attached. The downloadable Python lab returns a
+        suggestion or an abstention and produces no numeric score.
       </p>
-      <label htmlFor="threshold">
-        <strong>Minimum score for showing a suggestion</strong>
-      </label>{" "}
+      <label htmlFor="threshold" className={c.label}>
+        Minimum score to suggest a queue
+      </label>
       <select
         id="threshold"
+        className={c.select}
         value={threshold}
         onChange={(e) => setThreshold(Number(e.target.value))}
       >
-        {bands.map((b) => (
-          <option key={b.min} value={b.min}>
-            {b.min} / 100
+        {bands.map((band) => (
+          <option key={band.minimum} value={band.minimum}>
+            {band.minimum} / 100
           </option>
         ))}
       </select>
-      <div aria-live="polite">
+      <div className={c.results} aria-live="polite" aria-atomic="true">
         <p>
-          <strong>{proposed} suggestions</strong> · {correct} correct · {wrong}{" "}
-          wrong · {60 - proposed} abstentions
+          <strong>{proposed} suggestions</strong> on {eligible} tickets · {correct} supported
+          · {wrong} wrong · {eligible - proposed} abstentions
         </p>
         <p>
-          Suggestion precision {((100 * correct) / proposed).toFixed(1)}% ·
-          coverage {((100 * proposed) / 60).toFixed(1)}%
+          Precision {correct}/{proposed} = {percent(precision)} ({precision >= 0.9 ? "meets" : "misses"} 90%).
+          Coverage {proposed}/{eligible} = {percent(coverage)} ({coverage >= 0.5 ? "meets" : "misses"} 50%).
+        </p>
+        <p>
+          The approximate 95% Wilson interval for precision is {percent(low)}–{percent(high)}.
+        </p>
+        <p>
+          The model projects <strong>{signedMinutes(weeklyMinutes)} minutes</strong> saved weekly{" "}
+          before fixed oversight, {signedMinutes(weeklyMinutes - 60)} minutes after.
+          Values use unrounded rates and are rounded to the nearest minute.
         </p>
       </div>
       <details>
-        <summary>Review the trade-off</summary>
+        <summary>Reproduce the three settings</summary>
         <p>
-          At 90 the system meets the precision target but covers only 20 of 60
-          tickets. At 80 it covers 39, with 35 correct. Precision is 89.7%, just
-          below the gate. At 70, precision drops to 80%. None passes both gates.
-          Keep the pilot in shadow mode, inspect errors by queue, and collect a
-          fresh evaluation set before relaxing any threshold.
+          The 90–100 band contains 19 supported suggestions and one wrong one.
+          The 80–89 band adds 16 supported and three wrong. The 70–79 band adds
+          13 supported and eight wrong. There are no lower scores in this
+          fixture. Include every band at or above the selected threshold.
         </p>
+        <p>
+          At 80, use 35 supported, four wrong, and 39 reviewed. Multiply
+          (35 − 4 × 4 − 39/6) minutes by 500/60 tickets to project about
+          104 minutes per week before fixed oversight. The other two settings
+          project +97 minutes at 90 and −83 minutes at 70.
+        </p>
+        <p>
+          The interval estimates sampling uncertainty among suggestions for one
+          fixed threshold if cases were independent and representative. These
+          invented cases share examples across thresholds. The intervals cannot
+          establish a production rate or rank two settings reliably.
+        </p>
+        <a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm">
+          NIST’s Wilson interval formula
+        </a>
       </details>
+      <h3>Decide what happens next</h3>
+      <p>
+        None of these settings clears both proposed live gates on the development
+        set. At 80, correcting one of the four errors would move precision from
+        35/39 to 36/39. At 90, the high precision rests on just 20 suggestions.
+        Both are reasonable candidates for another study.
+      </p>
+      <p>
+        <strong>Wait</strong> if access, staffing or the labeling rule is
+        unresolved. Identify the owner and the specific evidence that would
+        reopen the decision. <strong>Bounded shadow</strong> means an authorized
+        reviewer checks hidden outputs while operators route tickets as usual.
+        Freeze one threshold, the gate definitions and the sampling plan first.
+        Choose a limited queue and window, an owner, and a stop condition.
+      </p>
+      <p>
+        <strong>Supervised live</strong> means operators can see suggestions
+        before deciding. First test the frozen policy on fresh representative
+        tickets with independent labels. Check both point gates, interval
+        width, access and fallback. If the sample is too small, collect more.
+        Agree on exposure and rollback with the desk lead. If you tune after
+        reading those results, use another untouched set for confirmation.
+      </p>
     </section>
   );
 }

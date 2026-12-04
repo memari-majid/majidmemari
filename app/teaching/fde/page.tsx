@@ -27,10 +27,10 @@ export default function FdeCourse() {
           <h1>Forward Deployed Engineering</h1>
           <p className={s.subtitle}>From Discovery to Deployment</p>
           <p>
-            Learn to work alongside a customer team, turn a messy workflow into
-            a small working system, and decide whether it is ready for a pilot.
-            Follow a fictional IT service desk from its first interview through
-            an engineering handoff.
+            Practice scoping a customer workflow, build and test a local Python
+            routing prototype, and decide whether to recommend a pilot. Follow a
+            fictional IT service desk from its first interview through an
+            engineering handoff.
           </p>
           <div className={s.links}>
             <Link className={s.button} href={base + "/01"}>
@@ -71,6 +71,29 @@ export default function FdeCourse() {
           <Link href={base + "/capstone"}>View the capstone and rubric</Link>
         </div>
       </section>
+      <section className={s.panel}>
+        <h2>Working solo</h2>
+        <p>
+          Use the 12-ticket observation in lesson 1, the three timed
+          walkthroughs in lesson 2, and the 30-ticket review in lesson 12 as
+          your customer evidence. Label simulated observations. Take the
+          analyst’s and sponsor’s perspectives in separate passes. Try each
+          exercise first, then compare your artifact with its worked example and
+          score the evidence you actually produced.
+        </p>
+        <p>
+          Lessons 1–3 and 9–12 focus on design, communication, and decisions.
+          Run the SQL in lesson 4, design the API in lesson 5, build a local
+          Python command-line prototype in lesson 6, and evaluate it in lesson 8
+          and the capstone. Lesson 7 practices retrieval on paper and offers an
+          optional model comparison. Access controls, live integrations, and
+          operational monitoring are design exercises. An optional transfer lab
+          adds local database writes and reconciliation.
+        </p>
+        <Link href={base + "/inventory"}>
+          Practice a warehouse integration after lesson 5
+        </Link>
+      </section>
       <section id="curriculum">
         <h2>Curriculum</h2>
         {phases.map((phase, index) => (
@@ -90,6 +113,45 @@ export default function FdeCourse() {
             </ol>
           </div>
         ))}
+      </section>
+      <section id="model-comparison" className={s.article}>
+        <h2>Optional lab · Compare a language model with your routing rule</h2>
+        <p>
+          After lesson 7, use a language model you already have access to. Can
+          it recognize a paraphrase while declining a resolved issue? Save the
+          script below beside <code>lab.py</code> in the extracted starter. It
+          creates a prompt from synthetic development tickets and approved
+          runbook scopes. Gold labels stay out of the prompt.
+        </p>
+        <a href={base + "/model_trial.py"} download>
+          Download the model comparison script
+        </a>
+        <pre tabIndex={0} aria-label="Model comparison commands">
+          <code>
+            {
+              "python3 model_trial.py prompt > prompt.txt\npython3 lab.py evaluate --policy baseline --split dev"
+            }
+          </code>
+        </pre>
+        <p>
+          Give the contents of <code>prompt.txt</code> to your chosen model.
+          Save its JSON array as <code>predictions.json</code>. Record the
+          model, date, settings, prompt version, and any formatting repair. Run{" "}
+          <code>python3 model_trial.py score predictions.json</code>. Each
+          predicted runbook designates its associated queue. Inspect one valid
+          but unsupported citation and one abstention if present. Compare
+          coverage and supported precision against the baseline on the same
+          tickets.
+        </p>
+        <p>
+          Change one instruction, such as asking the model to identify the
+          current request before choosing a source. Repeat the comparison and
+          count which decisions changed. Report any invalid IDs or malformed
+          output as failures. These are development results. A live integration
+          would also need permission-filtered retrieval, schema validation,
+          human review, latency and cost measurements, and independent
+          evaluation.
+        </p>
       </section>
       <section className={s.panel}>
         <h2>Practice with a coach</h2>

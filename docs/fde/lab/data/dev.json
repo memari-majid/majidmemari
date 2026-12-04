@@ -10,5 +10,12 @@
   {"id":"D09","text":"The printer has a paper jam and the projector has no signal.","queue":null,"citation":null},
   {"id":"D10","text":"My desk phone has no dial tone.","queue":null,"citation":null},
   {"id":"D11","text":"Where do I submit a travel receipt?","queue":null,"citation":null},
-  {"id":"D12","text":"The team drive will not open and the calendar invite arrives twice.","queue":null,"citation":null}
+  {"id":"D12","text":"The team drive will not open and the calendar invite arrives twice.","queue":null,"citation":null},
+  {"id":"D13","text":"The projector no longer flickers after we changed the cable.","queue":null,"citation":null},
+  {"id":"D14","text":"Last week the room display had no signal. Everything works today.","queue":null,"citation":null},
+  {"id":"D15","text":"Can I reserve the projector? The booking tool preview shows a black screen.","queue":null,"citation":null},
+  {"id":"D16","text":"The shared folder is unavailable on the old team. My only request is a new team drive.","queue":null,"citation":null},
+  {"id":"D17","text":"Both printers are showing offline during this shift.","queue":"Print Support","citation":"RB-PRINT"},
+  {"id":"D18","text":"Meeting invites are showing up twice after lunch.","queue":"Collaboration","citation":"RB-CAL"},
+  {"id":"D19","text":"The room display had no signal last week. This morning the projector flickers at every start.","queue":"Room Technology","citation":"RB-ROOM"}
 ]

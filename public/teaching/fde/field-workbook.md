@@ -48,7 +48,10 @@ Record the event name, counters, latency objective, cost estimate, alert owner a
 Define shadow cohort, opt-in pilot, expansion gate, stop condition, rollback owner and next review date. Record one operator objection and one reproducible product-feedback item.
 
 ## 12 · Interview and decision memo
-In five sentences, describe the customer problem, the design choice, the evidence, the remaining risk and the decision. Prepare a demo of one correct suggestion and one abstention. Give a peer the runbook and record anything they could not reproduce without you.
+In five sentences, describe the customer problem, the design choice, the evidence, the remaining risk and the decision. Prepare a demo of one correct suggestion and one abstention. Follow your runbook in a fresh directory, or invite a peer to try it. Record which steps required information outside the runbook.
 
 ## Capstone evidence index
 Link the discovery brief, design record, working code, evaluation results, pilot plan and demo notes. Use the course rubric to score the first attempt and identify one revision.
+
+## Transfer exercise · Inventory writes
+Open the [inventory exercise](https://www.majidmemari.com/teaching/fde/inventory). Record the delivery key, the ordering key, both payloads for the conflict, the three discrepancies at the shared cutoff, and your operator handoff. Attach the output of two runs against the same local SQLite file.

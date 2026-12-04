@@ -6,6 +6,8 @@ Twelve self-paced lessons follow a fictional IT service desk from the first cust
 
 - [Start lesson 1](https://www.majidmemari.com/teaching/fde/01)
 - [Run the local Python lab](lab/README.md)
+- [Practice replay-safe inventory writes using SQLite](https://www.majidmemari.com/teaching/fde/inventory)
+- [Compare a model with the routing baseline](https://www.majidmemari.com/teaching/fde#model-comparison)
 - [Copy the field workbook](../../public/teaching/fde/field-workbook.md)
 - [Complete the capstone and score your evidence](https://www.majidmemari.com/teaching/fde/capstone)
 - [Practice a scenario with Majid on Leland](https://www.joinleland.com/majid-memari/ai-ml-engineering)

@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     fdeBase,
     ...fdeLessons.map(({ id }) => fdeBase + "/" + id),
     fdeBase + "/capstone",
+    fdeBase + "/inventory",
   ].map((path, i) => ({
     url: absoluteUrl(path),
     lastModified: now,

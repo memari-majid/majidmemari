@@ -6,12 +6,45 @@ import json
 from pathlib import Path
 
 
-DATA = Path(__file__).resolve().parent / "data"
-POLICIES = {"baseline": "baseline", "starter": "starter.assistant", "reference": "reference.assistant"}
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+POLICIES = {"baseline": "baseline"}
+for name in ("starter", "reference"):
+    if (ROOT / name / "assistant.py").is_file():
+        POLICIES[name] = name + ".assistant"
 
 
 def load(name):
     return json.loads((DATA / (name + ".json")).read_text(encoding="utf-8"))
+
+
+def check_cases(cases, runbooks):
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("A case file must contain a nonempty JSON array of labeled tickets.")
+    allowed = {book["id"]: book["queue"] for book in runbooks if book["status"] == "approved"}
+    ids, texts = set(), set()
+    for row in cases:
+        if not isinstance(row, dict) or not {"id", "text", "queue", "citation"} <= row.keys():
+            raise ValueError("Each ticket needs id, text, queue and citation.")
+        if not all(isinstance(row[key], str) and row[key].strip() for key in ("id", "text")):
+            raise ValueError("Ticket IDs and text must be nonempty strings.")
+        if row["id"] in ids or row["text"].casefold().strip() in texts:
+            raise ValueError("Each ticket needs a distinct ID and text.")
+        ids.add(row["id"])
+        texts.add(row["text"].casefold().strip())
+        citation, queue = row["citation"], row["queue"]
+        if (citation, queue) == (None, None):
+            continue
+        if not isinstance(citation, str) or citation not in allowed or allowed[citation] != queue:
+            raise ValueError(f"{row['id']} must name an approved citation and its queue, or two nulls.")
+
+
+def check_challenges(cases, dev):
+    if not isinstance(cases, list) or len(cases) < 3:
+        raise ValueError("Write at least three of your own tickets in data/challenges.json first.")
+    dev_texts = {row["text"].casefold().strip() for row in dev}
+    if any(row["text"].casefold().strip() in dev_texts for row in cases):
+        raise ValueError("Challenge tickets must differ from the supplied development tickets.")
 
 
 def get_policy(name):
@@ -92,7 +125,10 @@ def main():
     suggestion.add_argument("--withdraw", metavar="RUNBOOK_ID", help="Simulate a source withdrawal for this call.")
     evaluation = commands.add_parser("evaluate", help="Score a policy on a labeled fixture split.")
     evaluation.add_argument("--policy", choices=POLICIES, required=True)
-    evaluation.add_argument("--split", choices=["dev", "holdout"], required=True)
+    source = evaluation.add_mutually_exclusive_group(required=True)
+    splits = [name for name in ("dev", "challenges", "holdout") if (DATA / (name + ".json")).is_file()]
+    source.add_argument("--split", choices=splits)
+    source.add_argument("--cases", type=Path, help="Evaluate a separate JSON file with the same ticket schema.")
     evaluation.add_argument("--errors", action="store_true", help="Print IDs and expected/observed decisions for misses.")
     evaluation.add_argument("--require-pass", action="store_true", help="Return exit code 1 if a fixture gate misses.")
     args = parser.parse_args()
@@ -107,8 +143,18 @@ def main():
         print(json.dumps(policy(args.text, runbooks), indent=2))
         return 0
 
-    metrics, errors = measure(policy, load(args.split), runbooks)
-    print(f"policy={args.policy}  split={args.split}")
+    path = args.cases if args.cases else DATA / (args.split + ".json")
+    try:
+        cases = json.loads(path.read_text(encoding="utf-8"))
+        if args.split == "challenges" and cases == []:
+            parser.error("Write at least three of your own tickets in data/challenges.json first.")
+        check_cases(cases, runbooks)
+        if args.split == "challenges":
+            check_challenges(cases, load("dev"))
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    metrics, errors = measure(policy, cases, runbooks)
+    print(f"policy={args.policy}  cases={path.name}")
     for name, (numerator, denominator) in metrics.items():
         percent = f"{100 * numerator / denominator:.1f}%" if denominator else "undefined"
         print(f"{name:24}{numerator}/{denominator:<6}{percent}")
