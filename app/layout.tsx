@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { InquiryDialog } from "@/app/components/InquiryDialog";
 import "./globals.css";
 import { ThemeProvider } from "@/app/components/ThemeProvider";
+import { appliedAiCourse } from "@/lib/teaching-catalog";
 import { SITE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     "Majid Memari",
     "Majid MJ Memari",
     "Dr. Majid Memari",
-    "AI Solution Studio",
+    appliedAiCourse.title,
     "AI education",
     "AI workshops",
     "AI mentorship",

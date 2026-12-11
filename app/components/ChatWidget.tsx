@@ -1,5 +1,6 @@
 "use client";
 
+import { appliedAiCourse } from "@/lib/teaching-catalog";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import ReactMarkdown from "react-markdown";
@@ -8,7 +9,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const QUICK_PROMPTS = [
-  "Who is AI Solution Studio for?",
+  `Who is the ${appliedAiCourse.title} course for?`,
   "Tell me about the AI workshops",
   "How can I ask about mentorship?",
 ];

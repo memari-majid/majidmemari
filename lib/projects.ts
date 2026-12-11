@@ -1,3 +1,5 @@
+import { appliedAiCourse } from "@/lib/teaching-catalog";
+
 export type Project = {
   slug: string;
   name: string;
@@ -48,7 +50,7 @@ export const PROJECTS: readonly Project[] = [
     keywords: ["AI literacy", "Project-based learning", "AI evaluation"],
     kind: "Interactive course",
     group: "learning",
-    name: "AI Solution Studio",
+    name: appliedAiCourse.title,
     category: "Learning & problem-solving",
     publicDemo: true,
     summary: "Try an AI-assisted support workflow and see what happens to the person waiting for an answer.",

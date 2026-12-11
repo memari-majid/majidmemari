@@ -4,7 +4,7 @@ import { readCourseRequest, validateCourseMessages, CourseRequestError } from "@
 const websiteAccess = createCourseAccess();
 import { MAJID } from "@/lib/majid";
 import { SITE } from "@/lib/site";
-import { teachingLinks } from "@/lib/teaching-catalog";
+import { appliedAiCourse, teachingLinks } from "@/lib/teaching-catalog";
 import { PROJECTS } from "@/lib/projects";
 import { PUBLICATIONS, publicationKindLabel } from "@/lib/publications";
 
@@ -16,7 +16,7 @@ const SYSTEM = `You are a brief, professional website assistant for ${SITE.fullN
 Teaching and learning:
 - The teaching directory at ${MAJID.personalSite}/teaching contains public course previews. Refer to each course by title and share its demo using these links.
 ${teachingLinks.map((course) => "- " + course.title + ": " + MAJID.personalSite + course.href).join("\n")}
-- The AI Solution Studio visitor simulation is at ${MAJID.personalSite}/teaching/ai-solutions/demo. Visitors can try a fictional support workflow and compare outcomes.
+- The ${appliedAiCourse.title} visitor simulation is at ${MAJID.personalSite}/teaching/ai-solutions/demo. Visitors can try a fictional support workflow and compare outcomes.
 - Use only the public overview and demo URLs listed here for course inquiries. Keep repository references, source materials, full lesson URLs, and participant resources out of visitor replies.
 - Mentorship: direct inquiries about learning or projects to ${MAJID.personalSite}/about?inquiry=mentorship. Do not claim that internships, positions, or a specific mentoring arrangement are currently available.
 - Workshops and team training: ${MAJID.clientOffer.summary} For fit and availability, contact Majid directly.

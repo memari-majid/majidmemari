@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { appliedAiCourse } from "@/lib/teaching-catalog";
 import { CourseOverview, CoursePageFrame } from "@/app/components/CourseOverview";
 
 const coursePath = "/teaching/ai-solutions";
-const overviewPath = `${coursePath}/overview`;
-const title = "AI Solution Studio";
+const { title, href: overviewPath } = appliedAiCourse;
 const description =
   "Follow one project from a real need to a tested AI workflow. In the Cedar Desk demo, you can see how a change to the workflow affects what a customer is told.";
 
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: overviewPath },
   openGraph: { title: `${title} | Majid Memari`, description, url: overviewPath },
+  twitter: { card: "summary_large_image", title, description, images: ["/majid-memari.png"] },
 };
 
 const phases = [

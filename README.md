@@ -2,11 +2,11 @@
 
 Personal website for **Majid Memari**, presenting his independent AI courses, practical workshops, mentorship and professional background. The canonical public address is [www.majidmemari.com](https://www.majidmemari.com).
 
-The site uses Next.js 15 App Router, React 19, TypeScript, Tailwind CSS 4 and Vercel AI SDK 6. Its current presentation uses a light background, dark typography and teal/blue accents. AI Solution Studio is the featured course. Public course identity does not depend on a university affiliation or historical course number. Exact dependency versions are recorded in the lockfile.
+The site uses Next.js 15 App Router, React 19, TypeScript, Tailwind CSS 4 and Vercel AI SDK 6. Its current presentation uses a light background, dark typography and teal/blue accents. Applied AI is the featured course. Public course identity does not depend on a university affiliation or historical course number. Exact dependency versions are recorded in the lockfile.
 
 ## Main experiences
 
-The Teaching directory links to public course and workshop demos. Each overview summarizes its audience, learning outcomes and scope. AI Solution Studio has a separate Cedar Desk demo, and its participant research workflow uses its own access controls. Other sections cover projects, research, professional background and contact.
+The Teaching directory links to public course and workshop demos. Each overview summarizes its audience, learning outcomes and scope. Applied AI has a separate Cedar Desk demo, and its participant research workflow uses its own access controls. Other sections cover projects, research, professional background and contact.
 
 ## Development
 

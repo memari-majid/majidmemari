@@ -15,7 +15,7 @@ The Teaching directory opens a public preview for each course or workshop. Give 
 
 1. Add the overview URL, title and single-sentence description to `lib/teaching-catalog.ts`. The Teaching directory and sitemap use this list.
 2. Create a route under `app/teaching` using the shared `CourseOverview` in `app/components/CourseOverview.tsx`. Wrap it in `CoursePageFrame` for site navigation and one main landmark. When a parent layout already supplies navigation, use `showNavBar={false}`. When it supplies both main and navigation, render only `CourseOverview`.
-3. Use [Human–Computer Interaction](../app/teaching/hci/page.tsx) as a semester example and AI Solution Studio as an example with a separate public simulation. Keep established overview and demo URLs stable.
+3. Use [Human–Computer Interaction](../app/teaching/hci/page.tsx) as a semester example and Applied AI as an example with a separate public simulation. Keep established overview and demo URLs stable.
 4. Give the overview its own canonical URL, descriptive title and summary. Use the common section IDs `outcomes`, `curriculum` and `resources`. Include a verified audience and an accurate access description. Link to free core materials when available. Keep institutional assessment prompts, answer keys, grades and student records in the teaching workspace.
 5. From the Teaching directory, open the new entry, try the primary action and section links, and check the overview at a narrow viewport. Check the visitor demo without signing in, and verify that retired lesson and download URLs no longer serve course materials.
 

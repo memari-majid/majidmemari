@@ -12,6 +12,13 @@ export const businessPmCourse = {
   href: "/teaching/business-ai-product-management",
 };
 
+export const appliedAiCourse = {
+  id: "studio",
+  title: "Applied AI",
+  summary: "Explore how a support workflow changes in the Cedar Desk simulation.",
+  href: "/teaching/ai-solutions/overview",
+};
+
 export const teachingLinks = [
   {
     id: "fde",
@@ -19,12 +26,7 @@ export const teachingLinks = [
     summary: "Try a ticket-routing decision from a course on designing and evaluating AI pilots.",
     href: "/teaching/fde",
   },
-  {
-    id: "studio",
-    title: "AI Solution Studio",
-    summary: "Explore how a support workflow changes in the Cedar Desk simulation.",
-    href: "/teaching/ai-solutions/overview",
-  },
+  appliedAiCourse,
   hciCourse,
   businessPmCourse,
   {
