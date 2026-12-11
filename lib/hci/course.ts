@@ -30,7 +30,7 @@ export function lessonPath(slug: string) {
 }
 
 export function readerMetadata(title: string, description: string, path: string): Metadata {
-  const pageTitle = title + " · CS 3410";
+  const pageTitle = title + " · HCI";
   return {
     title: pageTitle,
     description,

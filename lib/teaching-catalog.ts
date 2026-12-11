@@ -1,8 +1,8 @@
 export const hciCourse = {
-  id: "cs3410",
+  id: "hci",
   title: "Human–Computer Interaction (HCI)",
   summary: "User research, interface design, and human–AI interaction",
-  href: "/teaching/cs3410",
+  href: "/teaching/hci",
 };
 
 export const teachingLinks = [

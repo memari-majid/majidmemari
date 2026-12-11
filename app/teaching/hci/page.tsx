@@ -8,7 +8,7 @@ const { title, summary: subtitle, href: path } = hciCourse;
 const description = "Which problem is worth solving, and how will you know your design helps? You’ll interview four people, sketch alternatives, and test a mobile workflow in two rounds with users. AI can help you explore options and turn a sketch into a working prototype. You’ll use what you observe to decide what to change, where people need control, and whether AI belongs in the final design.";
 
 export const metadata: Metadata = {
-  title: `CS 3410 · ${title}`,
+  title,
   description,
   alternates: { canonical: path },
   openGraph: { title, description, url: path },
@@ -17,11 +17,10 @@ export const metadata: Metadata = {
 
 export default function HumanFactorsCourse() {
   return (
-    <CoursePageFrame title="CS 3410" href={path}>
+    <CoursePageFrame title={title} href={path}>
       <CourseOverview
         title={title}
         subtitle={subtitle}
-        eyebrow="CS 3410 · Utah Valley University course design"
         description={description}
         audience="Upper-division computer science students"
         format="15 weeks plus finals · 3 credits"
@@ -64,7 +63,7 @@ export default function HumanFactorsCourse() {
             <p><a href="https://introductiontohci.org/">Introduction to Human-Computer Interaction</a> is the open core textbook. Selected chapters connect cognition, interviewing, prototyping, automation and evaluation to the project.</p>
             <p>The free <a href="https://rosenfeldmedia.com/sample-chapter-sentient-design/">opening chapter of Sentient Design</a> introduces AI interactions. The <a href="https://www.microsoft.com/en-us/haxtoolkit/playbook/">Microsoft HAX Playbook</a> helps anticipate how those interactions can fail. The <a href="https://www.w3.org/WAI/WCAG22/quickref/">WCAG quick reference</a> supports accessibility checks.</p>
             <p>Optional selections from Don Norman’s <cite>The Design of Everyday Things</cite> connect feedback, signifiers and errors to familiar interfaces.</p>
-            <p>The project progression draws on <a href="https://hci.stanford.edu/courses/cs147/2026/au/calendar.html">Stanford CS 147</a>. Comparing alternatives and documenting AI’s contribution draw on Carnegie Mellon’s <a href="https://nikmartelaro.com/ai-augmented-designer/">The AI Augmented Designer</a>.</p>
+            <p>The project progression draws on <a href="https://hci.stanford.edu/courses/cs147/2026/au/calendar.html">Stanford’s Introduction to Human-Computer Interaction Design</a>. Comparing alternatives and documenting AI’s contribution draw on Carnegie Mellon’s <a href="https://nikmartelaro.com/ai-augmented-designer/">The AI Augmented Designer</a>.</p>
           </div>
         }
       />

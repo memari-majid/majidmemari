@@ -7,6 +7,11 @@ const nextConfig = {
       { source: "/publications", destination: "/projects", permanent: true },
       { source: "/prototypes/:path*", destination: "/projects/:path*", permanent: true },
       {
+        source: "/teaching/cs3410/:path*",
+        destination: "/teaching/hci/:path*",
+        permanent: true,
+      },
+      {
         source: "/teaching/ai-solutions",
         destination: "/teaching/ai-solutions/index.html",
         permanent: true,

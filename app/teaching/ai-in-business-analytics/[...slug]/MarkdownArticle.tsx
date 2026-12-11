@@ -4,6 +4,48 @@ import remarkGfm from "remark-gfm";
 import { resolveAnalyticsMarkdownHref, type AnalyticsDocument } from "@/lib/business-analytics";
 import styles from "./article.module.css";
 
+type MarkdownNode = { type?: string; value?: string; children?: MarkdownNode[] };
+
+// The snapshot mirrors a published source commit. Adapt only rendered text so
+// its source bytes, citation URLs, and document routes keep their provenance.
+const courseLabelReplacements = [
+  ["MKTG 6640 AI & Text Intelligence", "AI & Text Intelligence"],
+  ["MKTG 6601/6602 Causal Analytics I/II", "Causal Analytics I/II"],
+  ["MKTG 6620 AI for Business Decisions", "AI for Business Decisions"],
+  ["OSC 6610/6611 Analytical Decision Models", "Analytical Decision Models"],
+  ["IS 6490 AI for Business Processes", "AI for Business Processes"],
+  ["Use Eccles MKTG 4640 as a classroom model", "Use Eccles Marketing Text Analytics as a classroom model"],
+  ["Stanford CS329Z's November 4 and 11 evaluation lectures", "the November 4 and 11 evaluation lectures in Stanford's Engineering AI Agents course"],
+  ["Marketing Text Analytics (MKTG 4640)", "Marketing Text Analytics"],
+  ["Business Analytics (B8101)", "Business Analytics"],
+  ["Artificial Intelligence in Finance (MANG6605)", "Artificial Intelligence in Finance"],
+  ["Business Experiments: Analytics for Causal Insight (B8257)", "Business Experiments: Analytics for Causal Insight"],
+  ["Algorithms for Business Decisions (MKTG 6600)", "Algorithms for Business Decisions"],
+  ["Causal Inference (STATS 361)", "Causal Inference"],
+  ["Engineering AI Agents (CS329Z)", "Engineering AI Agents"],
+  ["Product Management (MSB 341 / IS 693R)", "Product Management"],
+  ["Stanford CS 329Z project brief", "Stanford Engineering AI Agents project brief"],
+  ["MGT 6214 syllabus", "Business Analytics Practicum syllabus"],
+  ["GBA 475P catalog entry", "Online Business Analytics Capstone Project catalog entry"],
+  [" · MSB 341 / IS 693R / CS 498R · ", " · "],
+  [" · CS 329Z · ", " · "],
+  [" · MKTG 4640 · ", " · "],
+] as const;
+
+function useDescriptiveCourseNames() {
+  return (tree: MarkdownNode) => {
+    function visit(node: MarkdownNode) {
+      if (node.type === "text" && node.value) {
+        for (const [source, display] of courseLabelReplacements) {
+          node.value = node.value.replaceAll(source, display);
+        }
+      }
+      node.children?.forEach(visit);
+    }
+    visit(tree);
+  };
+}
+
 export function headingSlug(heading: string): string {
   return heading.toLowerCase().trim().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, "").replace(/ /g, "-");
 }
@@ -48,7 +90,7 @@ export function MarkdownArticle({ document }: { document: AnalyticsDocument }) {
   return (
     <div className={styles.article}>
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, useDescriptiveCourseNames]}
         skipHtml
         urlTransform={(href) => defaultUrlTransform(resolveAnalyticsMarkdownHref(document.sourcePath, href))}
         components={{

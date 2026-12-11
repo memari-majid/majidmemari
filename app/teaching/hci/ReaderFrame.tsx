@@ -12,7 +12,7 @@ export function ReaderFrame({ current, children }: { current: string; children: 
         <nav aria-label="Course navigation" className={styles.crumbs}>
           <Link href="/teaching">Teaching</Link>
           <span aria-hidden="true">/</span>
-          <Link href={hciCourse.href}>CS 3410</Link>
+          <Link href={hciCourse.href}>{hciCourse.title}</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{current}</span>
         </nav>
