@@ -5,7 +5,7 @@ import { hciCourse } from "@/lib/teaching-catalog";
 import { CourseOverview, CoursePageFrame } from "@/app/components/CourseOverview";
 
 const { title, summary: subtitle, href: path } = hciCourse;
-const description = "How do you know a mobile interface works for the person using it? Follow one design from four interviews through paper sketches, two rounds of testing, and a final prototype. Along the way, investigate where AI helps designers and when it belongs in the product itself.";
+const description = "Which problem is worth solving, and how will you know your design helps? You’ll interview four people, sketch alternatives, and test a mobile workflow in two rounds with users. AI can help you explore options and turn a sketch into a working prototype. You’ll use what you observe to decide what to change, where people need control, and whether AI belongs in the final design.";
 
 export const metadata: Metadata = {
   title: `CS 3410 · ${title}`,

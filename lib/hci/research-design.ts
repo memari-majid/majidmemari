@@ -121,7 +121,7 @@ export const researchDesign: HciLesson[] = [
     summary: "Compare independent and AI-assisted sketches under the same constraints. Pilot a paper flow before building.",
     explanation: [
       "A paper prototype makes the path through a task visible before much code exists. Draw the key screens, including what happens when an option is unavailable or a requirement is unmet. First sketch a flow from your research, then create a genuinely different alternative. Have a peer act through one flow while you move the paper screens. Record pauses, mistaken turns, and requests for help; their behavior tells you what to change before making an interactive version.",
-      "Use AI or a prepared output to generate an alternative under the same brief and time limit as your independent sketch. Critique your own design first, then compare both against user evidence, accessibility needs, and the task success rule. Attractive visuals do not establish that a workflow works. Check each AI suggestion against the source and the peer pilot, and keep the decision yours. The generated design is a design candidate, not participant evidence.",
+      "Use AI or a prepared response to explore an alternative under the same brief and time limit as your independent sketch. Critique your sketch first. Compare both ideas against the need you heard in interviews and the difficulty you saw in the paper pilot. Once you choose a direction, you can use AI to implement the prototype. Walk through the entire task with a keyboard, including a way back from an error. Record which design choice you made and what you want to learn by testing it.",
     ],
     example: {
       title: "When a person opens the wrong room",
