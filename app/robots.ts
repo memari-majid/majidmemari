@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      allow: ["/", "/teaching/agentic-llm/overview"],
       disallow: "/teaching/agentic-llm",
     },
     sitemap: `${SITE_URL}/sitemap.xml`,

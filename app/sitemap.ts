@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { teachingLinks } from "@/lib/teaching-catalog";
 import { analyticsDocuments } from "@/lib/business-analytics";
 import { INDEXABLE_PATHS, absoluteUrl } from "@/lib/seo";
 
@@ -15,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...INDEXABLE_PATHS,
     ...readerPaths,
-    fdeBase,
+    ...teachingLinks.map(({ href }) => href),
     ...fdeLessons.map(({ id }) => fdeBase + "/" + id),
     fdeBase + "/capstone",
     fdeBase + "/inventory",
