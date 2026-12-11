@@ -1,3 +1,10 @@
+export const hciCourse = {
+  id: "cs3410",
+  title: "Human–Computer Interaction (HCI)",
+  summary: "User research, interface design, and human–AI interaction",
+  href: "/teaching/cs3410",
+};
+
 export const teachingLinks = [
   {
     id: "fde",
@@ -11,12 +18,7 @@ export const teachingLinks = [
     summary: "A self-paced course on building and testing an AI solution.",
     href: "/teaching/ai-solutions/overview",
   },
-  {
-    id: "cs3410",
-    title: "Human Factors in Software Development",
-    summary: "Explore the 15-week CS 3410 design, from user research and mobile prototyping to human–AI interaction.",
-    href: "/teaching/cs3410",
-  },
+  hciCourse,
   {
     id: "business-analytics",
     title: "AI in Business Analytics",

@@ -29,6 +29,7 @@ export function CoursePageFrame({ title, href, children, showNavBar = true }: Fr
 type OverviewProps = {
   title: string;
   eyebrow?: string;
+  subtitle?: string;
   description: string;
   audience: string;
   format: string;
@@ -45,7 +46,7 @@ const sections = [
   { id: "resources", title: "Readings and resources" },
 ] as const;
 
-export function CourseOverview({ title, eyebrow, description, audience, format, facts = [], action, outcomes, curriculum, resources }: OverviewProps) {
+export function CourseOverview({ title, eyebrow, subtitle, description, audience, format, facts = [], action, outcomes, curriculum, resources }: OverviewProps) {
   const details = [{ label: "Audience", value: audience }, { label: "Format", value: format }, ...facts];
   const bodies = {
     outcomes: <ul className={styles.outcomes}>{outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>,
@@ -59,6 +60,7 @@ export function CourseOverview({ title, eyebrow, description, audience, format, 
         <div>
           {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
           <h1>{title}</h1>
+          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           <p className={styles.intro}>{description}</p>
           <a className={styles.action} href={action.href}>{action.label}<span aria-hidden="true"> →</span></a>
         </div>

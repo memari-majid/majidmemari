@@ -27,6 +27,7 @@
   margin: 0;
 }
 .hero .eyebrow { color: #08646c; font-size: .85rem; font-weight: 650; margin: 0 0 .85rem; }
+.hero .subtitle { margin: .8rem 0 0; font: italic 1.25rem/1.4 Georgia, serif; color: #355953; }
 .hero .intro { margin: 1.15rem 0 1.4rem; max-width: 45rem; color: #43566a; font-size: 1.1rem; line-height: 1.6; }
 .overview .action {
   display: inline-flex; align-items: center; gap: .8rem; min-height: 44px;

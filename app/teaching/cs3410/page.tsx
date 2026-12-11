@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { hciCourse } from "@/lib/teaching-catalog";
 import { CourseOverview, CoursePageFrame } from "@/app/components/CourseOverview";
 
-const path = "/teaching/cs3410";
-const title = "Human Factors in Software Development";
+const { title, summary: subtitle, href: path } = hciCourse;
 const description = "How do you know a mobile interface works for the person using it? Follow one design from four interviews through paper sketches, two rounds of testing, and a final prototype. Along the way, investigate where AI helps designers and when it belongs in the product itself.";
 
 export const metadata: Metadata = {
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: path },
   openGraph: { title, description, url: path },
+  twitter: { card: "summary_large_image", title, description, images: ["/majid-memari.png"] },
 };
 
 const weeks = [
@@ -43,11 +44,13 @@ export default function HumanFactorsCourse() {
     <CoursePageFrame title="CS 3410" href={path}>
       <CourseOverview
         title={title}
+        subtitle={subtitle}
         eyebrow="CS 3410 · Utah Valley University course design"
         description={description}
         audience="Upper-division computer science students"
         format="15 weeks plus finals · 3 credits"
         facts={[
+          { label: "UVU catalog title", value: "Human Factors in Software Development" },
           { label: "Prerequisite", value: "University Advanced Standing" },
           { label: "Project", value: "One individual mobile workflow" },
         ]}
