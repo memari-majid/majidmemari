@@ -16,13 +16,13 @@ export const teachingLinks = [
   {
     id: "fde",
     title: "Forward Deployed Engineering",
-    summary: "A free course in customer discovery, AI prototyping, evaluation, and pilot delivery, with a Python lab.",
+    summary: "Try a ticket-routing decision from a course on designing and evaluating AI pilots.",
     href: "/teaching/fde",
   },
   {
     id: "studio",
     title: "AI Solution Studio",
-    summary: "A self-paced course on building and testing an AI solution.",
+    summary: "Explore how a support workflow changes in the Cedar Desk simulation.",
     href: "/teaching/ai-solutions/overview",
   },
   hciCourse,
@@ -30,13 +30,13 @@ export const teachingLinks = [
   {
     id: "business-analytics",
     title: "AI in Business Analytics",
-    summary: "A field reference for AI scientists and business-school instructors.",
+    summary: "Compare business outcomes in a sample customer-retention experiment.",
     href: "/teaching/ai-in-business-analytics/overview",
   },
   {
     id: "workshops",
     title: "Building Agentic AI Applications with LLMs",
-    summary: "An instructor-led NVIDIA workshop on LLM agents, with a companion for the notebook labs.",
+    summary: "Preview the decisions behind a tool-using agent in an instructor-led NVIDIA workshop.",
     href: "/teaching/agentic-llm/overview",
   },
 ];

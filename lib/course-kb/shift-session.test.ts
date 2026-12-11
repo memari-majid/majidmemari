@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import activities from '../../public/teaching/ai-solutions/assets/ta-activities.json' with { type: 'json' };
+import activities from '../../content/cedar-desk-demo.json' with { type: 'json' };
 import { exportShiftRecord, recordNextRequest, type ShiftMapping, type ShiftRunActivity } from './shift-run';
 import { addShiftProposal, blankShiftSession, confirmShiftDraft, newShiftDraft, readShiftSession, recoverShiftProposalFailure, requestShiftProposalAfterMarker, returnToShiftWorkflow, validateShiftDraft, validateShiftSession, type ShiftSession } from './shift-session';
 import { commitShiftExplanation, exportShiftPractice, updateShiftExplanation, validateShiftPractice } from './shift-practice';
-const activity = activities[3] as unknown as ShiftRunActivity;
+const activity = activities[0] as unknown as ShiftRunActivity;
 const workflow = activity.fixtures.v1.workflow, steps = workflow.split('\n');
 const mapping: ShiftMapping = [
   { step: 1, actions: [{ type: 'intake', quote: steps[0] }] },

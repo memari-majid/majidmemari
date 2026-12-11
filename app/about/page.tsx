@@ -79,7 +79,6 @@ export default function AboutPage() {
         </details>
         <nav aria-label="Profile links" className="mt-3 flex flex-wrap gap-x-5 text-sm">
           <a className={`inline-flex min-h-11 items-center ${linkClass}`} href={SITE.linkedin} rel="me">LinkedIn</a>
-          <a className={`inline-flex min-h-11 items-center ${linkClass}`} href={SITE.github} rel="me">GitHub</a>
           <a className={`inline-flex min-h-11 items-center ${linkClass}`} href={SITE.scholar} rel="me">Google Scholar</a>
           <a className={`inline-flex min-h-11 items-center ${linkClass}`} href={MAJID.orcid} rel="me">ORCID</a>
         </nav>

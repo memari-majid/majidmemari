@@ -1,4 +1,4 @@
-import activities from '../../public/teaching/ai-solutions/assets/ta-activities.json' with { type: 'json' };
+import activities from '../../content/cedar-desk-demo.json' with { type: 'json' };
 import { CourseRequestError } from './validation';
 import type { CourseChunk } from './types';
 import { COURSE_SESSION_KEY } from './session';

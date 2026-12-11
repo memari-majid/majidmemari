@@ -4,7 +4,7 @@ import { teachingLinks } from "@/lib/teaching-catalog";
 import { NavBar } from "@/app/components/NavBar";
 
 const description =
-  "Explore Majid Memari’s courses, field references and workshops in human–computer interaction, AI product management, and applied AI.";
+  "Explore Majid Memari’s course and workshop demos in human–computer interaction, AI product management, and applied AI.";
 
 export const metadata: Metadata = {
   title: "Teaching",

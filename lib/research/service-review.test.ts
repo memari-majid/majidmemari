@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import activities from "../../public/teaching/ai-solutions/assets/ta-activities.json" with { type: "json" };
+import activities from "../../content/cedar-desk-demo.json" with { type: "json" };
 import {
   blankShiftSession,
   validateShiftSession,

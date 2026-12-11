@@ -1,7 +1,7 @@
 import { LEARNING_ACTIVITIES, isShiftRunActivity } from './learning';
 import { runNextRequest, runShift, validateShiftMapping, validateShiftWorkflow, type ShiftAction, type ShiftMapping } from './shift-run';
 
-const unitFour = LEARNING_ACTIVITIES[3];
+const unitFour = LEARNING_ACTIVITIES.find(isShiftRunActivity);
 if (!isShiftRunActivity(unitFour)) throw new Error('The visitor demo needs the current Unit 4 rehearsal.');
 export const VISITOR_ACTIVITY = unitFour;
 

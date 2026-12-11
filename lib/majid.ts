@@ -57,7 +57,6 @@ export const MAJID = {
   },
   scholar: "https://scholar.google.com/citations?user=LQI4T24AAAAJ&hl=en",
   linkedin: "https://www.linkedin.com/in/majid-memari",
-  github: "https://github.com/memari-majid",
   orcid: "https://orcid.org/0000-0001-5654-4996",
   researchGate: "https://www.researchgate.net/profile/Majid-Memari",
   personalSite: "https://www.majidmemari.com",

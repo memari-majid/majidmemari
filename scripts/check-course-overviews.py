@@ -16,11 +16,17 @@ class CoursePage(HTMLParser):
         self.titles = 0
         self.nav = ""
         self.ids = []
+        self.source_links = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.append(attrs["id"])
+        if tag == "a":
+            href = attrs.get("href", "")
+            host = urlsplit(href).hostname or ""
+            if host == "github.com" or host.endswith((".github.com", ".githubusercontent.com")):
+                self.source_links.append(href)
         if tag == "nav":
             self.nav = attrs.get("aria-label", "")
         if tag == "section" and attrs.get("id") in ("outcomes", "curriculum", "resources"):
@@ -59,6 +65,8 @@ def main():
     expected = ["outcomes", "curriculum", "resources"]
     for course in courses:
         page = read(urljoin(origin, course))
+        if page.source_links:
+            raise SystemExit(f"{course}: a public preview links to a source repository")
         if (page.mains, page.titles) != (1, 1):
             raise SystemExit(f"{course}: expected one main landmark and one page title")
         if urlsplit(page.canonical).path != course:

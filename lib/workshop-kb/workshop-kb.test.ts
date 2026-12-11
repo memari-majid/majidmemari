@@ -65,9 +65,9 @@ test("system prompt always includes the schedule and retrieved notes", () => {
   assert.ok(chunks[0] && prompt.includes(chunks[0].title));
 });
 
-test("workshop code is optional locally and exact when set", () => {
-  assert.equal(isWorkshopCodeAccepted(undefined, null), true);
-  assert.equal(isWorkshopCodeAccepted("", "anything"), true);
+test("workshop access requires a configured code and an exact match", () => {
+  assert.equal(isWorkshopCodeAccepted(undefined, null), false);
+  assert.equal(isWorkshopCodeAccepted("", "anything"), false);
   assert.equal(isWorkshopCodeAccepted("room-42", "room-42"), true);
   assert.equal(isWorkshopCodeAccepted("room-42", "room-42 "), false);
   assert.equal(isWorkshopCodeAccepted("room-42", null), false);

@@ -21,7 +21,7 @@ export function HomePageContent() {
             I design hands-on AI courses, simulations and learning tools for learners, teams and organizations.
           </p>
           <div className="flex flex-wrap items-baseline gap-x-6">
-            <Link href="/teaching/fde" className={`mt-5 inline-flex min-h-11 items-center text-sm ${linkClass}`}>Learn Forward Deployed Engineering</Link>
+            <Link href="/teaching/fde" className={`mt-5 inline-flex min-h-11 items-center text-sm ${linkClass}`}>Preview Forward Deployed Engineering</Link>
             <Link href="/teaching" className={`mt-5 inline-flex min-h-11 items-center gap-2 text-sm ${linkClass}`}>
               Explore teaching <span aria-hidden="true">→</span>
             </Link>
@@ -45,7 +45,6 @@ export function HomePageContent() {
             <Link href="/teaching" className="hover:text-teal-800">Teaching</Link>
             <Link href="/about" className="hover:text-teal-800">About</Link>
             <a href={SITE.linkedin} rel="me" className="hover:text-teal-800">LinkedIn</a>
-            <a href={SITE.github} rel="me" className="hover:text-teal-800">GitHub</a>
           </nav>
         </div>
       </footer>

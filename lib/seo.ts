@@ -5,11 +5,9 @@ import { PROJECTS } from "@/lib/projects";
 export const INDEXABLE_PATHS = [
   "/",
   "/teaching",
-  "/teaching/ai-in-business-analytics",
   "/about",
   "/projects",
   ...PROJECTS.map(({ slug }) => `/projects/${slug}`),
-  "/teaching/ai-solutions/index.html",
   "/teaching/ai-solutions/demo",
 ] as const;
 
@@ -20,7 +18,6 @@ export function absoluteUrl(path = "/"): string {
 
 export const PERSON_SAME_AS = [
   SITE.linkedin,
-  SITE.github,
   SITE.scholar,
   MAJID.orcid,
   MAJID.researchGate,

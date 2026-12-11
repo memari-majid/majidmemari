@@ -1,69 +1,51 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { lessonPath, phases, readingGuidePath, weekLabel } from "@/lib/hci/course";
-import { hciCourse } from "@/lib/teaching-catalog";
 import { CourseOverview, CoursePageFrame } from "@/app/components/CourseOverview";
+import { CourseDecisionDemo } from "@/app/components/CourseDecisionDemo";
+import { hciCourse } from "@/lib/teaching-catalog";
 
-const { title, summary: subtitle, href: path } = hciCourse;
-const description = "Which problem is worth solving, and how will you know your design helps? You’ll interview four people, sketch alternatives, and test a mobile workflow in two rounds with users. AI can help you explore options and turn a sketch into a working prototype. You’ll use what you observe to decide what to change, where people need control, and whether AI belongs in the final design.";
+const { title, summary, href } = hciCourse;
+const description = "How do you know an interface helps the person using it? Explore a mobile design problem and compare ways to help someone recover from an uncertain recommendation.";
 
 export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: path },
-  openGraph: { title, description, url: path },
+  title, description, alternates: { canonical: href },
+  openGraph: { title, description, url: href },
   twitter: { card: "summary_large_image", title, description, images: ["/majid-memari.png"] },
 };
 
-export default function HumanFactorsCourse() {
+export default function HciPreview() {
   return (
-    <CoursePageFrame title={title} href={path}>
+    <CoursePageFrame title={title} href={href}>
       <CourseOverview
         title={title}
-        subtitle={subtitle}
+        subtitle={summary}
         description={description}
-        audience="Upper-division computer science students"
-        format="15 weeks plus finals · 3 credits"
-        facts={[
-          { label: "UVU catalog title", value: "Human Factors in Software Development" },
-          { label: "Prerequisite", value: "University Advanced Standing" },
-          { label: "Project", value: "One individual mobile workflow" },
-        ]}
-        action={{ label: "Start with Week 1", href: lessonPath("01") }}
+        audience="Upper-division students interested in interface design"
+        format="15-week design course · Public interaction demo"
+        action={{ label: "Try the design decision", href: "#demo" }}
         outcomes={[
-          "Explain how cognition, social context and emotion influence a person's use of an interface.",
-          "Identify what makes an interface effective for a particular user and task.",
-          "Turn user evidence into low-fidelity wireframes and compare alternative designs.",
-          "Evaluate a peer's work using established usability and accessibility criteria.",
-          "Build and test an interactive prototype with current tools, and justify a design decision with observed behavior.",
+          "Use interviews and observations to identify a problem worth solving.",
+          "Design a mobile workflow with clear feedback, accessible controls, and a way to recover from an error.",
+          "Compare prototypes with users and explain which design decisions the evidence supports.",
         ]}
         curriculum={
-          <div className="space-y-7">
-            {phases.map((phase) => (
-              <div key={phase.title}>
-                <h3 className="mb-2">{phase.title}</h3>
-                <ul className="divide-y divide-slate-200 border-y border-slate-200">
-                  {phase.lessons.map((lesson) => (
-                    <li className="py-2" key={lesson.slug}>
-                      <Link href={lessonPath(lesson.slug)} className="inline-flex min-h-11 flex-wrap items-center gap-x-3 font-semibold">
-                        <span className="min-w-14 text-xs">{weekLabel(lesson.slug)}</span>
-                        <span>{lesson.title}</span>
-                      </Link>
-                      <p className="pb-1 text-sm leading-relaxed text-slate-600 sm:pl-[4.25rem]">{lesson.summary}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="space-y-5">
+            <p>Students investigate a real problem, sketch alternatives, and test a mobile prototype in two rounds. They decide where AI belongs by observing what people need to understand, change, or do for themselves.</p>
+            <CourseDecisionDemo
+              title="A room recommendation with a missing detail"
+              scenario="A student needs step-free access for a meeting. A campus booking assistant suggests an available room, but the room record says nothing about the entrance."
+              question="What should the student see next?"
+              choices={[
+                { label: "Show the available room with a Book button", feedback: "Availability answers only one part of the request. In a usability test, watch whether the student reads the suggestion as confirmation that the entrance is accessible." },
+                { label: "Identify the missing detail and offer verified rooms", feedback: "A message such as “Entrance accessibility is unconfirmed” gives the student a concrete reason to check. A link to rooms with verified step-free access lets them keep working." },
+                { label: "Ask the student to start the search again", feedback: "Restarting lets the student choose another room but costs them their dates and filters. Retaining those selections makes it easier to recover." },
+              ]}
+            />
           </div>
         }
         resources={
-          <div className="space-y-4">
-            <p><Link href={readingGuidePath} className="font-semibold">Browse the week-by-week reading guide</Link> for the selected chapters, research papers, and a question to guide each week’s reading.</p>
-            <p><a href="https://introductiontohci.org/">Introduction to Human-Computer Interaction</a> is the open core textbook. Selected chapters connect cognition, interviewing, prototyping, automation and evaluation to the project.</p>
-            <p>The free <a href="https://rosenfeldmedia.com/sample-chapter-sentient-design/">opening chapter of Sentient Design</a> introduces AI interactions. The <a href="https://www.microsoft.com/en-us/haxtoolkit/playbook/">Microsoft HAX Playbook</a> helps anticipate how those interactions can fail. The <a href="https://www.w3.org/WAI/WCAG22/quickref/">WCAG quick reference</a> supports accessibility checks.</p>
-            <p>Optional selections from Don Norman’s <cite>The Design of Everyday Things</cite> connect feedback, signifiers and errors to familiar interfaces.</p>
-            <p>The project progression draws on <a href="https://hci.stanford.edu/courses/cs147/2026/au/calendar.html">Stanford’s Introduction to Human-Computer Interaction Design</a>. Comparing alternatives and documenting AI’s contribution draw on Carnegie Mellon’s <a href="https://nikmartelaro.com/ai-augmented-designer/">The AI Augmented Designer</a>.</p>
+          <div className="space-y-3">
+            <p>The open textbook <a href="https://introductiontohci.org/"><cite>Introduction to Human-Computer Interaction</cite></a> covers user research, prototyping, and evaluation.</p>
+            <p>The <a href="https://www.microsoft.com/en-us/haxtoolkit/playbook/">Microsoft HAX Playbook</a> offers a way to anticipate AI failures and design how people recover.</p>
           </div>
         }
       />

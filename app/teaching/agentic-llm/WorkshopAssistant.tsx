@@ -140,7 +140,7 @@ function SuggestedQuestions({
 export function WorkshopAssistant() {
   const [code, setCode] = useState("");
   const [codeReady, setCodeReady] = useState(false);
-  const [codeNote, setCodeNote] = useState("Stored in this browser tab and sent with each question.");
+  const [codeNote, setCodeNote] = useState("Use the workshop code provided by your instructor.");
   const [input, setInput] = useState("");
   const codeRef = useRef("");
   const endRef = useRef<HTMLDivElement>(null);
@@ -172,7 +172,8 @@ export function WorkshopAssistant() {
   }
 
   async function ask(text: string) {
-    if (codeReady) storeWorkshopCode(codeRef.current);
+    if (!codeReady || !codeRef.current.trim()) return;
+    storeWorkshopCode(codeRef.current);
     await sendMessage({ text });
   }
 
@@ -188,7 +189,7 @@ export function WorkshopAssistant() {
     e.preventDefault();
     updateCode(codeRef.current);
     setCodeNote(
-      codeRef.current.trim() ? "Saved for this tab." : "Cleared for this tab. You can still ask a question.",
+      codeRef.current.trim() ? "Saved for this tab." : "Enter the code provided by your instructor to ask a question.",
     );
   }
 
@@ -209,10 +210,11 @@ export function WorkshopAssistant() {
             </label>
             <input
               id="workshop-code"
+              type="password"
               value={code}
               onChange={(e) => {
                 updateCode(e.target.value);
-                setCodeNote("Stored in this browser tab and sent with each question.");
+                setCodeNote("Use the workshop code provided by your instructor.");
               }}
               onBlur={() => updateCode(codeRef.current)}
               autoComplete="off"
@@ -239,7 +241,7 @@ export function WorkshopAssistant() {
             <p className="text-sm text-slate-600">
               Ask about a notebook step, an environment error, or a TODO. Common stuck points:
             </p>
-            <SuggestedQuestions disabled={busy} onAsk={(question) => void ask(question)} layout="wrap" />
+            <SuggestedQuestions disabled={busy || !code.trim()} onAsk={(question) => void ask(question)} layout="wrap" />
           </div>
         )}
         {messages.map((m) => {
@@ -274,7 +276,7 @@ export function WorkshopAssistant() {
 
       <div className="shrink-0 border-t border-slate-200 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         {messages.length > 0 && (
-          <SuggestedQuestions disabled={busy} onAsk={(question) => void ask(question)} layout="scroll" />
+          <SuggestedQuestions disabled={busy || !code.trim()} onAsk={(question) => void ask(question)} layout="scroll" />
         )}
         {error && (
           <p role="alert" className="mb-2 text-xs text-amber-700">
@@ -291,7 +293,7 @@ export function WorkshopAssistant() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about the lab…"
             enterKeyHint="send"
-            disabled={busy}
+            disabled={busy || !code.trim()}
             className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-600 focus:border-teal-700 focus:outline-2 focus:outline-offset-2 focus:outline-teal-700 sm:text-sm"
           />
           {busy ? (
@@ -305,7 +307,7 @@ export function WorkshopAssistant() {
           ) : (
             <button
               type="submit"
-              disabled={!input.trim()}
+              disabled={!code.trim() || !input.trim()}
               className="min-h-[44px] shrink-0 rounded-lg bg-slate-950 px-3 py-2 text-sm font-medium text-white hover:bg-slate-900 disabled:opacity-50"
             >
               Send

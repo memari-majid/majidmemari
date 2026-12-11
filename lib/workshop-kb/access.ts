@@ -5,8 +5,7 @@ export function isWorkshopCodeAccepted(
   configured: string | undefined,
   provided: string | null | undefined,
 ): boolean {
-  if (configured == null || configured === "") return true;
-  return provided === configured;
+  return Boolean(configured?.trim()) && provided === configured;
 }
 
 export function createWorkshopRateLimiter(

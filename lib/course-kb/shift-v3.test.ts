@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import activities from '../../public/teaching/ai-solutions/assets/ta-activities.json' with { type: 'json' };
+import activities from '../../content/cedar-desk-demo.json' with { type: 'json' };
 import { emptyShiftRecord, exportShiftRecord, formatShiftMapping, recordNextRequest, recordShiftRun, runNextRequest, runShift, SHIFT_LIMITS, validateShiftMapping, validateShiftMappingDraft, validateShiftRecord, validateShiftWorkflow, type ShiftAction, type ShiftAcceptanceInput, type ShiftMapping, type ShiftRunActivity } from './shift-run';
 import { validateShiftClassification } from './shift-classifier';
 

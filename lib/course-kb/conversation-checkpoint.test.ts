@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { checkpointCourseConversation } from './conversation-checkpoint';
 import { parseCourseSession, serializeCourseSession } from './session';
 import type { CourseChatMessage, CourseLearningPhase } from './types';
-import { LEARNING_ACTIVITIES, learningStorageKeys } from './learning';
+import { learningStorageKeys } from './learning';
 
 const user = (phase?: CourseLearningPhase): CourseChatMessage => ({ id: 'question', role: 'user', parts: [{ type: 'text', text: 'Coach my recorded attempt.' }], ...(phase ? { metadata: { learningPhase: phase } } : {}) });
 const assistant = (phase?: CourseLearningPhase): CourseChatMessage => ({ id: 'reply', role: 'assistant', parts: [{ type: 'text', text: 'A partial explanation' }], ...(phase ? { metadata: { learningPhase: phase } } : {}) });
 
 test('closing revised-activity coaching checkpoints its interrupted request without rewriting earlier history', () => {
-  const keys = learningStorageKeys({ ...LEARNING_ACTIVITIES[5], activityRevision: 2 });
+  const keys = learningStorageKeys({ page: "unit-06.html", activityRevision: 2 });
   const earlier = 'Original earlier-activity conversation — preserved exactly.';
   const saved = new Map([[keys.previous[0].conversation, earlier]]);
   let stops = 0;

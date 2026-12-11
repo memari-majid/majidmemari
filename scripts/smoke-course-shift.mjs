@@ -26,7 +26,7 @@ registerHooks({
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { runShift, runNextRequest, validateShiftMapping, validateShiftWorkflow } = await import('../lib/course-kb/shift-run.ts');
-const activity = JSON.parse(await readFile(resolve(root, 'public/teaching/ai-solutions/assets/ta-activities.json'), 'utf8')).find(item => item.unit === 4);
+const activity = JSON.parse(await readFile(resolve(root, 'content/cedar-desk-demo.json'), 'utf8')).find(item => item.unit === 4);
 if (activity?.mode !== 'shift-run' || activity.activityRevision !== 2) throw new Error('This check requires the authored Unit 4 revision-2 shift activity.');
 
 const outputPath = resolve(root, 'docs/ai-solutions/evidence/shift-live-smoke-2026-11-12.json');

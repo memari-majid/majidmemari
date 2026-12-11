@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MockLanguageModelV3 } from 'ai/test';
 import { APICallError } from 'ai';
-import activities from '../../public/teaching/ai-solutions/assets/ta-activities.json' with { type: 'json' };
+import activities from '../../content/cedar-desk-demo.json' with { type: 'json' };
 import { createCourseAccess } from './access';
 import { createCourseChatHandler } from './chat';
 import { buildCourseSystemPrompt } from './prompt';

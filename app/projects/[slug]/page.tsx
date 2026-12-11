@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CourseLearningFeatures } from "@/app/components/CourseLearningFeatures";
 import { NavBar } from "@/app/components/NavBar";
 import { getProject, PROJECTS } from "@/lib/projects";
 import { PUBLICATIONS, publicationKindLabel } from "@/lib/publications";
@@ -58,13 +57,6 @@ export default async function ProjectPage({ params }: Props) {
             {project.sources && researchConnections.length === 0 && <section aria-labelledby="project-sources" className="mt-8 border-t border-slate-200 pt-6"><h2 id="project-sources" className="text-2xl font-semibold">{project.unpublished ? "Related literature" : "Published research"}</h2><ul className="mt-4 space-y-4">{project.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="block min-h-11 text-sm leading-relaxed text-teal-800 underline underline-offset-4">{source.title} ↗<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul></section>}
           </div>
         </div>
-        {project.slug === "building-ai-solutions" && (
-          <section aria-labelledby="course-experience" className="mt-8 border-t border-slate-200 pt-6">
-            <h2 id="course-experience" className="text-2xl font-semibold">Try the course</h2>
-            <p className="mt-3 mb-5 text-sm leading-relaxed text-slate-600">The supplied cases are illustrative practice.</p>
-            <CourseLearningFeatures headingLevel={3} />
-          </section>
-        )}
         {researchConnections.length > 0 && <section id="research" aria-labelledby="research-connections" className="mt-10 scroll-mt-28 border-t border-slate-200 pt-8">
           <h2 id="research-connections" className="text-2xl font-semibold">Research connections</h2>
           <ul className="mt-4 divide-y divide-slate-200">{researchConnections.map(({ publication, relationship }) => <li key={publication.id} className="py-5">

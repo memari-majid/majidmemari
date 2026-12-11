@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import activities from '../../public/teaching/ai-solutions/assets/ta-activities.json' with { type: 'json' };
+import activities from '../../content/cedar-desk-demo.json' with { type: 'json' };
 import { SHIFT_ACTION_TYPES, SHIFT_CONSEQUENCE_IDS, SHIFT_LIMITS, ShiftValidationError, emptyShiftRecord, exportShiftRecord, recordNextRequest, recordShiftRun, restoreShiftRecord, runNextRequest, runShift, validateShiftMapping, validateShiftRecord, validateShiftWorkflow, type ShiftAction, type ShiftActionType, type ShiftMapping, type ShiftRecord, type ShiftRunActivity } from './shift-run';
 
 // Preserve the revision-2 execution contract rather than silently reinterpreting

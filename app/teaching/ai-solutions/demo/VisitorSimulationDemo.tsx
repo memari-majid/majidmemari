@@ -222,10 +222,7 @@ export function VisitorSimulationDemo() {
         ) : null}
       </section>
 
-      <div className="mt-10 grid gap-5 rounded-3xl bg-slate-950 p-6 text-white sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
-        <div><p className="text-xs font-bold uppercase tracking-widest text-teal-200">Continue learning</p><h2 className="mt-2 font-serif text-2xl font-semibold">Design and test your own solution</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-200">The complete Unit 4 rehearsal lets you write a workflow, inspect and correct its interpretation, and use the Learning Companion to reason through your choices.</p></div>
-        <div className="flex flex-col gap-3 sm:flex-row md:flex-col"><a href="/teaching/ai-solutions/assistant?lesson=unit-04.html" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-5 text-center text-sm font-bold text-slate-950 hover:bg-teal-50">Open the full simulation →</a><a href="/teaching/ai-solutions/index.html" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-500 px-5 text-center text-sm font-bold text-white hover:bg-slate-800">Explore the course</a></div>
-      </div>
+      <Link href="/teaching/ai-solutions/overview" className="mt-8 inline-flex min-h-11 items-center text-sm font-semibold text-teal-800 underline underline-offset-4">Explore the course overview →</Link>
       <p className="mt-5 text-xs leading-6 text-slate-600">This public preview saves no responses and sends no data to the study collector. The authored outcomes are for practice; no real booking or customer is affected.</p>
     </div>
   );

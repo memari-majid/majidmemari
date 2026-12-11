@@ -208,7 +208,7 @@ test("a bounded provider timeout yields the no-AI route and releases access", as
 
 
 test("ten scripted inputs exercise the DI path, not a live-provider language evaluation", async () => {
-  const activity = JSON.parse(readFileSync(new URL("../../public/teaching/ai-solutions/assets/ta-activities.json", import.meta.url), "utf8"))[3];
+  const activity = JSON.parse(readFileSync(new URL("../../content/cedar-desk-demo.json", import.meta.url), "utf8"))[0];
   const v1 = validateShiftWorkflow(activity.fixtures.v1.workflow);
   const v2 = validateShiftWorkflow(activity.fixtures.v2.workflow);
   const base = (type: string, text: string, extra = {}) => ({ type, quote: text, ...extra });

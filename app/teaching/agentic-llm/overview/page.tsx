@@ -5,7 +5,7 @@ const companionPath = "/teaching/agentic-llm";
 const overviewPath = `${companionPath}/overview`;
 const title = "Building Agentic AI Applications with LLMs";
 const description =
-  "Explore the lab sequence for NVIDIA’s Deep Learning Institute workshop and open Dr. Majid Memari’s companion for notebook questions and troubleshooting.";
+  "Preview an instructor-led NVIDIA Deep Learning Institute workshop on agent workflows, tool use, and retrieval. Try a short routing decision from the perspective of a workflow designer.";
 const nvidiaCourse =
   "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-25+V1";
 
@@ -41,12 +41,12 @@ export default function AgenticLlmOverviewPage() {
       <CourseOverview
         title={title}
         description={description}
-        audience="Workshop participants working through the LLM agent labs"
-        format="Instructor-led workshop with an online companion"
+        audience="Developers exploring agent workflows with large language models"
+        format="Instructor-led workshop"
         facts={[
           { label: "Duration", value: "8 hours" },
         ]}
-        action={{ label: "Open the workshop companion", href: companionPath }}
+        action={{ label: "Try the routing example", href: "#routing-example" }}
         outcomes={[
           "Track state in a chat workflow and manage context limits.",
           "Return structured outputs and call tools with defined arguments.",
@@ -65,11 +65,14 @@ export default function AgenticLlmOverviewPage() {
         }
         resources={
           <div className="space-y-3">
-            <p>
-              Use the workshop companion for questions about notebook steps,
-              environment errors, or a TODO. If your instructor gives you a
-              workshop code, enter it in the companion.
-            </p>
+            <section id="routing-example" aria-labelledby="routing-heading" className="scroll-mt-24 space-y-2">
+              <h3 id="routing-heading">A shipment with two tracking numbers</h3>
+              <p>A customer asks “Where is my order?” The lookup tool finds two shipments for the same purchase. One has arrived and the other is still in transit. What should the agent do before giving the customer a delivery date?</p>
+              <details>
+                <summary className="cursor-pointer py-2 font-semibold">Compare your routing decision</summary>
+                <p>Show the status of each shipment using its own tracking record. If the customer wants a date for one item, ask which item they mean and look up that shipment. A date without the matching item and tracking record could describe the wrong delivery.</p>
+              </details>
+            </section>
             <a
               href={nvidiaCourse}
               className="font-semibold text-teal-800 underline underline-offset-4"

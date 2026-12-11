@@ -5,7 +5,7 @@ import type {
   ResearchStatus,
   ResearchAssessmentDesign,
 } from "./types";
-import { COURSE_KB_META } from "../course-kb/generated";
+import { studyCourseDigest } from "./course-revision";
 import { LEARNING_ACTIVITIES, isShiftRunActivity } from "../course-kb/learning";
 import {
   researchQuestionArtifacts,
@@ -659,7 +659,7 @@ export function researchFreeze(
 ): ResearchFreeze {
   const activity = LEARNING_ACTIVITIES.find(isShiftRunActivity)!;
   return {
-    courseDigest: COURSE_KB_META.sourceDigest,
+    courseDigest: studyCourseDigest,
     activityFingerprint: hash(JSON.stringify(activity)),
     engineCommit,
     activityRevision: activity.activityRevision,

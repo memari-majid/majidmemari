@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CourseOverview, CoursePageFrame } from "@/app/components/CourseOverview";
 
 const coursePath = "/teaching/ai-solutions";
 const overviewPath = `${coursePath}/overview`;
 const title = "AI Solution Studio";
 const description =
-  "A self-paced course on finding a real need, building a useful AI solution, testing it with users, and preparing it for real use.";
+  "Follow one project from a real need to a tested AI workflow. In the Cedar Desk demo, you can see how a change to the workflow affects what a customer is told.";
 
 export const metadata: Metadata = {
   title,
@@ -50,7 +49,7 @@ export default function AiSolutionStudioPage() {
           { label: "Structure", value: "12 units and one capstone" },
           { label: "Prerequisites", value: "None" },
         ]}
-        action={{ label: "Open the course", href: `${coursePath}/index.html` }}
+        action={{ label: "Try the Cedar Desk demo", href: `${coursePath}/demo` }}
         outcomes={[
           "Use evidence to choose a problem and decide where AI can help.",
           "Build a usable workflow that combines AI assistance with human judgment.",
@@ -69,16 +68,7 @@ export default function AiSolutionStudioPage() {
         }
         resources={
           <p>
-            The course portal includes assigned readings, interactive lessons, and
-            the fictional Cedar Desk case for learners who need a project starting
-            point.{" "}
-            <Link
-              href={`${coursePath}/demo`}
-              className="font-semibold text-teal-800 underline underline-offset-4"
-            >
-              Try the Cedar Desk simulation
-            </Link>
-            .
+            In the fictional Cedar Desk case, a staff member reviews a message about a booking. Run the workflow, inspect the response, and compare what happens after the review step changes.
           </p>
         }
       />
