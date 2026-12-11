@@ -5,6 +5,13 @@ export const hciCourse = {
   href: "/teaching/hci",
 };
 
+export const businessPmCourse = {
+  id: "business-ai-product-management",
+  title: "Business AI Product Management",
+  summary: "Choose an AI product opportunity, price it, and decide whether the evidence supports a launch.",
+  href: "/teaching/business-ai-product-management",
+};
+
 export const teachingLinks = [
   {
     id: "fde",
@@ -19,6 +26,7 @@ export const teachingLinks = [
     href: "/teaching/ai-solutions/overview",
   },
   hciCourse,
+  businessPmCourse,
   {
     id: "business-analytics",
     title: "AI in Business Analytics",

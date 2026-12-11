@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { lessonPath, lessons as hciLessons, readingGuidePath } from "@/lib/hci/course";
+import { weeks as businessPmWeeks, lessonPath as businessPmLessonPath } from "@/lib/business-ai-product-management";
 import { teachingLinks } from "@/lib/teaching-catalog";
 import { analyticsDocuments } from "@/lib/business-analytics";
 import { INDEXABLE_PATHS, absoluteUrl } from "@/lib/seo";
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...INDEXABLE_PATHS,
     ...readerPaths,
     ...teachingLinks.map(({ href }) => href),
+    ...businessPmWeeks.map(({ slug }) => businessPmLessonPath(slug)),
     readingGuidePath,
     ...hciLessons.map(({ slug }) => lessonPath(slug)),
     ...fdeLessons.map(({ id }) => fdeBase + "/" + id),
