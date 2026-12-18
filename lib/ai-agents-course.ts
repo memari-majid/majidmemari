@@ -1,5 +1,6 @@
 import course from "@/content/ai-agents-course.json";
 import videoMap from "@/content/ai-agents-videos.json";
+import { SITE_URL } from "@/lib/site";
 
 export type CourseVideo = {
   id: string;
@@ -22,7 +23,7 @@ export type CourseModule = {
 };
 
 /** YouTube video id (unlisted is fine) and the real duration in seconds. */
-export type VideoFile = { youtube: string; seconds?: number };
+export type VideoFile = { youtube: string; seconds?: number; uploaded?: string };
 
 export const aiAgentsModules = (course as { modules: CourseModule[] }).modules;
 const files = videoMap as Record<string, VideoFile>;
@@ -58,4 +59,84 @@ export const totalHours = aiAgentsModules.reduce((t, m) => t + moduleMinutes(m),
 export function splitReference(ref: string) {
   const m = ref.match(/^(.*?)(https:\/\/\S+?)\.?$/);
   return m ? { text: m[1].trim(), url: m[2] } : { text: ref, url: undefined };
+}
+
+export const aiAgentsCover = "/ai-agents/cover.jpg";
+export const aiAgentsInstructor =
+  "Dr. Majid Memari holds a Ph.D. in Computer Science and has about 10 years of experience in AI. He is an NVIDIA Deep Learning Institute Certified Instructor and was selected for the 2026 AI Utah 100.";
+
+const provider = { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Dr. Majid Memari", url: SITE_URL };
+
+/** schema.org Course for the overview page. */
+export function courseJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "@id": `${SITE_URL}${aiAgentsHref}#course`,
+    name: "Engineering AI Agents",
+    description:
+      "A free self-paced video course on building, evaluating and securing AI agents: LLMs, RAG, tool use, MCP, frameworks, design patterns, memory, multi-agent systems, optimization, benchmarks, LLM-as-a-judge, coding agents, safety and proactive agents.",
+    url: `${SITE_URL}${aiAgentsHref}`,
+    image: `${SITE_URL}${aiAgentsCover}`,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    educationalLevel: "Intermediate",
+    teaches: aiAgentsModules.map((m) => m.title),
+    provider,
+    instructor: provider,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "USD", category: "Free" },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Online",
+      courseWorkload: `PT${Math.round(totalHours)}H`,
+      instructor: provider,
+    },
+    hasPart: aiAgentsModules.map((m) => ({ "@type": "Course", name: m.title, url: `${SITE_URL}${moduleHref(m)}`, description: m.intro, provider })),
+  };
+}
+
+function isoDuration(sec: number) {
+  return `PT${Math.floor(sec / 60)}M${sec % 60}S`;
+}
+
+/** schema.org VideoObjects for the uploaded videos on a module page. */
+export function moduleJsonLd(m: CourseModule) {
+  const videos = m.videos.flatMap((v) => {
+    const f = files[v.id];
+    if (!f) return [];
+    return [{
+      "@type": "VideoObject",
+      name: v.title,
+      description: `${v.intro} ${v.takeaway}`.slice(0, 1000),
+      thumbnailUrl: [`https://i.ytimg.com/vi/${f.youtube}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${f.youtube}/hqdefault.jpg`],
+      uploadDate: f.uploaded ?? "2026-12-18",
+      ...(f.seconds ? { duration: isoDuration(f.seconds) } : {}),
+      embedUrl: `https://www.youtube.com/embed/${f.youtube}`,
+      contentUrl: `https://www.youtube.com/watch?v=${f.youtube}`,
+      url: `${SITE_URL}${moduleHref(m)}#${v.id}`,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      creator: provider,
+    }];
+  });
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Course", name: m.title, description: m.intro, url: `${SITE_URL}${moduleHref(m)}`, provider,
+        isPartOf: { "@id": `${SITE_URL}${aiAgentsHref}#course` },
+        hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", instructor: provider },
+        offers: { "@type": "Offer", price: 0, priceCurrency: "USD", category: "Free" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Teaching", item: `${SITE_URL}/teaching` },
+          { "@type": "ListItem", position: 2, name: "Engineering AI Agents", item: `${SITE_URL}${aiAgentsHref}` },
+          { "@type": "ListItem", position: 3, name: m.title, item: `${SITE_URL}${moduleHref(m)}` },
+        ],
+      },
+      ...videos,
+    ],
+  };
 }
