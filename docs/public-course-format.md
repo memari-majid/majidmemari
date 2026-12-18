@@ -24,3 +24,7 @@ Run the directory-wide format check against a running build or the production or
 ```sh
 python3 scripts/check-course-overviews.py https://www.majidmemari.com
 ```
+
+## Exception: Engineering AI Agents
+
+Majid asked on December 18, 2026 to host the full self-paced Engineering AI Agents course on the site, so `/teaching/ai-agents` publishes every module page with its videos and readings rather than only a preview. The reading text and structure come from `content/ai-agents-course.json`, which the teaching workspace exports (`courses/ai-agents/videos/export_site.py`). YouTube ids and durations go in `content/ai-agents-videos.json` as `{ "<video id>": { "youtube": "<id>", "seconds": 253 } }`. A module page shows a placeholder until its id is added.
