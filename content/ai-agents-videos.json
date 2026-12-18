@@ -38,5 +38,277 @@
  "ai-agents-how-language-models-are-trained": {
   "youtube": "BIuYpupqoAo",
   "seconds": 279
+ },
+ "ai-agents-inference-for-agent-builders": {
+  "youtube": "8Z0is4kxB1I",
+  "seconds": 272
+ },
+ "ai-agents-using-llms-inside-agents": {
+  "youtube": "xNq8UWBmDYY",
+  "seconds": 315
+ },
+ "ai-agents-why-retrieval-augmented-generation": {
+  "youtube": "p3AHYRPoFc4",
+  "seconds": 277
+ },
+ "ai-agents-building-the-index": {
+  "youtube": "DjHFp2vaME8",
+  "seconds": 257
+ },
+ "ai-agents-chunks-that-keep-their-context": {
+  "youtube": "bWztSKv_azg",
+  "seconds": 260
+ },
+ "ai-agents-fast-search-and-retrievers": {
+  "youtube": "qQtXCgq31nE",
+  "seconds": 258
+ },
+ "ai-agents-measuring-and-reranking-retrieval": {
+  "youtube": "uuxyhpUftAA",
+  "seconds": 252
+ },
+ "ai-agents-agentic-rag": {
+  "youtube": "SlXyLNhgX3o",
+  "seconds": 317
+ },
+ "ai-agents-why-agents-need-tools": {
+  "youtube": "qJluO5QFCI8",
+  "seconds": 247
+ },
+ "ai-agents-long-context-and-citations": {
+  "youtube": "CyYyBexMVS4",
+  "seconds": 244
+ },
+ "ai-agents-how-models-learned-to-call-tools": {
+  "youtube": "ER0ijYNAyOg",
+  "seconds": 259
+ },
+ "ai-agents-scaling-to-thousands-of-apis": {
+  "youtube": "HNUCS68TMEM",
+  "seconds": 258
+ },
+ "ai-agents-tool-interfaces-rest-function-calling-and-mcp": {
+  "youtube": "GN9hUzRSE7g",
+  "seconds": 261
+ },
+ "ai-agents-evaluating-tool-use": {
+  "youtube": "y73l5DKNpLw",
+  "seconds": 243
+ },
+ "ai-agents-engineering-agents-and-the-spectrum-of-agency": {
+  "youtube": "AYP1U_vrupE",
+  "seconds": 241
+ },
+ "ai-agents-dspy-from-signatures-to-optimizers": {
+  "youtube": "z8geOBAasmo",
+  "seconds": 271
+ },
+ "ai-agents-langgraph-and-durable-execution": {
+  "youtube": "QZ6SKlFbmqA",
+  "seconds": 254
+ },
+ "ai-agents-agent-harnesses-and-best-practices": {
+  "youtube": "LOPExVUxkW0",
+  "seconds": 239
+ },
+ "ai-agents-workflow-design-patterns": {
+  "youtube": "chZm_OMph3Q",
+  "seconds": 249
+ },
+ "ai-agents-composing-and-searching-workflows": {
+  "youtube": "cev9C2AQ41w",
+  "seconds": 253
+ },
+ "ai-agents-reasoning-self-correction-and-planning": {
+  "youtube": "hU7ZS_aCjN8",
+  "seconds": 258
+ },
+ "ai-agents-code-actions-and-a-minimal-harness": {
+  "youtube": "0vaRVUNqWiQ",
+  "seconds": 250
+ },
+ "ai-agents-context-management-patterns": {
+  "youtube": "XOFx6yGujZ4",
+  "seconds": 264
+ },
+ "ai-agents-why-agents-need-memory": {
+  "youtube": "jO7zB6kdr6E",
+  "seconds": 252
+ },
+ "ai-agents-designing-and-maintaining-memory": {
+  "youtube": "WKfohrBc9Yc",
+  "seconds": 280
+ },
+ "ai-agents-learning-procedures-from-experience": {
+  "youtube": "9UFjXEeas60",
+  "seconds": 250
+ },
+ "ai-agents-organizing-a-growing-memory": {
+  "youtube": "0_t_BO0Yo-0",
+  "seconds": 263
+ },
+ "ai-agents-measuring-memory-and-its-risks": {
+  "youtube": "nyRnmow-KEU",
+  "seconds": 255
+ },
+ "ai-agents-when-to-use-a-team-of-agents": {
+  "youtube": "2HmjzeMcK_Q",
+  "seconds": 270
+ },
+ "ai-agents-orchestrating-agent-teams": {
+  "youtube": "pjWIyw8VHqM",
+  "seconds": 251
+ },
+ "ai-agents-how-agents-communicate": {
+  "youtube": "nuNLOh9gEOk",
+  "seconds": 246
+ },
+ "ai-agents-coordinating-agent-teams": {
+  "youtube": "ROonc_aYNtQ",
+  "seconds": 241
+ },
+ "ai-agents-why-agent-teams-fail": {
+  "youtube": "s-QMsHY9IAw",
+  "seconds": 241
+ },
+ "ai-agents-why-optimize-and-few-shot-search": {
+  "youtube": "SvFruC-yyDI",
+  "seconds": 263
+ },
+ "ai-agents-prompt-optimizers-opro-mipro-and-gepa": {
+  "youtube": "kVyDQqanL0Y",
+  "seconds": 261
+ },
+ "ai-agents-training-agents-sft-and-rl": {
+  "youtube": "ZO7Ju906e4Y",
+  "seconds": 258
+ },
+ "ai-agents-distillation-self-improvement-and-strategy": {
+  "youtube": "wLlvdb0JCd8",
+  "seconds": 250
+ },
+ "ai-agents-evals-and-the-anatomy-of-a-benchmark": {
+  "youtube": "gzzN1CedRQk",
+  "seconds": 252
+ },
+ "ai-agents-writing-good-agent-tasks": {
+  "youtube": "1oYsYckg1Cg",
+  "seconds": 253
+ },
+ "ai-agents-running-and-maintaining-benchmarks": {
+  "youtube": "JbdJuWnJnHI",
+  "seconds": 252
+ },
+ "ai-agents-what-data-agents-need": {
+  "youtube": "Qttk58fDYRY",
+  "seconds": 242
+ },
+ "ai-agents-collecting-agent-data": {
+  "youtube": "634ZVxSMz1U",
+  "seconds": 245
+ },
+ "ai-agents-synthesizing-agent-data": {
+  "youtube": "NAnyYvRV-Jk",
+  "seconds": 241
+ },
+ "ai-agents-what-agent-data-teaches-by-accident": {
+  "youtube": "WwW4mqs82Ew",
+  "seconds": 244
+ },
+ "ai-agents-why-select-agent-data": {
+  "youtube": "j5qTt2qop34",
+  "seconds": 259
+ },
+ "ai-agents-checking-tasks-automatically": {
+  "youtube": "XL7xwXegJAk",
+  "seconds": 246
+ },
+ "ai-agents-tasks-a-model-can-learn-from": {
+  "youtube": "r0PV7Xo2z-w",
+  "seconds": 238
+ },
+ "ai-agents-choosing-trajectories-and-data-size": {
+  "youtube": "g4KpBCxcSkQ",
+  "seconds": 247
+ },
+ "ai-agents-from-exams-to-arenas": {
+  "youtube": "kp7KK-m-hR4",
+  "seconds": 262
+ },
+ "ai-agents-designing-an-agent-benchmark": {
+  "youtube": "TFZg6q5md80",
+  "seconds": 247
+ },
+ "ai-agents-a-tour-of-agent-benchmarks": {
+  "youtube": "vpAWemvGCpg",
+  "seconds": 252
+ },
+ "ai-agents-good-benchmarks-and-benchmaxing": {
+  "youtube": "s10SBPA8xLI",
+  "seconds": 260
+ },
+ "ai-agents-grading-agents-with-tests": {
+  "youtube": "lXpzbpKmENg",
+  "seconds": 244
+ },
+ "ai-agents-people-and-model-judges": {
+  "youtube": "41N_xT_iRNQ",
+  "seconds": 253
+ },
+ "ai-agents-agents-as-judges": {
+  "youtube": "cluhKlQAlB0",
+  "seconds": 241
+ },
+ "ai-agents-judge-biases-and-repeated-runs": {
+  "youtube": "hCwiYjRJY40",
+  "seconds": 244
+ },
+ "ai-agents-coding-agents-and-their-roots": {
+  "youtube": "kHaiWpR15Zw",
+  "seconds": 239
+ },
+ "ai-agents-how-coding-evaluation-grew-up": {
+  "youtube": "3HFUvHpVMz4",
+  "seconds": 266
+ },
+ "ai-agents-designing-coding-agent-harnesses": {
+  "youtube": "M1eFeq4H1_I",
+  "seconds": 235
+ },
+ "ai-agents-simple-harnesses-and-whats-next": {
+  "youtube": "ark6hizmdNY",
+  "seconds": 261
+ },
+ "ai-agents-why-agent-safety-is-different": {
+  "youtube": "ZP77ELBUNNY",
+  "seconds": 250
+ },
+ "ai-agents-when-agents-fail-on-their-own": {
+  "youtube": "hSjmtGdE3xg",
+  "seconds": 261
+ },
+ "ai-agents-attacks-misuse-and-collusion": {
+  "youtube": "xDhkIcWFxWc",
+  "seconds": 299
+ },
+ "ai-agents-defending-agents-by-design": {
+  "youtube": "E7_MADDRRWI",
+  "seconds": 249
+ },
+ "ai-agents-from-reactive-to-proactive": {
+  "youtube": "ZKCxeBr3k5M",
+  "seconds": 250
+ },
+ "ai-agents-how-proactive-agents-work": {
+  "youtube": "cVy6iyKlB-o",
+  "seconds": 246
+ },
+ "ai-agents-when-to-interrupt-and-what-comes-next": {
+  "youtube": "W8yp7oPRTcM",
+  "seconds": 246
+ },
+ "ai-agents-evaluating-and-trusting-proactive-agents": {
+  "youtube": "8ktMvjcYSLg",
+  "seconds": 270
  }
 }
