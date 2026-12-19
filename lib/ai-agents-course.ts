@@ -73,7 +73,7 @@ export function courseJsonLd() {
     "@context": "https://schema.org",
     "@type": "Course",
     "@id": `${SITE_URL}${aiAgentsHref}#course`,
-    name: "Engineering AI Agents",
+    name: "Building AI Agents",
     description:
       "A free self-paced video course on building, evaluating and securing AI agents: LLMs, RAG, tool use, MCP, frameworks, design patterns, memory, multi-agent systems, optimization, benchmarks, LLM-as-a-judge, coding agents, safety and proactive agents.",
     url: `${SITE_URL}${aiAgentsHref}`,
@@ -132,7 +132,7 @@ export function moduleJsonLd(m: CourseModule) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Teaching", item: `${SITE_URL}/teaching` },
-          { "@type": "ListItem", position: 2, name: "Engineering AI Agents", item: `${SITE_URL}${aiAgentsHref}` },
+          { "@type": "ListItem", position: 2, name: "Building AI Agents", item: `${SITE_URL}${aiAgentsHref}` },
           { "@type": "ListItem", position: 3, name: m.title, item: `${SITE_URL}${moduleHref(m)}` },
         ],
       },

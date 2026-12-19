@@ -55,7 +55,7 @@ export default function AiAgentsOverview() {
         }
         resources={
           <div className="space-y-3">
-            <p>Prefer YouTube? Watch every video in order in the <a href="https://www.youtube.com/playlist?list=PLMvpUhM4szxs">Engineering AI Agents playlist</a>.</p>
+            <p>Prefer YouTube? Watch every video in order in the <a href="https://www.youtube.com/playlist?list=PLMvpUhM4szxs">Building AI Agents playlist</a>.</p>
             <p><strong>About the instructor.</strong> {aiAgentsInstructor} <a href="/about">More about Majid</a>.</p>
             <p>The topic sequence follows the public lecture series <a href="https://cs329z.stanford.edu/">Engineering AI Agents (CS329Z)</a> at Stanford. The narration, visuals and readings here are original, and this course is not affiliated with or endorsed by Stanford.</p>
             <p>Lilian Weng’s <a href="https://lilianweng.github.io/posts/2023-06-23-agent/">LLM Powered Autonomous Agents</a> is a good free overview to read alongside the first modules. Each module page lists the papers behind every video.</p>
