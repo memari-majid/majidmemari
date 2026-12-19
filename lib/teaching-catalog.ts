@@ -22,7 +22,7 @@ export const appliedAiCourse = {
 export const aiAgentsCourse = {
   id: "ai-agents",
   title: "Building AI Agents",
-  summary: "A free self-paced video course on building, evaluating and securing AI agents, with readings for every video.",
+  summary: "A self-paced video course on building, evaluating and securing AI agents, with readings for every video.",
   href: "/teaching/ai-agents",
 };
 

@@ -8,13 +8,13 @@ import {
 
 const { title, summary, href } = aiAgentsCourse;
 const description =
-  "A free course by Dr. Majid Memari (Ph.D. in Computer Science). Learn how AI agents work, from language models, retrieval and tools to memory, multi-agent systems, evaluation and safety. Each module pairs short narrated videos with a reading you can study at your own pace.";
+  "A course by Dr. Majid Memari (Ph.D. in Computer Science). Learn how AI agents work, from language models, retrieval and tools to memory, multi-agent systems, evaluation and safety. Each module pairs short narrated videos with a reading you can study at your own pace.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: href },
-  keywords: ["AI agents course", "free AI agents course", "agentic AI", "LLM agents", "RAG", "tool use", "MCP",
+  keywords: ["AI agents course", "agentic AI", "LLM agents", "RAG", "tool use", "MCP",
     "multi-agent systems", "LLM evaluation", "LLM as a judge", "coding agents", "AI safety", "prompt injection"],
-  openGraph: { title: `${title}: free AI agents course`, description, url: href, type: "website", images: [{ url: aiAgentsCover, width: 1280, height: 720 }] },
+  openGraph: { title: `${title}: an AI agents course`, description, url: href, type: "website", images: [{ url: aiAgentsCover, width: 1280, height: 720 }] },
   twitter: { card: "summary_large_image", title, description, images: [aiAgentsCover] },
 };
 
@@ -29,7 +29,7 @@ export default function AiAgentsOverview() {
         description={description}
         audience="Developers, students and technical professionals who use language models and want to build agents"
         format={`Self-paced · ${aiAgentsModules.length} modules · ${totalVideos} videos · about ${Math.round(totalHours * 2) / 2} hours of video`}
-        facts={[{ label: "Instructor", value: "Dr. Majid Memari, Ph.D. in Computer Science, about 10 years in AI" }, { label: "Cost", value: "Free, no sign-in" }, { label: "Prerequisites", value: "Basic Python and some familiarity with chat models" }]}
+        facts={[{ label: "Instructor", value: "Dr. Majid Memari, Ph.D. in Computer Science, about 10 years in AI" }, { label: "Prerequisites", value: "Basic Python and some familiarity with chat models" }]}
         action={{ label: "Start the first module", href: moduleHref(first) }}
         outcomes={[
           "Explain what makes a system an agent, and choose between a workflow and an autonomous agent for a task.",
@@ -58,7 +58,7 @@ export default function AiAgentsOverview() {
             <p>Prefer YouTube? Watch every video in order in the <a href="https://www.youtube.com/playlist?list=PLMvpUhM4szxs">Building AI Agents playlist</a>.</p>
             <p><strong>About the instructor.</strong> {aiAgentsInstructor} <a href="/about">More about Majid</a>.</p>
             <p>The topic sequence follows the public lecture series <a href="https://cs329z.stanford.edu/">Engineering AI Agents (CS329Z)</a> at Stanford. The narration, visuals and readings here are original, and this course is not affiliated with or endorsed by Stanford.</p>
-            <p>Lilian Weng’s <a href="https://lilianweng.github.io/posts/2023-06-23-agent/">LLM Powered Autonomous Agents</a> is a good free overview to read alongside the first modules. Each module page lists the papers behind every video.</p>
+            <p>Lilian Weng’s <a href="https://lilianweng.github.io/posts/2023-06-23-agent/">LLM Powered Autonomous Agents</a> is a good overview to read alongside the first modules. Each module page lists the papers behind every video.</p>
           </div>
         }
       />
