@@ -636,7 +636,7 @@
        "text": "The speedup depends on how often the draft is right. Predictable text, like code, gets more drafts accepted than looser text, like summaries. Drafting more tokens at once can help, up to the point where most of them get rejected."
       }
      ],
-     "takeaway": "Full attention is powerful but costly on long contexts, prefill and decode hit different limits, the KV cache grows with every token, and speculative decoding buys speed for free.",
+     "takeaway": "Full attention is powerful but costly on long contexts, prefill and decode hit different limits, the KV cache grows with every token, and speculative decoding buys speed without losing quality.",
      "check": null,
      "readings": [
       "Vaswani, A., et al. (2017). Attention is all you need. NeurIPS.",
@@ -647,7 +647,7 @@
       "Leviathan, Y., Kalman, M., & Matias, Y. (2023). Fast inference from transformers via speculative decoding. ICML.",
       "Chen, C., et al. (2023). Accelerating large language model decoding with speculative sampling. arXiv:2302.01318."
      ],
-     "words": 683
+     "words": 684
     },
     {
      "id": "ai-agents-using-llms-inside-agents",
@@ -3734,7 +3734,7 @@
     {
      "id": "ai-agents-designing-coding-agent-harnesses",
      "title": "Designing coding agent harnesses",
-     "intro": "Put a model in a terminal with a real codebase and odd things happen. This section covers: early harness fixes, free agents versus fixed workflows, and sampling many attempts.",
+     "intro": "Put a model in a terminal with a real codebase and odd things happen. This section covers: early harness fixes, open-ended agents versus fixed workflows, and sampling many attempts.",
      "sections": [
       {
        "title": "When silence confuses",

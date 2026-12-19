@@ -75,7 +75,7 @@ export function courseJsonLd() {
     "@id": `${SITE_URL}${aiAgentsHref}#course`,
     name: "Building AI Agents",
     description:
-      "A free self-paced video course on building, evaluating and securing AI agents: LLMs, RAG, tool use, MCP, frameworks, design patterns, memory, multi-agent systems, optimization, benchmarks, LLM-as-a-judge, coding agents, safety and proactive agents.",
+      "A self-paced video course on building, evaluating and securing AI agents: LLMs, RAG, tool use, MCP, frameworks, design patterns, memory, multi-agent systems, optimization, benchmarks, LLM-as-a-judge, coding agents, safety and proactive agents.",
     url: `${SITE_URL}${aiAgentsHref}`,
     image: `${SITE_URL}${aiAgentsCover}`,
     inLanguage: "en",
@@ -84,7 +84,7 @@ export function courseJsonLd() {
     teaches: aiAgentsModules.map((m) => m.title),
     provider,
     instructor: provider,
-    offers: { "@type": "Offer", price: 0, priceCurrency: "USD", category: "Free" },
+    offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "Online",
@@ -126,7 +126,7 @@ export function moduleJsonLd(m: CourseModule) {
         "@type": "Course", name: m.title, description: m.intro, url: `${SITE_URL}${moduleHref(m)}`, provider,
         isPartOf: { "@id": `${SITE_URL}${aiAgentsHref}#course` },
         hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", instructor: provider },
-        offers: { "@type": "Offer", price: 0, priceCurrency: "USD", category: "Free" },
+        offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
       },
       {
         "@type": "BreadcrumbList",

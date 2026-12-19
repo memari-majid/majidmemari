@@ -18,8 +18,8 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = findModule((await params).module);
   if (!m) return {};
-  const title = `${m.title}: free AI agents lessons | ${aiAgentsCourse.title}`;
-  const description = `${m.intro} ${m.videos.length} free video lessons with notes by Dr. Majid Memari.`;
+  const title = `${m.title}: AI agents lessons | ${aiAgentsCourse.title}`;
+  const description = `${m.intro} ${m.videos.length} video lessons with notes by Dr. Majid Memari.`;
   return {
     title, description, alternates: { canonical: moduleHref(m) },
     keywords: ["AI agents", m.title, ...m.videos.map((v) => v.title)],
