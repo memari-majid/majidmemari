@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CoursePageFrame } from "@/app/components/CourseOverview";
 import { aiAgentsCourse } from "@/lib/teaching-catalog";
 import {
-  aiAgentsModules, findModule, moduleHref, moduleMinutes, splitReference, videoFile, videoMinutes,
+  aiAgentsCover, aiAgentsInstructor, aiAgentsModules, findModule, moduleJsonLd, moduleHref, moduleMinutes, splitReference, videoFile, videoMinutes,
 } from "@/lib/ai-agents-course";
 
 type Props = { params: Promise<{ module: string }> };
@@ -18,10 +18,13 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = findModule((await params).module);
   if (!m) return {};
-  const title = `${m.title} | ${aiAgentsCourse.title}`;
+  const title = `${m.title}: free AI agents lessons | ${aiAgentsCourse.title}`;
+  const description = `${m.intro} ${m.videos.length} free video lessons with notes by Dr. Majid Memari.`;
   return {
-    title, description: m.intro, alternates: { canonical: moduleHref(m) },
-    openGraph: { title, description: m.intro, url: moduleHref(m) },
+    title, description, alternates: { canonical: moduleHref(m) },
+    keywords: ["AI agents", m.title, ...m.videos.map((v) => v.title)],
+    openGraph: { title, description, url: moduleHref(m), type: "website", images: [{ url: aiAgentsCover, width: 1280, height: 720 }] },
+    twitter: { card: "summary_large_image", title, description, images: [aiAgentsCover] },
   };
 }
 
@@ -39,6 +42,7 @@ export default async function ModulePage({ params }: Props) {
 
   return (
     <CoursePageFrame title={aiAgentsCourse.title} href={aiAgentsCourse.href}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(moduleJsonLd(m)) }} />
       <article className="mx-auto max-w-3xl text-[#203955]">
         <header className="border-b border-slate-200 pb-8">
           <p className="text-sm font-semibold text-teal-800">Module {m.number} of {aiAgentsModules.length}</p>
@@ -116,7 +120,8 @@ export default async function ModulePage({ params }: Props) {
           );
         })}
 
-        <p className="mt-8 text-sm italic text-slate-500">{m.source_note} Not affiliated with or endorsed by Stanford.</p>
+        <p className="mt-8 text-sm text-slate-600"><strong>About the instructor.</strong> {aiAgentsInstructor} <a href="/about" className="text-teal-800 underline underline-offset-4">About Majid</a></p>
+        <p className="mt-3 text-sm italic text-slate-500">{m.source_note} Not affiliated with or endorsed by Stanford.</p>
         <nav aria-label="Module navigation" className="mt-8 flex flex-wrap justify-between gap-4">
           {prev ? <Link href={moduleHref(prev)} className="text-teal-800 underline underline-offset-4">← {prev.number}. {prev.title}</Link> : <span />}
           {next ? <Link href={moduleHref(next)} className="text-teal-800 underline underline-offset-4">{next.number}. {next.title} →</Link>
