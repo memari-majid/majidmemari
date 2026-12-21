@@ -19,3 +19,9 @@ npm run start
 ```
 
 With the server running, use a second terminal to run `python3 scripts/check-course-overviews.py http://localhost:3000`. Test the demo signed out on desktop and mobile. Confirm retired lesson and download URLs no longer serve course materials.
+
+## Where files go
+
+- Save every file inside this repo. Never write to ~/Desktop, ~/Downloads, ~/Documents outside GitHub, ~/.codex, /tmp or any other location on this Mac. Use a gitignored folder inside the repo for scratch work.
+- Extra git worktrees go in .worktrees/<name> inside the repo, and old snapshots go in .archive/.
+- Large files (rendered video, audio, big PDFs) stay local inside the repo and are gitignored. Everything else is committed and pushed.
