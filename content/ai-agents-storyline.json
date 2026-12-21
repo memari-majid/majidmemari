@@ -1,0 +1,263 @@
+{
+ "runningCase": "One system runs through the whole course: a campus IT help desk agent. It answers questions from IT articles, looks up devices and accounts, opens and fixes tickets through tools, remembers people and past problems, works with specialist agents, is trained and evaluated on help desk tasks, maintains its own scripts with a coding agent, must resist injected tickets, and eventually warns people before problems happen. Each module adds one capability or one kind of evidence to that system.",
+ "stages": [
+  {
+   "id": "foundations",
+   "name": "Foundations",
+   "question": "What is an agent, and what does the model at its core compute?",
+   "modules": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "knowledge",
+   "name": "Knowledge and action",
+   "question": "How does the agent find what it needs to know, and act on other systems?",
+   "modules": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "architecture",
+   "name": "Architecture",
+   "question": "How is the agent structured: frameworks, patterns, memory and teams?",
+   "modules": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "improvement",
+   "name": "Improvement",
+   "question": "How do we make the agent better, with prompts, weights, environments and data?",
+   "modules": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "evaluation",
+   "name": "Evaluation",
+   "question": "How do we know it got better, and can we trust the grader?",
+   "modules": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "practice",
+   "name": "Practice and responsibility",
+   "question": "What changes when agents write code, face attackers and act without being asked?",
+   "modules": [
+    15,
+    16,
+    17
+   ]
+  }
+ ],
+ "modules": {
+  "1": {
+   "question": "What is an AI agent, and what is it made of?",
+   "buildsOn": "This is the starting point. Every later module expands one part of the map drawn here: the loop, the five components, reasoning, memory, tools and reliability.",
+   "example": "The help desk agent is introduced: a loop that reads a request, searches articles, checks a device record and replies or opens a ticket.",
+   "leadsTo": "Every component runs on a language model. Before building further, module 2 opens that model up.",
+   "bridges": [
+    "With a definition in hand, the next lesson traces which model abilities made agents possible.",
+    "Those abilities come together in five components every agent shares.",
+    "The first component to examine in detail is reasoning inside the loop.",
+    "Reasoning in one agent extends to several agents, and to memory that outlasts one run.",
+    "Memory gives the agent its past; tools let it act on the present.",
+    "With tools, the agent can do many things; the next question is when to let it choose and how reliable it is.",
+    "Reliability in the lab is one thing; the last lesson looks at agents in real use."
+   ]
+  },
+  "2": {
+   "question": "What does the model at the core of an agent compute, and what does that imply for building agents?",
+   "buildsOn": "Module 1 treated the model as one component. This module explains it just far enough to make better decisions about decoding, cost and context.",
+   "example": "Choices for the help desk agent follow directly: low temperature for tool arguments, a context budget, and a plan for compacting long sessions.",
+   "leadsTo": "A model only knows what it was trained on. Module 3 gives the agent knowledge from documents.",
+   "bridges": [
+    "Knowing what the model computes, the next lesson shows how it learned to compute it.",
+    "A trained model still has to run; inference sets the cost and speed of every agent step.",
+    "These limits turn into practical rules for using models inside an agent."
+   ]
+  },
+  "3": {
+   "question": "How does an agent find knowledge its model does not have?",
+   "buildsOn": "Module 2 showed that the model's knowledge is fixed at training time and that context is a limited budget. Retrieval fills that budget with the right evidence.",
+   "example": "The help desk agent indexes 400 IT articles, retrieves the relevant passages for each question, and learns to decide when to search again.",
+   "leadsTo": "Retrieval is one kind of tool. Module 4 generalizes to tools of every kind.",
+   "bridges": [
+    "The case for retrieval made, the next step is building the index.",
+    "Chunking loses context; the next lesson gives it back.",
+    "With good chunks, search must be fast and must match both words and meaning.",
+    "Fast search needs measuring, and a short list can be reordered with a better model.",
+    "So far retrieval was a fixed step; the last lesson lets the agent control it."
+   ]
+  },
+  "4": {
+   "question": "How does an agent act on systems outside the model, and how do we check that it does so correctly?",
+   "buildsOn": "Module 3 used one tool, search. This module covers tools in general: why they are needed, how models learned them, the interfaces, and evaluation.",
+   "example": "The help desk agent gets device lookup, ticket and password reset tools, exposed through one protocol with server side permission checks.",
+   "leadsTo": "With knowledge and tools in place, module 5 asks how to engineer the whole system with frameworks.",
+   "bridges": [
+    "Before adding tools, one more alternative: could a long context replace them?",
+    "Tools are needed; the next lesson shows how models learned to call them.",
+    "Learning a few tools is one problem; thousands of APIs is another.",
+    "Calls at scale need standard interfaces.",
+    "With interfaces defined, the last lesson measures whether calls are right."
+   ]
+  },
+  "5": {
+   "question": "How do we engineer an agent as a system, and which framework fits which level of agency?",
+   "buildsOn": "Modules 3 and 4 added capabilities. This module asks how to assemble, run and evaluate them as one system.",
+   "example": "The help desk splits into a model call for FAQs, a workflow for password resets and an agent for diagnosis, each built with the framework that fits.",
+   "leadsTo": "Frameworks provide plumbing; module 6 gives the design patterns built on top of it.",
+   "bridges": [
+    "The first framework, DSPy, treats the agent as a program to be optimized.",
+    "For long, stateful workflows, the next lesson turns to graphs and durable execution.",
+    "Around any framework sits the harness, which changes results more than expected."
+   ]
+  },
+  "6": {
+   "question": "Which reusable patterns solve recurring design problems in workflows and agents?",
+   "buildsOn": "Module 5 chose frameworks. This module names the patterns that appear inside them, from routing to context management.",
+   "example": "The help desk routes easy questions to a small model, plans outage checks up front, acts in code for batch checks, and masks old observations in long diagnostic runs.",
+   "leadsTo": "Context management offloads facts outside the window. Module 7 turns that into a full memory system.",
+   "bridges": [
+    "The five patterns combine; the next lesson shows real compositions and automatic search over them.",
+    "From workflow patterns to agent patterns: reasoning, self-correction and planning.",
+    "Reasoning leads to actions; the next lesson lets those actions be code.",
+    "Code actions produce long outputs; the last pattern keeps the context focused."
+   ]
+  },
+  "7": {
+   "question": "What should an agent remember, how should memory be stored and maintained, and what can go wrong?",
+   "buildsOn": "Module 6 offloaded facts from the context. This module makes memory a designed component with types, storage, maintenance and evaluation.",
+   "example": "The help desk agent remembers each person's devices, past tickets and verified fixes, with dates and sources.",
+   "leadsTo": "One agent's memory can be shared by several agents. Module 8 covers teams.",
+   "bridges": [
+    "Having seen why memory matters, the next lesson designs it.",
+    "Facts are one kind of memory; procedures learned from experience are another.",
+    "As memory grows, it must be organized and scored for retrieval.",
+    "Finally, memory systems need measurement and protection."
+   ]
+  },
+  "8": {
+   "question": "When is a team of agents worth its cost, and how should it be organized?",
+   "buildsOn": "Modules 1 to 7 built one capable agent. This module asks when to split work across several and how to keep them coordinated.",
+   "example": "The help desk adds a triage agent, a network specialist and an accounts agent with separate permissions.",
+   "leadsTo": "With the architecture complete, module 9 turns to improving the agent itself.",
+   "bridges": [
+    "If a team is justified, the next question is how to organize it.",
+    "Organization defines who talks to whom; the next lesson covers how they talk.",
+    "Communication needs coordination so that work does not collide.",
+    "Even well coordinated teams fail; the last lesson catalogs how."
+   ]
+  },
+  "9": {
+   "question": "How can an agent be improved by changing its context or its weights?",
+   "buildsOn": "Modules 5 to 8 designed the system. Improvement needs the three ingredients from module 5: a system, data and a metric.",
+   "example": "The help desk program is optimized on 100 labeled questions, then a smaller model is trained on verified trajectories.",
+   "leadsTo": "Every optimizer needs tasks and a metric. Module 10 builds the benchmarks that provide them.",
+   "bridges": [
+    "Demonstrations are one lever; instructions are another.",
+    "When prompts reach their limit, the weights can change.",
+    "The last lesson compares distillation and self-improvement and when each fits."
+   ]
+  },
+  "10": {
+   "question": "How do we build benchmarks that measure agents reliably?",
+   "buildsOn": "Module 9 needed tasks and metrics. This module builds them: instructions, environments, tests and reference solutions.",
+   "example": "The help desk suite gets versioned tasks such as a broken print queue, each with tests and a reference fix.",
+   "leadsTo": "The same tasks and environments also serve as training data. Module 11 covers that data.",
+   "bridges": [
+    "Knowing what a task contains, the next lesson writes good ones.",
+    "Good tasks must then be run and maintained at scale."
+   ]
+  },
+  "11": {
+   "question": "What data do agents learn from, and how is it collected or synthesized?",
+   "buildsOn": "Module 10 built environments for evaluation; this module uses them, and recorded work, as training data.",
+   "example": "The help desk collects technician sessions, converts tutorials, and injects faults into a print server to create tasks.",
+   "leadsTo": "Abundant data must be filtered. Module 12 selects and cleans it.",
+   "bridges": [
+    "With the kinds of data named, the next lesson collects them from people and the web.",
+    "Where collected data runs out, models can synthesize more.",
+    "All data also teaches things by accident."
+   ]
+  },
+  "12": {
+   "question": "Which agent data is worth training on?",
+   "buildsOn": "Module 11 produced more data than can be used well. Selection decides what reaches training.",
+   "example": "A pool of 10,000 synthesized help desk tasks is filtered to about 2,100 valid, learnable ones.",
+   "leadsTo": "Training and selection need a trustworthy measure of progress. Module 13 turns to benchmarks for evaluation.",
+   "bridges": [
+    "Validity can be checked automatically at scale.",
+    "Valid tasks must also be at the right difficulty.",
+    "From tasks to trajectories: what to keep and how much."
+   ]
+  },
+  "13": {
+   "question": "How do benchmarks tell us whether an agent improved, and when should we doubt them?",
+   "buildsOn": "Modules 10 to 12 built tasks for training. This module reads benchmark results critically.",
+   "example": "The help desk team writes a benchmark card and checks whether model differences exceed the error bars.",
+   "leadsTo": "Every score rests on a grader. Module 14 examines tests, people and model judges.",
+   "bridges": [
+    "The history leads to the design of an agent benchmark.",
+    "With the design dimensions in place, the next lesson tours the main benchmarks.",
+    "The last lesson asks what makes a benchmark good and how scores get gamed."
+   ]
+  },
+  "14": {
+   "question": "How are agents graded, and how far can each kind of grader be trusted?",
+   "buildsOn": "Module 13 treated scores as given. This module looks at where they come from.",
+   "example": "Help desk replies are graded by tests where possible, by a judge validated against help desk leads, and by an agent judge that tries fixed web forms.",
+   "leadsTo": "With building, training and evaluation covered, module 15 applies everything to coding agents.",
+   "bridges": [
+    "Tests leave gaps that people and model judges can fill.",
+    "Judges that only read can be extended into judges that act.",
+    "Every judge has biases, and every agent varies between runs."
+   ]
+  },
+  "15": {
+   "question": "What makes coding agents work, and what did their evaluation teach the field?",
+   "buildsOn": "Coding agents combine the loop (module 1), tools (module 4), harnesses (module 5) and evaluation (modules 13 and 14) in their most mature form.",
+   "example": "A coding agent maintains the help desk's own tool scripts, fixing and testing them.",
+   "leadsTo": "Agents that edit code and systems can do damage. Module 16 covers safety.",
+   "bridges": [
+    "From the roots of coding agents to how their evaluation grew up.",
+    "Realistic evaluation demanded new harnesses.",
+    "Stronger models then made most of that harness unnecessary."
+   ]
+  },
+  "16": {
+   "question": "How can agents cause harm by accident or under attack, and how do we design against it?",
+   "buildsOn": "Every capability added in earlier modules, especially tools and memory, is also a route to harm.",
+   "example": "The help desk agent is threat modeled, audited for false completion claims, tested against injected tickets and redesigned so untrusted text never reaches the model that acts.",
+   "leadsTo": "The final step is an agent that acts before being asked. Module 17 covers proactive agents.",
+   "bridges": [
+    "Safety starts with accidents that need no attacker.",
+    "Then come attackers, misuse and collusion.",
+    "The last lesson builds the defenses into the design."
+   ]
+  },
+  "17": {
+   "question": "When should an agent act without being asked, and how do we evaluate and trust it?",
+   "buildsOn": "Proactive agents use every earlier piece: a user model built on memory, tools to act, evaluation to measure value, and safety to protect privacy.",
+   "example": "The help desk agent warns students before their Wi-Fi certificates expire, at times that do not interrupt exams.",
+   "leadsTo": "This closes the course. The help desk agent now draws on every module, and each module can be revisited when one of its parts needs work.",
+   "bridges": [
+    "From the idea to the architecture of a proactive agent.",
+    "With a user model in place, the agent must decide when to speak up.",
+    "Finally, proactive help is judged by whether it was wanted and trusted."
+   ]
+  }
+ }
+}

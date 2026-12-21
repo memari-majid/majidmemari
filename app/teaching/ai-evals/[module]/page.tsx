@@ -8,7 +8,7 @@ import {
 } from "@/lib/ai-evals-course";
 import { moduleOpener, moduleStory, stageNumber, stageOf } from "@/lib/ai-evals-storyline";
 import { OpenerVideo } from "../OpenerVideo";
-import { VideoNotes } from "../VideoNotes";
+import { LessonNotes } from "@/app/components/LessonNotes";
 import { CourseMap } from "../CourseMap";
 
 type Props = { params: Promise<{ module: string }> };
@@ -109,7 +109,7 @@ export default async function ModulePage({ params }: Props) {
                   </div>
                 )}
               </div>
-              <VideoNotes notes={v.notes} module={m.number} firstEquation={eqStart[n]} />
+              <LessonNotes notes={v.notes} module={m.number} firstEquation={eqStart[n]} />
               <div className="mt-6 text-[1.02rem] leading-relaxed">
                 {v.readings.length > 0 && (
                   <div>

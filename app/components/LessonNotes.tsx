@@ -1,8 +1,17 @@
-import type { VideoNotes as Notes } from "@/lib/ai-evals-course";
+// Text fields hold escaped HTML with inline MathML, produced by each course's exporter.
+export type LessonNotesData = {
+  summary: string;
+  terms: { term: string; def: string }[];
+  formulas: { label: string; note: string; mathml: string }[];
+  example: { title: string; setup: string; steps: string[]; result: string } | null;
+  exercise: { q: string; a: string } | null;
+  pitfalls: string[];
+  connects: string;
+};
 
 // Written notes for each lesson. They complement the recorded lecture with what is better read than heard:
 // definitions, numbered equations, a worked example, an exercise. Equations are numbered within the module.
-export function VideoNotes({ notes, module, firstEquation }: { notes: Notes; module: number; firstEquation: number }) {
+export function LessonNotes({ notes, module, firstEquation }: { notes: LessonNotesData; module: number; firstEquation: number }) {
   return (
     <div className="mt-6 space-y-6 text-[1.02rem] leading-relaxed">
       <div>
