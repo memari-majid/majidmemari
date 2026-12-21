@@ -5,7 +5,8 @@ import { aiEvalsCourse } from "@/lib/teaching-catalog";
 import {
   aiEvalsCover, aiEvalsInstructor, aiEvalsModules, courseJsonLd, moduleHref, moduleMinutes, totalHours, totalVideos,
 } from "@/lib/ai-evals-course";
-import { moduleStory, runningCase } from "@/lib/ai-evals-storyline";
+import { courseIntroVideo, moduleStory, runningCase } from "@/lib/ai-evals-storyline";
+import { OpenerVideo } from "./OpenerVideo";
 import { CourseMap } from "./CourseMap";
 
 const { title, summary, href } = aiEvalsCourse;
@@ -43,9 +44,10 @@ export default function AiEvalsOverview() {
         curriculum={
           <div className="space-y-5">
             <p>The course follows one path in five stages. Each stage answers a question you have to settle before you can trust an AI system, and each module answers one part of it. Read the map from top to bottom: every stage builds on the evidence from the one before, and the last module loops back to the start.</p>
+            <OpenerVideo video={courseIntroVideo} title="Evaluating AI Systems: how the course fits together" label="Start here: how the course fits together" />
             <CourseMap />
             <p className="rounded-md border-l-4 border-teal-700 bg-[#e7efeb] p-4"><strong>One system, start to finish.</strong> {runningCase}</p>
-            <p>Each module opens with a short video that shows where it fits, then alternates lesson videos and reading. Each lesson also works on its own, so you can come back to a single topic later.</p>
+            <p>Each module opens with a two minute video that shows where it sits on the map, recaps what came before and sets the question. Then come the lesson videos and readings. Each lesson also works on its own, so you can come back to a single topic later.</p>
             <ol className="divide-y divide-slate-200 border-y border-slate-200">
               {aiEvalsModules.map((m) => (
                 <li key={m.slug} className="py-3">
