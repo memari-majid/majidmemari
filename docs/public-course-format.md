@@ -28,3 +28,5 @@ python3 scripts/check-course-overviews.py https://www.majidmemari.com
 ## Exception: Building AI Agents
 
 Majid asked on December 18, 2026 to host the full self-paced Building AI Agents course (renamed from Engineering AI Agents on December 19, 2026) on the site, so `/teaching/ai-agents` publishes every module page with its videos and readings rather than only a preview. The reading text and structure come from `content/ai-agents-course.json`, which the teaching workspace exports (`courses/ai-agents/videos/export_site.py`). YouTube ids and durations go in `content/ai-agents-videos.json` as `{ "<video id>": { "youtube": "<id>", "seconds": 253 } }`. A module page shows a placeholder until its id is added.
+
+Majid asked on December 20, 2026 to publish Trustworthy AI Evaluation the same way at `/teaching/ai-evals`. Its reading text comes from `content/ai-evals-course.json` (exported by `courses/ai-evals/videos/export_site.py` in the teaching workspace), and its YouTube ids and durations go in `content/ai-evals-videos.json` in the same format.

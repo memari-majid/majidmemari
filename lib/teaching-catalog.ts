@@ -26,6 +26,13 @@ export const aiAgentsCourse = {
   href: "/teaching/ai-agents",
 };
 
+export const aiEvalsCourse = {
+  id: "ai-evals",
+  title: "Trustworthy AI Evaluation",
+  summary: "A self-paced video course on evaluating AI systems with scientific rigor, with readings for every video.",
+  href: "/teaching/ai-evals",
+};
+
 export const teachingLinks = [
   {
     id: "fde",
@@ -35,6 +42,7 @@ export const teachingLinks = [
   },
   appliedAiCourse,
   aiAgentsCourse,
+  aiEvalsCourse,
   hciCourse,
   businessPmCourse,
   {
