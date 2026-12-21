@@ -1,0 +1,548 @@
+{
+ "001": {
+  "id": "1Z9o7ygz89U",
+  "old": "What AI agents are, and where they came from",
+  "title": "What are AI agents? Definition, agent loop and history | Building AI Agents",
+  "mod": 1,
+  "tag": "#LLM"
+ },
+ "002": {
+  "id": "3r9N6R0zes4",
+  "old": "From language models to the agent boom",
+  "title": "From language models to AI agents: ReAct and the agent boom | Building AI Agents",
+  "mod": 1,
+  "tag": "#LLM"
+ },
+ "003": {
+  "id": "9gl3YtV71V4",
+  "old": "The anatomy of an agent, and why it reasons",
+  "title": "The anatomy of an AI agent: five components, and why it reasons | Building AI Agents",
+  "mod": 1,
+  "tag": "#LLM"
+ },
+ "004": {
+  "id": "dRVN6juqCtc",
+  "old": "Reasoning in a loop: ReAct, self-consistency and Reflexion",
+  "title": "How AI agents reason: ReAct, self-consistency and Reflexion | Building AI Agents",
+  "mod": 1,
+  "tag": "#LLM"
+ },
+ "005": {
+  "id": "Kj3ZsHwu2ko",
+  "old": "Memory and multiple agents",
+  "title": "AI agent memory and multi-agent systems: an overview | Building AI Agents",
+  "mod": 1,
+  "tag": "#LLM"
+ },
+ "006": {
+  "id": "JT88gtUHiKM",
+  "old": "Tools: Toolformer, Gorilla, tool calls and MCP",
+  "title": "AI agent tools: Toolformer, Gorilla, tool calls and MCP | Building AI Agents",
+  "mod": 1,
+  "tag": "#LLM"
+ },
+ "007": {
+  "id": "BdyD7TDRzbg",
+  "old": "Workflows, agents and reliability",
+  "title": "Workflows vs AI agents, and how to make them reliable | Building AI Agents",
+  "mod": 1,
+  "tag": "#LLM"
+ },
+ "008": {
+  "id": "hFFtOEIfLrY",
+  "old": "Agents in the wild: failures, misalignment and collusion",
+  "title": "AI agents in the wild: failures, misalignment and collusion | Building AI Agents",
+  "mod": 1,
+  "tag": "#LLM"
+ },
+ "009": {
+  "id": "VABO8Kze0N0",
+  "old": "How a language model works: tokens, decoding and the transformer",
+  "title": "How a language model works: tokens, decoding and the transformer | Building AI Agents",
+  "mod": 2,
+  "tag": ""
+ },
+ "010": {
+  "id": "BIuYpupqoAo",
+  "old": "How language models are trained, from web text to agents",
+  "title": "How language models are trained, from web text to agents | Building AI Agents",
+  "mod": 2,
+  "tag": ""
+ },
+ "011": {
+  "id": "8Z0is4kxB1I",
+  "old": "Inference for agent builders: attention cost, the KV cache and speed",
+  "title": "LLM inference for agent builders: attention cost, the KV cache and speed | Building AI Agents",
+  "mod": 2,
+  "tag": ""
+ },
+ "012": {
+  "id": "xNq8UWBmDYY",
+  "old": "Using LLMs inside agents: thinking budgets, structured output and context",
+  "title": "Using LLMs inside agents: thinking budgets, structured output and context | Building AI Agents",
+  "mod": 2,
+  "tag": ""
+ },
+ "013": {
+  "id": "p3AHYRPoFc4",
+  "old": "Why agents retrieve, and where RAG came from",
+  "title": "What is RAG? Why AI agents retrieve, and where RAG came from | Building AI Agents",
+  "mod": 3,
+  "tag": ""
+ },
+ "014": {
+  "id": "DjHFp2vaME8",
+  "old": "Building the index: RAG designs, embeddings and chunking",
+  "title": "Building a RAG index: designs, embeddings and chunking | Building AI Agents",
+  "mod": 3,
+  "tag": ""
+ },
+ "015": {
+  "id": "bWztSKv_azg",
+  "old": "Chunks that keep their context: contextual retrieval, RAPTOR and GraphRAG",
+  "title": "RAG chunking with context: contextual retrieval, RAPTOR and GraphRAG | Building AI Agents",
+  "mod": 3,
+  "tag": ""
+ },
+ "016": {
+  "id": "qQtXCgq31nE",
+  "old": "Fast search and retrievers: HNSW, BM25 and dense retrieval",
+  "title": "RAG retrieval and fast search: HNSW, BM25 and dense retrieval | Building AI Agents",
+  "mod": 3,
+  "tag": ""
+ },
+ "017": {
+  "id": "uuxyhpUftAA",
+  "old": "Measuring and reranking retrieval",
+  "title": "Measuring and reranking RAG retrieval | Building AI Agents",
+  "mod": 3,
+  "tag": ""
+ },
+ "018": {
+  "id": "SlXyLNhgX3o",
+  "old": "Agentic RAG, and how RAG fails",
+  "title": "Agentic RAG, and how RAG fails | Building AI Agents",
+  "mod": 3,
+  "tag": ""
+ },
+ "019": {
+  "id": "qJluO5QFCI8",
+  "old": "Why agents need tools, and what counts as one",
+  "title": "Why AI agents need tools, and what counts as one | Building AI Agents",
+  "mod": 4,
+  "tag": ""
+ },
+ "020": {
+  "id": "CyYyBexMVS4",
+  "old": "Why long context and citations are not enough",
+  "title": "Why long context and citations are not enough for LLMs | Building AI Agents",
+  "mod": 4,
+  "tag": ""
+ },
+ "021": {
+  "id": "ER0ijYNAyOg",
+  "old": "How models learned to call tools: Toolformer and ToolkenGPT",
+  "title": "How LLMs learned to call tools: Toolformer and ToolkenGPT | Building AI Agents",
+  "mod": 4,
+  "tag": ""
+ },
+ "022": {
+  "id": "HNUCS68TMEM",
+  "old": "Scaling to thousands of APIs: ToolLLM and Gorilla",
+  "title": "Scaling LLM tool use to thousands of APIs: ToolLLM and Gorilla | Building AI Agents",
+  "mod": 4,
+  "tag": ""
+ },
+ "023": {
+  "id": "GN9hUzRSE7g",
+  "old": "Tool interfaces: REST, function calling and MCP",
+  "title": "MCP vs function calling vs REST: tool interfaces for AI agents | Building AI Agents",
+  "mod": 4,
+  "tag": ""
+ },
+ "024": {
+  "id": "y73l5DKNpLw",
+  "old": "Evaluating tool use: BFCL, tau-bench and pass^k",
+  "title": "Evaluating LLM tool use: BFCL, tau-bench and pass^k | Building AI Agents",
+  "mod": 4,
+  "tag": ""
+ },
+ "025": {
+  "id": "AYP1U_vrupE",
+  "old": "Engineering agents: from model calls to workflows to agents",
+  "title": "Engineering AI agents: from model calls to workflows to agents | Building AI Agents",
+  "mod": 5,
+  "tag": ""
+ },
+ "026": {
+  "id": "z8geOBAasmo",
+  "old": "DSPy: signatures, modules and optimizers",
+  "title": "DSPy: signatures, modules and optimizers | Building AI Agents",
+  "mod": 5,
+  "tag": ""
+ },
+ "027": {
+  "id": "QZ6SKlFbmqA",
+  "old": "Graphs and durable runs: LangGraph, Temporal and tracing",
+  "title": "LangGraph, Temporal and tracing: graphs and durable agent runs | Building AI Agents",
+  "mod": 5,
+  "tag": ""
+ },
+ "028": {
+  "id": "LOPExVUxkW0",
+  "old": "Agent harnesses and best practices",
+  "title": "AI agent harnesses and best practices | Building AI Agents",
+  "mod": 5,
+  "tag": ""
+ },
+ "029": {
+  "id": "chZm_OMph3Q",
+  "old": "Five workflow design patterns",
+  "title": "Five AI agent workflow design patterns | Building AI Agents",
+  "mod": 6,
+  "tag": "#LLMWorkflows"
+ },
+ "030": {
+  "id": "cev9C2AQ41w",
+  "old": "Composing and searching workflows: STORM and Archon",
+  "title": "Composing and searching LLM workflows: STORM and Archon | Building AI Agents",
+  "mod": 6,
+  "tag": "#LLMWorkflows"
+ },
+ "031": {
+  "id": "hU7ZS_aCjN8",
+  "old": "Agent patterns: reasoning, self-correction and planning",
+  "title": "AI agent patterns: reasoning, self-correction and planning | Building AI Agents",
+  "mod": 6,
+  "tag": "#LLMWorkflows"
+ },
+ "032": {
+  "id": "0vaRVUNqWiQ",
+  "old": "Code actions and a minimal harness",
+  "title": "Code actions and a minimal AI agent harness | Building AI Agents",
+  "mod": 6,
+  "tag": "#LLMWorkflows"
+ },
+ "033": {
+  "id": "XOFx6yGujZ4",
+  "old": "Context management patterns",
+  "title": "Context management patterns for AI agents | Building AI Agents",
+  "mod": 6,
+  "tag": "#LLMWorkflows"
+ },
+ "034": {
+  "id": "jO7zB6kdr6E",
+  "old": "Why agents need memory, and the four types",
+  "title": "AI agent memory: why agents need it, and the four types | Building AI Agents",
+  "mod": 7,
+  "tag": ""
+ },
+ "035": {
+  "id": "WKfohrBc9Yc",
+  "old": "Designing and maintaining a memory store",
+  "title": "AI agent memory: designing and maintaining a memory store | Building AI Agents",
+  "mod": 7,
+  "tag": ""
+ },
+ "036": {
+  "id": "9UFjXEeas60",
+  "old": "Learning procedures from experience",
+  "title": "How AI agents learn procedures from experience | Building AI Agents",
+  "mod": 7,
+  "tag": ""
+ },
+ "037": {
+  "id": "0_t_BO0Yo-0",
+  "old": "Organizing a growing memory: tiers, reflection and sleep-time compute",
+  "title": "Organizing AI agent memory: tiers, reflection and sleep-time compute | Building AI Agents",
+  "mod": 7,
+  "tag": ""
+ },
+ "038": {
+  "id": "nyRnmow-KEU",
+  "old": "Measuring memory, and its risks",
+  "title": "Measuring AI agent memory, and its risks | Building AI Agents",
+  "mod": 7,
+  "tag": ""
+ },
+ "039": {
+  "id": "2HmjzeMcK_Q",
+  "old": "When to use a team of agents",
+  "title": "Multi-agent systems: when to use a team of AI agents | Building AI Agents",
+  "mod": 8,
+  "tag": ""
+ },
+ "040": {
+  "id": "pjWIyw8VHqM",
+  "old": "Orchestrating agent teams",
+  "title": "Multi-agent orchestration: how to run a team of AI agents | Building AI Agents",
+  "mod": 8,
+  "tag": ""
+ },
+ "041": {
+  "id": "nuNLOh9gEOk",
+  "old": "How agents communicate",
+  "title": "Multi-agent communication: how AI agents talk to each other | Building AI Agents",
+  "mod": 8,
+  "tag": ""
+ },
+ "042": {
+  "id": "ROonc_aYNtQ",
+  "old": "Coordinating agent teams",
+  "title": "Multi-agent coordination: keeping AI agent teams in step | Building AI Agents",
+  "mod": 8,
+  "tag": ""
+ },
+ "043": {
+  "id": "s-QMsHY9IAw",
+  "old": "Why agent teams fail",
+  "title": "Why multi-agent systems fail | Building AI Agents",
+  "mod": 8,
+  "tag": ""
+ },
+ "044": {
+  "id": "SvFruC-yyDI",
+  "old": "Why optimize, and searching for examples",
+  "title": "Prompt optimization for AI agents: why, and few-shot search | Building AI Agents",
+  "mod": 9,
+  "tag": ""
+ },
+ "045": {
+  "id": "kVyDQqanL0Y",
+  "old": "Prompt optimizers: OPRO, MIPRO and GEPA",
+  "title": "Prompt optimizers: OPRO, MIPRO and GEPA | Building AI Agents",
+  "mod": 9,
+  "tag": ""
+ },
+ "046": {
+  "id": "ZO7Ju906e4Y",
+  "old": "Training agents: fine-tuning and reinforcement learning",
+  "title": "Training AI agents: fine-tuning and reinforcement learning | Building AI Agents",
+  "mod": 9,
+  "tag": ""
+ },
+ "047": {
+  "id": "wLlvdb0JCd8",
+  "old": "Distillation, self-improving agents, and choosing a strategy",
+  "title": "Distillation, self-improving AI agents, and choosing a strategy | Building AI Agents",
+  "mod": 9,
+  "tag": ""
+ },
+ "048": {
+  "id": "gzzN1CedRQk",
+  "old": "Why evals matter, and what is inside an agent benchmark",
+  "title": "AI agent evals: why they matter, and what is inside a benchmark | Building AI Agents",
+  "mod": 10,
+  "tag": ""
+ },
+ "049": {
+  "id": "1oYsYckg1Cg",
+  "old": "Writing good agent tasks",
+  "title": "How to write good AI agent evaluation tasks | Building AI Agents",
+  "mod": 10,
+  "tag": ""
+ },
+ "050": {
+  "id": "JbdJuWnJnHI",
+  "old": "Running and maintaining agent benchmarks",
+  "title": "Running and maintaining AI agent benchmarks | Building AI Agents",
+  "mod": 10,
+  "tag": ""
+ },
+ "051": {
+  "id": "Qttk58fDYRY",
+  "old": "What data agents need",
+  "title": "What training data AI agents need | Building AI Agents",
+  "mod": 11,
+  "tag": ""
+ },
+ "052": {
+  "id": "634ZVxSMz1U",
+  "old": "Collecting agent data from people and the web",
+  "title": "Collecting AI agent data from people and the web | Building AI Agents",
+  "mod": 11,
+  "tag": ""
+ },
+ "053": {
+  "id": "NAnyYvRV-Jk",
+  "old": "Synthesizing agent data",
+  "title": "Synthetic data for AI agents | Building AI Agents",
+  "mod": 11,
+  "tag": ""
+ },
+ "054": {
+  "id": "WwW4mqs82Ew",
+  "old": "What agent data teaches by accident",
+  "title": "What AI agent training data teaches by accident | Building AI Agents",
+  "mod": 11,
+  "tag": ""
+ },
+ "055": {
+  "id": "j5qTt2qop34",
+  "old": "Why select agent data, and what makes a task valid",
+  "title": "Selecting AI agent data: what makes a task valid | Building AI Agents",
+  "mod": 12,
+  "tag": ""
+ },
+ "056": {
+  "id": "XL7xwXegJAk",
+  "old": "Checking agent tasks automatically",
+  "title": "Checking AI agent tasks automatically | Building AI Agents",
+  "mod": 12,
+  "tag": ""
+ },
+ "057": {
+  "id": "r0PV7Xo2z-w",
+  "old": "Tasks a model can learn from",
+  "title": "Choosing training tasks an AI agent can learn from | Building AI Agents",
+  "mod": 12,
+  "tag": ""
+ },
+ "058": {
+  "id": "g4KpBCxcSkQ",
+  "old": "Choosing trajectories, and more versus better data",
+  "title": "Choosing agent trajectories: more data versus better data | Building AI Agents",
+  "mod": 12,
+  "tag": ""
+ },
+ "059": {
+  "id": "kp7KK-m-hR4",
+  "old": "From exams to arenas: how benchmarks evolved",
+  "title": "From exams to arenas: how LLM benchmarks evolved | Building AI Agents",
+  "mod": 13,
+  "tag": ""
+ },
+ "060": {
+  "id": "TFZg6q5md80",
+  "old": "Designing an agent benchmark: task and protocol",
+  "title": "Designing an AI agent benchmark: task and protocol | Building AI Agents",
+  "mod": 13,
+  "tag": ""
+ },
+ "061": {
+  "id": "vpAWemvGCpg",
+  "old": "A tour of agent benchmarks",
+  "title": "A tour of AI agent benchmarks | Building AI Agents",
+  "mod": 13,
+  "tag": ""
+ },
+ "062": {
+  "id": "s10SBPA8xLI",
+  "old": "Good benchmarks, and the trap of benchmaxing",
+  "title": "Good AI benchmarks, and the trap of benchmaxing | Building AI Agents",
+  "mod": 13,
+  "tag": ""
+ },
+ "063": {
+  "id": "lXpzbpKmENg",
+  "old": "Grading agents: what tests can and cannot do",
+  "title": "Grading AI agents: what tests can and cannot do | Building AI Agents",
+  "mod": 14,
+  "tag": ""
+ },
+ "064": {
+  "id": "41N_xT_iRNQ",
+  "old": "Grading with people and model judges",
+  "title": "Grading AI agents with people and LLM judges | Building AI Agents",
+  "mod": 14,
+  "tag": ""
+ },
+ "065": {
+  "id": "cluhKlQAlB0",
+  "old": "Agents as judges",
+  "title": "Agents as judges: AI agents that grade AI agents | Building AI Agents",
+  "mod": 14,
+  "tag": ""
+ },
+ "066": {
+  "id": "hCwiYjRJY40",
+  "old": "Judge biases, and reporting repeated runs",
+  "title": "LLM judge biases, and reporting repeated runs | Building AI Agents",
+  "mod": 14,
+  "tag": ""
+ },
+ "067": {
+  "id": "kHaiWpR15Zw",
+  "old": "What coding agents are, and where they came from",
+  "title": "What are AI coding agents, and where did they come from? | Building AI Agents",
+  "mod": 15,
+  "tag": ""
+ },
+ "068": {
+  "id": "3HFUvHpVMz4",
+  "old": "How coding evaluation grew up",
+  "title": "How AI coding evaluation grew up | Building AI Agents",
+  "mod": 15,
+  "tag": ""
+ },
+ "069": {
+  "id": "M1eFeq4H1_I",
+  "old": "Designing coding agent harnesses",
+  "title": "Designing AI coding agent harnesses | Building AI Agents",
+  "mod": 15,
+  "tag": ""
+ },
+ "070": {
+  "id": "ark6hizmdNY",
+  "old": "Simple harnesses, and what to measure next",
+  "title": "Simple coding agent harnesses, and what to measure next | Building AI Agents",
+  "mod": 15,
+  "tag": ""
+ },
+ "071": {
+  "id": "ZP77ELBUNNY",
+  "old": "Why agent safety is different, and how to threat model",
+  "title": "AI agent safety: why it is different, and how to threat model | Building AI Agents",
+  "mod": 16,
+  "tag": ""
+ },
+ "072": {
+  "id": "hSjmtGdE3xg",
+  "old": "When agents fail on their own",
+  "title": "AI agent safety: when agents fail on their own | Building AI Agents",
+  "mod": 16,
+  "tag": ""
+ },
+ "073": {
+  "id": "xDhkIcWFxWc",
+  "old": "Attacks, misuse and collusion",
+  "title": "AI agent security: attacks, misuse and collusion | Building AI Agents",
+  "mod": 16,
+  "tag": ""
+ },
+ "074": {
+  "id": "E7_MADDRRWI",
+  "old": "Defending agents by design",
+  "title": "Defending AI agents by design | Building AI Agents",
+  "mod": 16,
+  "tag": ""
+ },
+ "075": {
+  "id": "ZKCxeBr3k5M",
+  "old": "From reactive to proactive agents",
+  "title": "From reactive to proactive AI agents | Building AI Agents",
+  "mod": 17,
+  "tag": ""
+ },
+ "076": {
+  "id": "cVy6iyKlB-o",
+  "old": "How a proactive agent works",
+  "title": "How a proactive AI agent works | Building AI Agents",
+  "mod": 17,
+  "tag": ""
+ },
+ "077": {
+  "id": "W8yp7oPRTcM",
+  "old": "Deciding when to interrupt and predicting next steps",
+  "title": "Proactive AI agents: when to interrupt and predicting next steps | Building AI Agents",
+  "mod": 17,
+  "tag": ""
+ },
+ "078": {
+  "id": "8ktMvjcYSLg",
+  "old": "Evaluating and trusting proactive agents",
+  "title": "Evaluating and trusting proactive AI agents | Building AI Agents",
+  "mod": 17,
+  "tag": ""
+ }
+}
