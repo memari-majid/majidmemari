@@ -73,7 +73,7 @@ export function courseJsonLd() {
     "@context": "https://schema.org",
     "@type": "Course",
     "@id": `${SITE_URL}${aiEvalsHref}#course`,
-    name: "Trustworthy AI Evaluation",
+    name: "Evaluating AI Systems",
     description:
       "A self-paced video course on evaluating AI systems you can trust: measurement and validity, statistics, benchmarks, human evaluation, LLM-as-a-judge, RAG and agent evaluation, truthfulness and calibration, fairness, robustness and red teaming, privacy, transparency, governance and evals in production.",
     url: `${SITE_URL}${aiEvalsHref}`,
@@ -132,7 +132,7 @@ export function moduleJsonLd(m: CourseModule) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Teaching", item: `${SITE_URL}/teaching` },
-          { "@type": "ListItem", position: 2, name: "Trustworthy AI Evaluation", item: `${SITE_URL}${aiEvalsHref}` },
+          { "@type": "ListItem", position: 2, name: "Evaluating AI Systems", item: `${SITE_URL}${aiEvalsHref}` },
           { "@type": "ListItem", position: 3, name: m.title, item: `${SITE_URL}${moduleHref(m)}` },
         ],
       },

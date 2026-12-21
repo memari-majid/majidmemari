@@ -28,7 +28,7 @@ export const aiAgentsCourse = {
 
 export const aiEvalsCourse = {
   id: "ai-evals",
-  title: "Trustworthy AI Evaluation",
+  title: "Evaluating AI Systems",
   summary: "A self-paced video course on evaluating AI systems with scientific rigor, with readings for every video.",
   href: "/teaching/ai-evals",
 };

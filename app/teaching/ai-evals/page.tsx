@@ -56,7 +56,7 @@ export default function AiEvalsOverview() {
         resources={
           <div className="space-y-3">
             <p><strong>About the instructor.</strong> {aiEvalsInstructor} <a href="/about">More about Majid</a>.</p>
-            <p>Prefer YouTube? Watch every video in order in the <a href="https://www.youtube.com/playlist?list=PLGphLmRa7K-I">Trustworthy AI Evaluation playlist</a>.</p>
+            <p>Prefer YouTube? Watch every video in order in the <a href="https://www.youtube.com/playlist?list=PLGphLmRa7K-I">Evaluating AI Systems playlist</a>.</p>
             <p>This is an original course. The narration, examples and visuals are original, and the facts come from the papers, standards and reports cited on each module page.</p>
             <p>The <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a> is a good companion read. Each module page lists the papers behind every video.</p>
           </div>
