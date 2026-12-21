@@ -1,3 +1,4 @@
+import type { LessonNotesData } from "@/app/components/LessonNotes";
 import course from "@/content/ai-agents-course.json";
 import videoMap from "@/content/ai-agents-videos.json";
 import { SITE_URL } from "@/lib/site";
@@ -9,6 +10,7 @@ export type CourseVideo = {
   sections: { title: string; text: string }[];
   takeaway: string;
   check: { question: string; answer: string } | null;
+  notes: LessonNotesData;
   readings: string[];
   words: number;
 };

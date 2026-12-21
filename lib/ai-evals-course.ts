@@ -1,17 +1,7 @@
+import type { LessonNotesData } from "@/app/components/LessonNotes";
 import course from "@/content/ai-evals-course.json";
 import videoMap from "@/content/ai-evals-videos.json";
 import { SITE_URL } from "@/lib/site";
-
-// Text fields hold escaped HTML with inline MathML, produced by the course exporter.
-export type VideoNotes = {
-  summary: string;
-  terms: { term: string; def: string }[];
-  formulas: { label: string; note: string; mathml: string }[];
-  example: { title: string; setup: string; steps: string[]; result: string } | null;
-  exercise: { q: string; a: string } | null;
-  pitfalls: string[];
-  connects: string;
-};
 
 export type CourseVideo = {
   id: string;
@@ -20,7 +10,7 @@ export type CourseVideo = {
   sections: { title: string; text: string }[];
   takeaway: string;
   check: { question: string; answer: string } | null;
-  notes: VideoNotes;
+  notes: LessonNotesData;
   readings: string[];
   words: number;
 };

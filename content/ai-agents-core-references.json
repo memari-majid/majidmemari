@@ -1,0 +1,16 @@
+[
+ "Russell, S., & Norvig, P. (1995). Artificial Intelligence: A Modern Approach. Prentice Hall.",
+ "Wooldridge, M., & Jennings, N. R. (1995). Intelligent agents: theory and practice. Knowledge Engineering Review, 10(2).",
+ "Lewis, P., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS.",
+ "Yao, S., et al. (2023). ReAct: Synergizing reasoning and acting in language models. ICLR. arXiv:2210.03629.",
+ "Schick, T., et al. (2023). Toolformer: Language models can teach themselves to use tools. NeurIPS. arXiv:2302.04761.",
+ "Shinn, N., et al. (2023). Reflexion: Language agents with verbal reinforcement learning. NeurIPS. arXiv:2303.11366.",
+ "Park, J. S., et al. (2023). Generative agents: Interactive simulacra of human behavior. UIST. arXiv:2304.03442.",
+ "Khattab, O., et al. (2024). DSPy: Compiling declarative language model calls into self-improving pipelines. ICLR.",
+ "Shao, Z., et al. (2024). DeepSeekMath: Pushing the limits of mathematical reasoning in open language models (GRPO). arXiv:2402.03300.",
+ "Jimenez, C. E., et al. (2024). SWE-bench: Can language models resolve real-world GitHub issues? ICLR.",
+ "Yao, S., Shinn, N., Razavi, P., & Narasimhan, K. (2024). tau-bench: A benchmark for tool-agent-user interaction in real-world domains. arXiv:2406.12045.",
+ "Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. arXiv:2306.05685.",
+ "Greshake, K., et al. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. AISec.",
+ "Beurer-Kellner, L., et al. (2025). Design Patterns for Securing LLM Agents against Prompt Injections. arXiv:2506.08837."
+]
