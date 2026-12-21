@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CoursePageFrame } from "@/app/components/CourseOverview";
 import { aiEvalsCourse } from "@/lib/teaching-catalog";
 import {
-  aiEvalsCover, aiEvalsInstructor, aiEvalsModules, findModule, moduleJsonLd, moduleHref, moduleMinutes, splitReference, videoFile, videoMinutes,
+  aiEvalsCover, aiEvalsModules, findModule, moduleJsonLd, moduleHref, moduleMinutes, splitReference, videoFile, videoMinutes,
 } from "@/lib/ai-evals-course";
 import { moduleOpener, moduleStory, stageNumber, stageOf } from "@/lib/ai-evals-storyline";
 import { OpenerVideo } from "../OpenerVideo";
@@ -46,6 +46,7 @@ export default async function ModulePage({ params }: Props) {
   const story = moduleStory[m.number];
   const stage = stageOf(m.number);
   const opener = moduleOpener(m.number);
+  const eqStart = m.videos.map((_, k) => 1 + m.videos.slice(0, k).reduce((a, v) => a + v.notes.formulas.length, 0));
 
   return (
     <CoursePageFrame title={aiEvalsCourse.title} href={aiEvalsCourse.href}>
@@ -56,23 +57,24 @@ export default async function ModulePage({ params }: Props) {
           <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight sm:text-5xl">{m.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-slate-600">{m.intro}</p>
           <section aria-labelledby="fit-h" className="mt-6 rounded-lg border border-slate-200 bg-white p-5">
-            <h2 id="fit-h" className="text-lg font-semibold">Where this module fits</h2>
+            <h2 id="fit-h" className="text-lg font-semibold">Context</h2>
             <p className="mt-1 text-sm text-slate-600">Stage {stageNumber(stage.id)}: {stage.name}. {stage.question}</p>
             <div className="mt-4"><CourseMap current={m.number} compact /></div>
-            <p className="mt-4"><strong>The question.</strong> {story.question}</p>
+            <p className="mt-4"><strong>Central question.</strong> {story.question}</p>
             <p className="mt-2"><strong>Builds on.</strong> {story.buildsOn}</p>
-            <p className="mt-2"><strong>In the running example.</strong> {story.example}</p>
+            <p className="mt-2"><strong>Case study.</strong> {story.example}</p>
             {opener && (
               <div className="mt-5">
-                <OpenerVideo video={opener} title={`Module ${m.number} opener: ${m.title}`} label="Watch first: module opener" />
+                <OpenerVideo video={opener} title={`Module ${m.number} opener: ${m.title}`} label="Introductory lecture" />
               </div>
             )}
           </section>
-          <p className="mt-3 text-sm text-slate-500">{m.videos.length} videos · about {Math.round(moduleMinutes(m))} min of video</p>
-          <nav aria-label="Topics in this module" className="mt-6">
-            <ol className="list-decimal space-y-1 pl-5 text-[0.95rem]">
-              {m.videos.map((v) => (
+          <p className="mt-3 text-sm text-slate-500">{m.videos.length} lessons · {Math.round(moduleMinutes(m))} min of recorded lecture</p>
+          <nav aria-label="Lessons in this module" className="mt-6">
+            <ol className="space-y-1 text-[0.95rem]">
+              {m.videos.map((v, k) => (
                 <li key={v.id}>
+                  <span className="mr-2 tabular-nums text-slate-500">{m.number}.{k + 1}</span>
                   <a href={`#${v.id}`} className="text-teal-800 underline underline-offset-4">{v.title}</a>
                   <span className="text-slate-500"> · {fmt(videoMinutes(v))}</span>
                 </li>
@@ -88,7 +90,7 @@ export default async function ModulePage({ params }: Props) {
               {n > 0 && story.bridges[n - 1] && (
                 <p className="mb-4 text-[0.95rem] italic text-slate-600">{story.bridges[n - 1]}</p>
               )}
-              <p className="text-sm font-semibold text-teal-800">Topic {n + 1}</p>
+              <p className="text-sm font-semibold text-teal-800">Lesson {m.number}.{n + 1}</p>
               <h2 id={`${v.id}-h`} className="mt-1 font-serif text-3xl font-medium tracking-tight">{v.title}</h2>
               <div className="mt-5 overflow-hidden rounded-lg bg-slate-900 shadow-sm">
                 {file ? (
@@ -107,12 +109,12 @@ export default async function ModulePage({ params }: Props) {
                   </div>
                 )}
               </div>
-              <VideoNotes notes={v.notes} />
+              <VideoNotes notes={v.notes} module={m.number} firstEquation={eqStart[n]} />
               <div className="mt-6 text-[1.02rem] leading-relaxed">
                 {v.readings.length > 0 && (
                   <div>
-                    <h3 className="mt-6 text-lg font-semibold">Further reading</h3>
-                    <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.95rem]">
+                    <h3 className="mt-6 text-lg font-semibold">References</h3>
+                    <ol className="mt-2 list-decimal space-y-1 pl-5 text-[0.95rem]">
                       {v.readings.map((r) => {
                         const { text, url } = splitReference(r);
                         return (
@@ -122,7 +124,7 @@ export default async function ModulePage({ params }: Props) {
                           </li>
                         );
                       })}
-                    </ul>
+                    </ol>
                   </div>
                 )}
               </div>
@@ -131,12 +133,11 @@ export default async function ModulePage({ params }: Props) {
         })}
 
         <section aria-labelledby="next-h" className="mt-10 rounded-lg border-l-4 border-teal-700 bg-[#e7efeb] p-5">
-          <h2 id="next-h" className="text-lg font-semibold">{next ? "Where this leads" : "Closing the loop"}</h2>
+          <h2 id="next-h" className="text-lg font-semibold">{next ? "Next module" : "Conclusion"}</h2>
           <p className="mt-1">{story.leadsTo}</p>
           {next && <p className="mt-2"><Link href={moduleHref(next)} className="font-semibold text-teal-800 underline underline-offset-4">Continue to {next.number}. {next.title} →</Link></p>}
         </section>
 
-        <p className="mt-8 text-sm text-slate-600"><strong>About the instructor.</strong> {aiEvalsInstructor} <a href="/about" className="text-teal-800 underline underline-offset-4">About Majid</a></p>
         <p className="mt-3 text-sm italic text-slate-500">{m.source_note}</p>
         <nav aria-label="Module navigation" className="mt-8 flex flex-wrap justify-between gap-4">
           {prev ? <Link href={moduleHref(prev)} className="text-teal-800 underline underline-offset-4">← {prev.number}. {prev.title}</Link> : <span />}

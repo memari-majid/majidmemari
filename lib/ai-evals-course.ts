@@ -2,10 +2,11 @@ import course from "@/content/ai-evals-course.json";
 import videoMap from "@/content/ai-evals-videos.json";
 import { SITE_URL } from "@/lib/site";
 
+// Text fields hold escaped HTML with inline MathML, produced by the course exporter.
 export type VideoNotes = {
   summary: string;
   terms: { term: string; def: string }[];
-  formulas: { label: string; tex: string; note: string; mathml: string }[];
+  formulas: { label: string; note: string; mathml: string }[];
   example: { title: string; setup: string; steps: string[]; result: string } | null;
   exercise: { q: string; a: string } | null;
   pitfalls: string[];
