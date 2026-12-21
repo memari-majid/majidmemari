@@ -5,6 +5,8 @@ import { aiEvalsCourse } from "@/lib/teaching-catalog";
 import {
   aiEvalsCover, aiEvalsInstructor, aiEvalsModules, courseJsonLd, moduleHref, moduleMinutes, totalHours, totalVideos,
 } from "@/lib/ai-evals-course";
+import { moduleStory, runningCase } from "@/lib/ai-evals-storyline";
+import { CourseMap } from "./CourseMap";
 
 const { title, summary, href } = aiEvalsCourse;
 const description =
@@ -40,11 +42,15 @@ export default function AiEvalsOverview() {
         ]}
         curriculum={
           <div className="space-y-5">
-            <p>Each module opens with a short introduction, then alternates video and reading. Every video stands on its own and ends with a key takeaway and a check question, so you can skip around or revisit a single topic.</p>
+            <p>The course follows one path in five stages. Each stage answers a question you have to settle before you can trust an AI system, and each module answers one part of it. Read the map from top to bottom: every stage builds on the evidence from the one before, and the last module loops back to the start.</p>
+            <CourseMap />
+            <p className="rounded-md border-l-4 border-teal-700 bg-[#e7efeb] p-4"><strong>One system, start to finish.</strong> {runningCase}</p>
+            <p>Each module opens with a short video that shows where it fits, then alternates lesson videos and reading. Each lesson also works on its own, so you can come back to a single topic later.</p>
             <ol className="divide-y divide-slate-200 border-y border-slate-200">
               {aiEvalsModules.map((m) => (
                 <li key={m.slug} className="py-3">
                   <Link href={moduleHref(m)} className="font-semibold">{m.number}. {m.title}</Link>
+                  <span className="block text-sm text-slate-700">{moduleStory[m.number].question}</span>
                   <span className="block text-sm text-slate-600">
                     {m.videos.length} videos · about {Math.round(moduleMinutes(m))} min
                   </span>
