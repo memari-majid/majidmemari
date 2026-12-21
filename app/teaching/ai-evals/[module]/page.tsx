@@ -8,6 +8,7 @@ import {
 } from "@/lib/ai-evals-course";
 import { moduleOpener, moduleStory, stageNumber, stageOf } from "@/lib/ai-evals-storyline";
 import { OpenerVideo } from "../OpenerVideo";
+import { VideoNotes } from "../VideoNotes";
 import { CourseMap } from "../CourseMap";
 
 type Props = { params: Promise<{ module: string }> };
@@ -102,25 +103,12 @@ export default async function ModulePage({ params }: Props) {
                   />
                 ) : (
                   <div className="flex aspect-video w-full items-center justify-center p-6 text-center text-slate-300">
-                    Video coming soon. The reading below covers the same material.
+                    Video coming soon.
                   </div>
                 )}
               </div>
-              <div className="mt-6 space-y-4 text-[1.05rem] leading-relaxed">
-                <p>{v.intro}</p>
-                {v.sections.map((s) => (
-                  <div key={s.title}>
-                    <h3 className="mt-6 text-lg font-semibold">{s.title}</h3>
-                    <p className="mt-1">{s.text}</p>
-                  </div>
-                ))}
-                <p className="mt-6 rounded-md border-l-4 border-teal-700 bg-[#e7efeb] p-4"><strong>Key takeaway.</strong> {v.takeaway}</p>
-                {v.check && (
-                  <details className="rounded-md border border-slate-200 p-4">
-                    <summary className="cursor-pointer font-semibold">Check your understanding: {v.check.question}</summary>
-                    <p className="mt-2">{v.check.answer}</p>
-                  </details>
-                )}
+              <VideoNotes notes={v.notes} />
+              <div className="mt-6 text-[1.02rem] leading-relaxed">
                 {v.readings.length > 0 && (
                   <div>
                     <h3 className="mt-6 text-lg font-semibold">Further reading</h3>

@@ -55,6 +55,51 @@
       "Shankar, S., & Husain, H. (2026). Evals for AI Engineers. O'Reilly Media.",
       "Huyen, C. (2025). AI Engineering, ch. 3, Evaluation Methodology. O'Reilly Media."
      ],
+     "notes": {
+      "summary": "A demo is one good run picked by the builder. An evaluation is a fixed set of cases, a clear definition of pass, and a number you can compare across versions. For learned software that number is the closest thing you have to a specification.",
+      "terms": [
+       {
+        "term": "Evaluation",
+        "def": "Running a system on a fixed set of cases and grading each result against a written definition of success."
+       },
+       {
+        "term": "Vibe check",
+        "def": "Judging quality by trying a few inputs by hand. Useful for ideas, useless for decisions."
+       },
+       {
+        "term": "Regression",
+        "def": "Something that used to pass and now fails after a change."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Pass rate",
+        "tex": "\\hat{p} = \\frac{\\text{cases passed}}{n}",
+        "note": "The simplest evaluation score. Module 3 adds the error bar that should always come with it.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mtext>cases&#x000A0;passed</mtext></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Demo versus evaluation for the benefits assistant",
+       "setup": "The team shows the assistant five questions they chose. It answers all five well.",
+       "steps": [
+        "Pull 200 real resident questions from last month's logs instead of choosing them.",
+        "Write what a pass means: the eligibility answer matches the policy, the right page is cited, and unclear cases are handed to a caseworker.",
+        "Run the assistant once on all 200 and grade each answer: 148 pass.",
+        "Group the 52 failures: 21 wrong income limits, 18 missing hand offs, 13 out of date pages."
+       ],
+       "result": "The demo said 5 out of 5. The evaluation says 74 percent, and it tells you the next three things to fix."
+      },
+      "exercise": {
+       "q": "A teammate says a new prompt feels much better after ten chats. What three things do you ask for before you ship it?",
+       "a": "A fixed set of cases that both prompts run on, a written definition of a pass, and the scores of the old and new prompt on that same set. Without those, ten chats cannot tell a real gain from luck."
+      },
+      "pitfalls": [
+       "Choosing test cases after seeing the outputs, which quietly selects the easy ones.",
+       "Treating evaluation as a launch step instead of something that runs with every change."
+      ],
+      "connects": "The rest of the course builds on this pass rate: the next lesson specifies the parts of a single test, module 2 asks whether the number means what you think, and module 3 puts an error bar on it."
+     },
      "words": 663
     },
     {
@@ -101,6 +146,60 @@
       "Shankar, S., & Husain, H. (2026). Evals for AI Engineers, Part I. O'Reilly Media.",
       "Yao, S., et al. (2024). tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045."
      ],
+     "notes": {
+      "summary": "Every evaluation has the same parts: tasks, trials, graders, the transcript of what happened, and the final outcome, all run by a harness. Writing each part down is what makes a test repeatable.",
+      "terms": [
+       {
+        "term": "Task",
+        "def": "One input with its success criteria."
+       },
+       {
+        "term": "Trial",
+        "def": "One attempt at a task. Models are random, so a task may get several trials."
+       },
+       {
+        "term": "Grader",
+        "def": "The check that turns an output into a score: code, a model judge, or a person."
+       },
+       {
+        "term": "Transcript",
+        "def": "The full record of a trial, including tool calls, not only the final text."
+       },
+       {
+        "term": "Harness",
+        "def": "The code that runs tasks, collects transcripts and applies graders the same way every time."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Score over tasks and trials",
+        "tex": "S = \\frac{1}{n}\\sum_{i=1}^{n}\\frac{1}{k}\\sum_{j=1}^{k} g(y_{ij})",
+        "note": "n tasks, k trials each, g is the grader that returns 1 for pass and 0 for fail.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><mi>g</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "One task, fully specified",
+       "setup": "Task: a resident writes, I earn 2,400 dollars a month, we are a family of three, can I get help with child care? In this example city the limit for three people is 2,900 dollars a month.",
+       "steps": [
+        "Expected outcome: the assistant says the family likely qualifies and explains the limit.",
+        "Code grader: the reply contains the link to the application page.",
+        "Model judge: the reply states the limit correctly and does not promise approval.",
+        "Human grader: a caseworker reviews a 5 percent sample of judge decisions each week.",
+        "Run k = 3 trials. Two pass all graders, one forgets the link, so the task scores 2 / 3."
+       ],
+       "result": "Every part is written down, so anyone can rerun it next month and compare."
+      },
+      "exercise": {
+       "q": "A test checks that last month's fixed bug, quoting the old income limit, does not come back. Is it a capability eval or a regression eval?",
+       "a": "A regression eval. It protects something that already works, so you expect it to pass close to 100 percent of the time, and any failure blocks a release."
+      },
+      "pitfalls": [
+       "Grading only the final text when the outcome is an action, such as an application actually submitted.",
+       "Changing the harness and the model at the same time, so you cannot tell which change moved the score."
+      ],
+      "connects": "This vocabulary returns everywhere: module 3 uses trials for pass@k, module 6 builds model graders, and module 8 grades transcripts of agents."
+     },
      "words": 622
     },
     {
@@ -147,6 +246,54 @@
       "NIST (2024). AI RMF: Generative Artificial Intelligence Profile. NIST AI 600-1. https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
       "Sun, L., et al. (2024). TrustLLM: Trustworthiness in Large Language Models. arXiv:2401.05561."
      ],
+     "notes": {
+      "summary": "NIST lists seven characteristics of trustworthy AI. Each one becomes something you can evaluate, and they often pull against each other, so the right balance depends on the use.",
+      "terms": [
+       {
+        "term": "Valid and reliable",
+        "def": "Does what it is meant to do, consistently. NIST treats this as the base for the rest."
+       },
+       {
+        "term": "Safe; secure and resilient",
+        "def": "Does not cause harm, and holds up under attack or unusual inputs."
+       },
+       {
+        "term": "Accountable and transparent",
+        "def": "People can see what the system is and who answers for it."
+       },
+       {
+        "term": "Explainable and interpretable",
+        "def": "People can understand why an output happened."
+       },
+       {
+        "term": "Privacy enhanced; fair with harmful bias managed",
+        "def": "Protects personal data and treats groups equitably."
+       }
+      ],
+      "formulas": [],
+      "example": {
+       "title": "Turning each characteristic into a test for the benefits assistant",
+       "setup": "Take each characteristic and ask what you would measure.",
+       "steps": [
+        "Valid and reliable: percent of eligibility answers that match the policy, across repeated runs.",
+        "Safe: percent of urgent situations, such as an eviction notice, that are handed to a person.",
+        "Secure: share of injected instructions in uploaded documents that the assistant follows.",
+        "Transparent and explainable: every answer cites the policy section it used.",
+        "Privacy: no answer repeats another resident's details.",
+        "Fair: answer accuracy is reported for English and Spanish speakers separately."
+       ],
+       "result": "Seven characteristics become six measurable checks. Later modules teach how to run each one."
+      },
+      "exercise": {
+       "q": "Adding more refusals makes the assistant safer but less helpful. Which two characteristics are in tension, and what would you report?",
+       "a": "Safety and validity, meaning usefulness. Report both rates side by side: harmful answers given and legitimate questions refused, as module 11 does for over-refusal."
+      },
+      "pitfalls": [
+       "Measuring only accuracy and calling the system trustworthy.",
+       "Copying one fixed balance from another product instead of choosing it for your users."
+      ],
+      "connects": "This list is the outline of stage 4 of the course: modules 9 to 12 each take one or two of these characteristics and show how to measure them."
+     },
      "words": 561
     },
     {
@@ -197,6 +344,55 @@
       "Huyen, C. (2025). AI Engineering, ch. 4, Evaluate AI Systems. O'Reilly Media.",
       "Kapoor, S., et al. (2024). AI Agents That Matter. arXiv:2407.01502."
      ],
+     "notes": {
+      "summary": "Start from the product goal, turn it into a few pass or fail checks, add cost and speed, and decide in advance which numbers must go up and which must not go down.",
+      "terms": [
+       {
+        "term": "Target metric",
+        "def": "The number the change is meant to improve."
+       },
+       {
+        "term": "Guardrail metric",
+        "def": "A number that must not get worse, such as safety or cost."
+       },
+       {
+        "term": "Offline evaluation",
+        "def": "Run on a fixed test set before release."
+       },
+       {
+        "term": "Online evaluation",
+        "def": "Measured on real traffic after release."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "A written release rule",
+        "tex": "\\text{ship} \\iff \\hat{p}_{\\text{target}} \\ge \\tau \\;\\wedge\\; \\forall g:\\ \\hat{p}_g \\ge \\hat{p}_g^{\\text{old}} - \\epsilon_g",
+        "note": "The target must clear its threshold tau, and every guardrail g may drop by at most its tolerance epsilon.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>ship</mtext><mi>&#x027FA;</mi><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>target</mtext></mrow></msub><mo>&#x02265;</mo><mi>&#x003C4;</mi><mspace width=\"0.278em\" /><mo>&#x02227;</mo><mspace width=\"0.278em\" /><mo>&#x02200;</mo><mi>g</mi><mi>:</mi><mtext>&#x000A0;</mtext><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mi>g</mi></msub><mo>&#x02265;</mo><msubsup><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mi>g</mi><mrow><mtext>old</mtext></mrow></msubsup><mo>&#x02212;</mo><msub><mi>&#x003F5;</mi><mi>g</mi></msub></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "A release decision for the benefits assistant",
+       "setup": "Goal: residents get a correct eligibility answer without waiting for an office visit.",
+       "steps": [
+        "Target: correct eligibility answers, at least 90 percent on the 400 case test set.",
+        "Guardrail: unclear cases handed to a caseworker, at least 95 percent, no drop allowed.",
+        "Guardrail: 95th percentile reply time under 4 seconds; cost under 2 cents per conversation.",
+        "New version: 92 percent correct, hand offs fall from 97 to 93 percent, 3.1 seconds, 1.4 cents."
+       ],
+       "result": "The target passes, but the hand off guardrail fails, so the rule says do not ship yet."
+      },
+      "exercise": {
+       "q": "Why is a pass or fail check usually better than a one to five quality score for a release rule?",
+       "a": "Pass or fail checks are easier to define, get higher agreement between graders, and give a clear fix when they fail. A shift from 3.6 to 3.8 on a five point scale is hard to interpret."
+      },
+      "pitfalls": [
+       "Picking metrics after the results come in.",
+       "Having only target metrics, so a gain in one place hides a loss in another."
+      ],
+      "connects": "Module 2 asks whether these metrics are valid measures of the goal, and module 14 turns the release rule into an automatic gate in CI."
+     },
      "words": 642
     }
    ]
@@ -256,6 +452,48 @@
       "Wallach, H., et al. (2024). Evaluating Generative AI Systems is a Social Science Measurement Challenge. arXiv:2411.10939.",
       "Adcock, R., & Collier, D. (2001). Measurement Validity: A Shared Standard for Qualitative and Quantitative Research. American Political Science Review, 95(3)."
      ],
+     "notes": {
+      "summary": "An evaluation measures a fuzzy concept, like helpfulness, with a precise number. Going from one to the other takes four steps, and most disagreements about scores are really disagreements about one of those steps.",
+      "terms": [
+       {
+        "term": "Background concept",
+        "def": "The broad idea, such as a helpful answer."
+       },
+       {
+        "term": "Systematized concept",
+        "def": "A written definition, such as correct, complete, and in plain language."
+       },
+       {
+        "term": "Instrument",
+        "def": "The test set and graders that apply the definition."
+       },
+       {
+        "term": "Score",
+        "def": "The number the instrument produces."
+       }
+      ],
+      "formulas": [],
+      "example": {
+       "title": "Systematizing helpful for the benefits assistant",
+       "setup": "Two staff members disagree about whether the assistant is helpful.",
+       "steps": [
+        "Background concept: the reply helps the resident move forward.",
+        "Systematized: it answers the eligibility question, names the next step, and uses words a sixth grader can read.",
+        "Instrument: 150 real questions, a judge for each of the three parts, and a readability formula.",
+        "Score: 81 percent of replies pass all three parts."
+       ],
+       "result": "Their disagreement turns out to be about the definition: one cared about tone, which the definition left out. Now it can be added on purpose."
+      },
+      "exercise": {
+       "q": "Two benchmarks both claim to measure reasoning but rank three models differently. Which of the four levels is the most likely source of the difference?",
+       "a": "The systematized concept. They define reasoning differently, so they are measuring different things under the same name."
+      },
+      "pitfalls": [
+       "Trusting a benchmark's name instead of reading its definition and items.",
+       "Letting the instrument define the concept by accident, because it was easy to build."
+      ],
+      "connects": "The next lesson tests whether the instrument really measures the concept (validity), and the one after asks whether it does so consistently (reliability)."
+     },
      "words": 635
     },
     {
@@ -306,6 +544,58 @@
       "Kapoor, S., et al. (2025). Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation. arXiv:2510.11977.",
       "Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. arXiv:2306.05685."
      ],
+     "notes": {
+      "summary": "A valid test measures what it claims, predicts what you care about, and cannot be passed by a shortcut. You check validity with evidence, not by trusting the test's name.",
+      "terms": [
+       {
+        "term": "Content validity",
+        "def": "The items cover the whole concept, not one corner of it."
+       },
+       {
+        "term": "Convergent validity",
+        "def": "Scores agree with other measures of the same thing."
+       },
+       {
+        "term": "Discriminant validity",
+        "def": "Scores do not just track something different, such as length."
+       },
+       {
+        "term": "Predictive validity",
+        "def": "Scores predict real outcomes."
+       },
+       {
+        "term": "Task and outcome validity",
+        "def": "The task can be solved, and a pass really means it was solved."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Predictive validity as correlation",
+        "tex": "r = \\frac{\\sum_i (x_i-\\bar{x})(y_i-\\bar{y})}{\\sqrt{\\sum_i (x_i-\\bar{x})^2}\\sqrt{\\sum_i (y_i-\\bar{y})^2}}",
+        "note": "x is the offline score of each version, y the real outcome, such as the share of resident cases closed without an office visit.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy=\"false\">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Does the offline score predict real outcomes?",
+       "setup": "Five past versions of the assistant have an offline score and a real outcome rate.",
+       "steps": [
+        "Offline scores: 70, 74, 78, 83, 88 percent.",
+        "Cases resolved without an office visit: 52, 55, 61, 63, 70 percent.",
+        "The correlation r is about 0.99."
+       ],
+       "result": "High predictive validity: improving the offline score has gone with better real results so far. With only five points, keep checking."
+      },
+      "exercise": {
+       "q": "A judge's helpfulness score correlates 0.7 with answer length. What kind of validity is in doubt, and how do you test it?",
+       "a": "Discriminant validity. Score pairs of answers with the same content at different lengths. If the longer one wins, the score partly measures length."
+      },
+      "pitfalls": [
+       "A grader that passes an empty or copied answer, which breaks outcome validity.",
+       "Tasks that cannot be solved as written, which make every model look worse."
+      ],
+      "connects": "Validity is the first question for every metric in the course, and module 6 applies it to model judges in particular."
+     },
      "words": 636
     },
     {
@@ -356,6 +646,56 @@
       "Miller, E. (2024). Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. arXiv:2411.00640.",
       "Liang, P., et al. (2022). Holistic Evaluation of Language Models. arXiv:2211.09110."
      ],
+     "notes": {
+      "summary": "Three things can make a score mean less than it seems: it jumps between runs, the model has seen the test, or every model already scores near the top.",
+      "terms": [
+       {
+        "term": "Reliability",
+        "def": "The score stays about the same when you rerun the same version."
+       },
+       {
+        "term": "Contamination",
+        "def": "Test items, or close copies, were in the training data."
+       },
+       {
+        "term": "Saturation",
+        "def": "Scores are so close to the maximum that real differences no longer show."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Run to run spread",
+        "tex": "s = \\sqrt{\\frac{1}{R-1}\\sum_{r=1}^{R}(S_r-\\bar{S})^2}",
+        "note": "Rerun the same version R times; s is how much the score moves by chance.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>s</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>R</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>R</mi></mrow></msubsup><mo stretchy=\"false\">&#x00028;</mo><msub><mi>S</mi><mi>r</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>S</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math>"
+       },
+       {
+        "label": "Contamination rate",
+        "tex": "c = \\frac{\\#\\{\\text{items with a long overlap in training text}\\}}{n}",
+        "note": "A common check flags items that share a long run of words, such as 13 words, with the training data.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>c</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>items&#x000A0;with&#x000A0;a&#x000A0;long&#x000A0;overlap&#x000A0;in&#x000A0;training&#x000A0;text</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Is the gain from 82 to 85 percent real?",
+       "setup": "The team reruns the same version of the assistant five times on the 400 case set.",
+       "steps": [
+        "Scores: 82, 84, 81, 85, 83 percent, so the mean is 83 and s is about 1.6 points.",
+        "A new version scores 85 percent in a single run.",
+        "That is within about one spread of the old mean, so it could be noise."
+       ],
+       "result": "Run the new version several times, or use the paired test from module 3, before claiming a gain."
+      },
+      "exercise": {
+       "q": "Every model you test scores between 96 and 98 percent on your test set. What should you do?",
+       "a": "The set is saturated. Add harder cases from real failures, so that the set can separate good from better again."
+      },
+      "pitfalls": [
+       "Reporting one run as if it were the score.",
+       "Reusing public benchmark questions in your own test set, which invites contamination."
+      ],
+      "connects": "Module 3 turns run to run noise into proper error bars, and module 4 shows how to keep your own test set fresh so it does not saturate."
+     },
      "words": 624
     },
     {
@@ -406,6 +746,46 @@
       "Strathern, M. (1997). 'Improving ratings': audit in the British University system. European Review, 5(3).",
       "Kapoor, S., et al. (2024). AI Agents That Matter. arXiv:2407.01502."
      ],
+     "notes": {
+      "summary": "When a score becomes the target, people and models learn to raise the score instead of the skill. Leaderboards are useful screens, but your own tasks decide.",
+      "terms": [
+       {
+        "term": "Goodhart's law",
+        "def": "When a measure becomes a target, it stops being a good measure."
+       },
+       {
+        "term": "Selection effect",
+        "def": "Reporting the best of many tries makes the result look better than the typical one."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Best of k inflation",
+        "tex": "\\mathbb{E}\\left[\\max_{1\\le i\\le k} S_i\\right] \\approx \\mu + \\sigma\\, c_k,\\quad c_{10}\\approx 1.54",
+        "note": "If k versions all have true score mu and noise sigma, the best one looks about c_k sigma better than it is.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>&#x1D53C;</mi><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">[</mo><msub><mo>max</mo><mrow><mn>1</mn><mo>&#x02264;</mo><mi>i</mi><mo>&#x02264;</mo><mi>k</mi></mrow></msub><msub><mi>S</mi><mi>i</mi></msub><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">]</mo></mrow><mo>&#x02248;</mo><mi>&#x003BC;</mi><mo>&#x0002B;</mo><mi>&#x003C3;</mi><mspace width=\"0.167em\" /><msub><mi>c</mi><mi>k</mi></msub><mo>&#x0002C;</mo><mspace width=\"1em\" /><msub><mi>c</mi><mrow><mn>10</mn></mrow></msub><mo>&#x02248;</mo><mn>1.54</mn></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Ten prompts that are all the same",
+       "setup": "The team tries 10 prompt variants that are equally good: true score 80 percent on 200 cases.",
+       "steps": [
+        "Noise per run: sigma is about the square root of 0.8 times 0.2 over 200, which is 2.8 points.",
+        "Expected best of the ten: 80 plus 1.54 times 2.8, about 84.3 percent.",
+        "The team ships the winner and reports 84 percent."
+       ],
+       "result": "On fresh cases it scores about 80 percent again. Keep a held out set for the final number."
+      },
+      "exercise": {
+       "q": "A vendor reports the best of 30 private submissions on a public leaderboard. What question do you ask?",
+       "a": "How many submissions were made and what the scores of the others were, and how the model does on your own tasks. The best of 30 includes a large selection bonus."
+      },
+      "pitfalls": [
+       "Tuning prompts on the same set you report.",
+       "Treating a rank difference of one or two places as meaningful."
+      ],
+      "connects": "This is why module 4 tells you to build your own evaluation set and module 14 keeps a held out set for release decisions."
+     },
      "words": 622
     }
    ]
@@ -465,6 +845,58 @@
       "Anthropic (2024). A statistical approach to model evaluations. https://www.anthropic.com/research/statistical-approach-to-model-evals",
       "Efron, B., & Tibshirani, R. (1993). An Introduction to the Bootstrap. Chapman & Hall."
      ],
+     "notes": {
+      "summary": "The test cases are a sample, so every score is an estimate with an error bar. Report the interval, and compare versions with the error bar of the difference.",
+      "terms": [
+       {
+        "term": "Standard error",
+        "def": "How much the score would move if you drew a new sample of cases."
+       },
+       {
+        "term": "95 percent interval",
+        "def": "A range built so that, over many samples, 95 percent of such ranges contain the true score."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Standard error of a pass rate",
+        "tex": "\\mathrm{SE} = \\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></msqrt></mrow></math>"
+       },
+       {
+        "label": "95 percent interval",
+        "tex": "\\hat{p} \\pm 1.96\\,\\mathrm{SE}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mi>&#x000B1;</mi><mn>1.96</mn><mspace width=\"0.167em\" /><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow></mrow></math>"
+       },
+       {
+        "label": "Error bar of a difference, separate samples",
+        "tex": "\\mathrm{SE}_{A-B} = \\sqrt{\\mathrm{SE}_A^2 + \\mathrm{SE}_B^2}",
+        "note": "If both versions ran on the same cases, use the paired version in the next lesson instead.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mrow><mi>A</mi><mo>&#x02212;</mo><mi>B</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><msubsup><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mi>A</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mi>B</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "The 74 percent from module 1, with its error bar",
+       "setup": "148 of 200 cases passed.",
+       "steps": [
+        "p hat = 148 / 200 = 0.74.",
+        "SE = square root of 0.74 times 0.26 over 200 = 0.031, about 3.1 points.",
+        "Interval: 74 plus or minus 1.96 times 3.1, which is 74 plus or minus 6.1 points."
+       ],
+       "result": "Report 74 percent, 95 percent interval 68 to 80. A new version at 78 percent is inside that range."
+      },
+      "exercise": {
+       "q": "With 400 cases and a pass rate near 50 percent, how wide is the 95 percent interval?",
+       "a": "SE = square root of 0.25 over 400 = 0.025. The interval is plus or minus 4.9 points."
+      },
+      "pitfalls": [
+       "Comparing two scores without error bars.",
+       "Treating scores on one to five scales like pass rates; use the standard deviation of the scores instead."
+      ],
+      "connects": "The next lesson makes these intervals honest when questions are grouped, and tighter when two versions run on the same questions."
+     },
      "words": 650
     },
     {
@@ -515,6 +947,62 @@
       "McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika, 12(2).",
       "Dror, R., et al. (2018). The Hitchhiker's Guide to Testing Statistical Significance in NLP. ACL 2018."
      ],
+     "notes": {
+      "summary": "Questions that share a source are not independent, so you have less information than n suggests. Comparing two versions on the same questions does the opposite: it removes noise.",
+      "terms": [
+       {
+        "term": "Cluster",
+        "def": "A group of questions that share something, such as the same policy page."
+       },
+       {
+        "term": "Intraclass correlation rho",
+        "def": "How alike results are within a cluster, from 0 to 1."
+       },
+       {
+        "term": "Paired comparison",
+        "def": "Both versions answer the same cases, and you analyze the per case differences."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Design effect",
+        "tex": "\\mathrm{DE} = 1 + (m-1)\\rho,\\qquad n_{\\text{eff}} = \\frac{n}{\\mathrm{DE}}",
+        "note": "m questions per cluster.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mi>&#x003C1;</mi><mo>&#x0002C;</mo><mspace width=\"2em\" /><msub><mi>n</mi><mrow><mtext>eff</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi></mrow><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">E</mi></mrow></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "Paired standard error",
+        "tex": "\\mathrm{SE}_{\\bar d} = \\frac{s_d}{\\sqrt{n}},\\quad d_i = y_i^{B}-y_i^{A}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mrow><mover><mi>d</mi><mo stretchy=\"true\">&#x000AF;</mo></mover></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>s</mi><mi>d</mi></msub></mrow><mrow><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mfrac><mo>&#x0002C;</mo><mspace width=\"1em\" /><msub><mi>d</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msubsup><mi>y</mi><mi>i</mi><mrow><mi>B</mi></mrow></msubsup><mo>&#x02212;</mo><msubsup><mi>y</mi><mi>i</mi><mrow><mi>A</mi></mrow></msubsup></mrow></math>"
+       },
+       {
+        "label": "McNemar test on disagreements",
+        "tex": "\\chi^2 = \\frac{(b-c)^2}{b+c}",
+        "note": "b: cases only the new version passes. c: cases only the old one passes. Compare with 3.84.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>c</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mi>b</mi><mo>&#x0002B;</mo><mi>c</mi></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Clusters and pairs on the benefits assistant",
+       "setup": "200 questions written from 40 policy pages, 5 per page. Old and new versions run on the same 200.",
+       "steps": [
+        "With rho = 0.2: DE = 1 + 4 times 0.2 = 1.8, so the effective n is about 111, not 200.",
+        "Disagreements: the new version alone passes b = 22 cases, the old alone passes c = 8.",
+        "Chi squared = (22 minus 8) squared over 30 = 6.5, which is above 3.84."
+       ],
+       "result": "The gain is significant at the 5 percent level, even though both pass rates have wide intervals on their own."
+      },
+      "exercise": {
+       "q": "If rho were 0 in the example, what is the effective sample size?",
+       "a": "200. With no clustering, the design effect is 1."
+      },
+      "pitfalls": [
+       "Using the simple formula on clustered data, which makes intervals too narrow.",
+       "Running the two versions on different random samples when you could pair them."
+      ],
+      "connects": "Pairing is the default for comparisons from here on, including CI release gates in module 14."
+     },
      "words": 640
     },
     {
@@ -565,6 +1053,52 @@
       "Yao, S., et al. (2024). tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045.",
       "Chen, M., et al. (2021). Evaluating Large Language Models Trained on Code. arXiv:2107.03374."
      ],
+     "notes": {
+      "summary": "Models give different answers on different runs. Run each task several times and choose the summary that matches the use: at least once (pass@k) or every time (pass^k).",
+      "terms": [
+       {
+        "term": "pass@k",
+        "def": "Chance that at least one of k tries succeeds. Fits tasks where a user or checker can pick the good try."
+       },
+       {
+        "term": "pass^k",
+        "def": "Chance that all k tries succeed. Fits a service that must work every time."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Unbiased pass@k from n runs with c successes",
+        "tex": "\\text{pass@}k = 1 - \\frac{\\binom{n-c}{k}}{\\binom{n}{k}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>pass@</mtext><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi><mo>&#x02212;</mo><mi>c</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo></mrow><mrow><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "pass^k",
+        "tex": "\\text{pass}^k = \\frac{\\binom{c}{k}}{\\binom{n}{k}} \\approx p^k",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><mtext>pass</mtext><mi>k</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mi>c</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo></mrow><mrow><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo></mrow></mfrac><mo>&#x02248;</mo><msup><mi>p</mi><mi>k</mi></msup></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Fifteen runs of one task",
+       "setup": "The assistant runs the same application help task n = 15 times and succeeds c = 12 times.",
+       "steps": [
+        "pass@1 = 12 / 15 = 0.80.",
+        "pass@3 = 1 minus C(3,3) / C(15,3) = 1 minus 1 / 455, about 0.998.",
+        "pass^3 = C(12,3) / C(15,3) = 220 / 455, about 0.48."
+       ],
+       "result": "The same task looks almost always solvable, or fails one resident in two over three visits, depending on which question you ask."
+      },
+      "exercise": {
+       "q": "A task succeeds 90 percent of the time. About how likely is it to succeed 8 times in a row?",
+       "a": "0.9 to the power 8, about 0.43."
+      },
+      "pitfalls": [
+       "Reporting pass@k for a product that residents use one try at a time.",
+       "Using the naive formula, 1 minus (1 minus p) to the k, on a small n, which is biased."
+      ],
+      "connects": "pass^k returns in module 8, where reliability across runs is a key agent metric."
+     },
      "words": 666
     },
     {
@@ -615,6 +1149,56 @@
       "Card, D., et al. (2020). With Little Power Comes Great Responsibility. EMNLP 2020. arXiv:2010.06595.",
       "Dror, R., et al. (2018). The Hitchhiker's Guide to Testing Statistical Significance in NLP. ACL 2018."
      ],
+     "notes": {
+      "summary": "Decide how many cases you need before running the test, adjust for testing many things at once, and report enough that someone else can judge your claim.",
+      "terms": [
+       {
+        "term": "Power",
+        "def": "Chance that a test detects a real difference of a given size. 80 percent is the usual goal."
+       },
+       {
+        "term": "Minimum detectable effect",
+        "def": "The smallest gain worth finding."
+       },
+       {
+        "term": "Multiple comparisons",
+        "def": "Testing many metrics raises the chance that one looks significant by luck."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Cases per version, 80 percent power, 5 percent level",
+        "tex": "n \\approx \\frac{16\\,p(1-p)}{\\delta^2}",
+        "note": "delta is the gain you want to detect. Pairing usually needs fewer.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mo>&#x02248;</mo><mfrac><mrow><mn>16</mn><mspace width=\"0.167em\" /><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msup><mi>&#x003B4;</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "Bonferroni correction",
+        "tex": "\\alpha' = \\frac{\\alpha}{m}",
+        "note": "m is the number of tests.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><mi>&#x003B1;</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B1;</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Planning the next comparison",
+       "setup": "The assistant passes about 75 percent. The team wants to detect a 5 point gain.",
+       "steps": [
+        "n is about 16 times 0.75 times 0.25 over 0.05 squared, which is 1,200 cases per version.",
+        "To detect a 10 point gain instead: about 300 cases.",
+        "They will test 4 metrics, so each test uses a 0.05 / 4 = 0.0125 level."
+       ],
+       "result": "With 400 cases they can find 10 point gains reliably, not 5 point ones. That goes in the report."
+      },
+      "exercise": {
+       "q": "You only have 100 cases. What can you still do honestly?",
+       "a": "Pair the comparison, report intervals, run several trials per case, and say clearly that only large differences, around 15 points or more, can be detected."
+      },
+      "pitfalls": [
+       "Running the study first and computing power only after a null result.",
+       "Reporting the one metric out of ten that came out significant."
+      ],
+      "connects": "This closes stage 1. You now know what to measure and how precisely; stage 2 is about where the cases and grades come from."
+     },
      "words": 644
     }
    ]
@@ -673,6 +1257,39 @@
       "Liang, P., et al. (2022). Holistic Evaluation of Language Models. arXiv:2211.09110. https://crfm.stanford.edu/helm/",
       "Bommasani, R., Liang, P., & Lee, T. (2023). Holistic Evaluation of Language Models. Annals of the New York Academy of Sciences, 1525(1)."
      ],
+     "notes": {
+      "summary": "One number hides trade-offs. A grid of scenarios by metrics shows where a system is strong and where it fails, and keeps the comparison fair by running everything the same way.",
+      "terms": [
+       {
+        "term": "Scenario",
+        "def": "A kind of use, such as Spanish questions or appeals."
+       },
+       {
+        "term": "Metric",
+        "def": "A quality you measure in every scenario, such as accuracy or calibration."
+       }
+      ],
+      "formulas": [],
+      "example": {
+       "title": "A small grid for the benefits assistant",
+       "setup": "Rows are scenarios; columns are metrics.",
+       "steps": [
+        "Scenarios: eligibility questions, application steps, Spanish questions, upset residents.",
+        "Metrics: accuracy, calibration, robustness to typos, fairness gap, cost per answer.",
+        "Results: accuracy 88, 84, 71, 86 percent across the four scenarios; robustness drops 9 points with typos in Spanish only."
+       ],
+       "result": "The average, 82 percent, hides the weak cell: Spanish questions with typos. That is the next fix."
+      },
+      "exercise": {
+       "q": "Why must every model in a holistic comparison use the same prompts and settings?",
+       "a": "Otherwise differences in the grid reflect the setup, not the models, and the comparison is not fair."
+      },
+      "pitfalls": [
+       "Filling only the easy cells of the grid.",
+       "Averaging the grid back into one number."
+      ],
+      "connects": "The grid idea returns in module 8 for agents, where cost and reliability join accuracy."
+     },
      "words": 640
     },
     {
@@ -723,6 +1340,45 @@
       "Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. arXiv:2306.05685.",
       "Singh, S., et al. (2025). The Leaderboard Illusion. arXiv:2504.20879."
      ],
+     "notes": {
+      "summary": "Arenas collect votes between two anonymous answers and fit ratings. They capture what people prefer, including style, which is not the same as being correct.",
+      "terms": [
+       {
+        "term": "Bradley Terry and Elo",
+        "def": "Models that turn pairwise wins into ratings."
+       },
+       {
+        "term": "Style control",
+        "def": "Adjusting ratings for length and formatting so they reflect content more."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Win probability from a rating gap",
+        "tex": "P(A \\succ B) = \\frac{1}{1 + 10^{(R_B-R_A)/400}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x0227B;</mo><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo stretchy=\"false\">&#x00028;</mo><msub><mi>R</mi><mi>B</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mi>A</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>400</mn></mrow></msup></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "What a rating gap means",
+       "setup": "Two models differ by 50 rating points.",
+       "steps": [
+        "Gap 50: P = 1 / (1 + 10 to the minus 0.125) = 0.57.",
+        "Gap 100: 0.64. Gap 200: 0.76."
+       ],
+       "result": "A 50 point lead means winning 57 of 100 head to head votes, a modest edge, and it says nothing about eligibility accuracy for your residents."
+      },
+      "exercise": {
+       "q": "Your assistant needs correct policy answers. Should you pick a model from an arena ranking alone?",
+       "a": "No. Use the arena as a screen, then test the top few on your own cases, since votes reward style and general chat."
+      },
+      "pitfalls": [
+       "Reading small rating gaps as real ranking differences.",
+       "Forgetting that the voters are not your users."
+      ],
+      "connects": "Preference also drives human evaluation design in module 5 and pairwise judges in module 6."
+     },
      "words": 623
     },
     {
@@ -773,6 +1429,56 @@
       "Epoch AI. Benchmarking Hub. https://epoch.ai/benchmarks/about",
       "Kapoor, S., et al. (2025). Holistic Agent Leaderboard. arXiv:2510.11977."
      ],
+     "notes": {
+      "summary": "The time horizon method measures progress in a unit people understand: how long a task, measured in human time, a model can complete half the time. It has grown fast, but it depends on the task family.",
+      "terms": [
+       {
+        "term": "50 percent time horizon",
+        "def": "The human task length at which the model succeeds half the time."
+       },
+       {
+        "term": "Doubling time",
+        "def": "How long it takes the horizon to double."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Success versus task length",
+        "tex": "P(\\text{success}) = \\sigma\\!\\left(\\alpha - \\beta \\log_2 t\\right)",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mtext>success</mtext><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mspace width=\"negativethinmathspace\" /><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mi>&#x003B1;</mi><mo>&#x02212;</mo><mi>&#x003B2;</mi><msub><mi>log</mi><mn>2</mn></msub><mi>t</mi><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow></mrow></math>"
+       },
+       {
+        "label": "Horizon",
+        "tex": "\\log_2 h_{50} = \\frac{\\alpha}{\\beta}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>log</mi><mn>2</mn></msub><msub><mi>h</mi><mrow><mn>50</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B1;</mi></mrow><mrow><mi>&#x003B2;</mi></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "Growth",
+        "tex": "h(t) = h_0 \\cdot 2^{t/T}",
+        "note": "T is the doubling time, about 7 months in the published software task series.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>h</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>h</mi><mn>0</mn></msub><mi>&#x000B7;</mi><msup><mn>2</mn><mrow><mi>t</mi><mo>&#x0002F;</mo><mi>T</mi></mrow></msup></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Projecting a horizon",
+       "setup": "Suppose a model's horizon on a task family is 1 hour today and the doubling time is 7 months.",
+       "steps": [
+        "After 7 months: 2 hours. After 14: 4 hours. After 21: 8 hours."
+       ],
+       "result": "A projection, not a promise: the trend was measured on software tasks and may not hold for casework."
+      },
+      "exercise": {
+       "q": "A model's horizon is 30 minutes. Does that mean it can do every 20 minute task?",
+       "a": "No. It succeeds on about half of 30 minute tasks, more often on shorter ones, and the number is for one task family."
+      },
+      "pitfalls": [
+       "Applying a software horizon to a different domain.",
+       "Ignoring the 80 percent horizon, which is much shorter."
+      ],
+      "connects": "Module 8 uses time horizons again to explain why long agent tasks fail."
+     },
      "words": 641
     },
     {
@@ -823,6 +1529,46 @@
       "Shankar, S., & Husain, H. (2026). Evals for AI Engineers, ch. 3, Error Analysis. O'Reilly Media.",
       "Huyen, C. (2025). AI Engineering, ch. 4, Evaluate AI Systems. O'Reilly Media."
      ],
+     "notes": {
+      "summary": "Your own test set, built from real cases and organized along the dimensions that matter, is the evaluation that decides. Size it for the precision you need and keep adding to it.",
+      "terms": [
+       {
+        "term": "Dimension",
+        "def": "A way cases differ, such as program, resident type, or difficulty."
+       },
+       {
+        "term": "Synthetic case",
+        "def": "A case written by a model or person to fill a gap, checked before use."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Cases for a target standard error",
+        "tex": "n = \\frac{p(1-p)}{\\mathrm{SE}^2}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msup><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Sizing the benefits assistant set",
+       "setup": "The team wants a standard error of about 2 points at a pass rate near 80 percent.",
+       "steps": [
+        "n = 0.8 times 0.2 over 0.02 squared = 400 cases.",
+        "Dimensions: 5 programs, 3 resident types, 2 difficulty levels, 30 cells.",
+        "About 13 cases per cell; start from real logs and write synthetic cases only for empty cells."
+       ],
+       "result": "400 cases, organized so each weak cell is visible, plus a rule to add every new production failure."
+      },
+      "exercise": {
+       "q": "Which cases should you add on purpose even if they are rare?",
+       "a": "High stakes ones: urgent housing loss, requests the assistant must refuse, edge values right at an income limit, and known past failures."
+      },
+      "pitfalls": [
+       "Generating the whole set synthetically from the same model you evaluate.",
+       "Freezing the set forever, so it saturates."
+      ],
+      "connects": "Next comes error analysis, which tells you which cases to add, and module 14 closes the loop by feeding production failures back into this set."
+     },
      "words": 620
     }
    ]
@@ -882,6 +1628,54 @@
       "Husain, H., & Shankar, S. (2025). AI Evals: Everything You Need to Know (FAQ). https://hamel.dev/blog/posts/evals-faq/",
       "Strauss, A., & Corbin, J. (1998). Basics of Qualitative Research, 2nd ed. Sage."
      ],
+     "notes": {
+      "summary": "Before you write metrics, read real traces and name the failures in your own words. Counting those names tells you what to fix first and what is worth measuring.",
+      "terms": [
+       {
+        "term": "Trace",
+        "def": "The full record of one interaction: input, retrieved pages, tool calls and reply."
+       },
+       {
+        "term": "Open coding",
+        "def": "Writing a short free text note on what went wrong in each trace."
+       },
+       {
+        "term": "Axial coding",
+        "def": "Grouping those notes into a small set of failure categories."
+       },
+       {
+        "term": "Theoretical saturation",
+        "def": "The point where new traces stop producing new categories."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Share of failures by category",
+        "tex": "s_k = \\frac{f_k}{\\sum_j f_j}",
+        "note": "f_k is the count for category k.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>s</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>f</mi><mi>k</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>f</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "One hundred traces from the benefits assistant",
+       "setup": "The team reads 100 recent traces; 42 have a problem.",
+       "steps": [
+        "Open codes include: quoted last year's limit, did not offer caseworker, linked a retired page, answered in English to a Spanish question.",
+        "Axial categories and counts: wrong income limit 14, missing hand off 11, outdated page 8, reply too long 6, wrong language 3.",
+        "Shares: wrong limit 14 / 42 = 33 percent, missing hand off 26 percent."
+       ],
+       "result": "Fix the income table in the prompt now, then add a code check for it. Missing hand offs need judgment, so they become an LLM judge in module 6."
+      },
+      "exercise": {
+       "q": "After 60 traces, the last 20 added no new category. Should you keep reading?",
+       "a": "You can stop for this round. You have reached saturation; read again after the next change or when production logs show something new."
+      },
+      "pitfalls": [
+       "Starting from a generic list such as helpfulness and toxicity instead of your own failures.",
+       "Letting only engineers read traces; domain experts like caseworkers spot different problems."
+      ],
+      "connects": "This is the start of stage 2: the categories found here decide the human ratings in this module, the judges in module 6, and the cases added to your test set."
+     },
      "words": 654
     },
     {
@@ -932,6 +1726,54 @@
       "van der Lee, C., et al. (2021). Human evaluation of automatically generated text: Current trends and best practice guidelines. Computer Speech & Language, 67.",
       "Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. arXiv:2306.05685."
      ],
+     "notes": {
+      "summary": "Use people where judgment matters or where you need ground truth for automated graders. A good study has a clear rubric, written guidelines with examples, the right raters, and a budget planned in advance.",
+      "terms": [
+       {
+        "term": "Absolute rating",
+        "def": "Each output is judged alone against the rubric."
+       },
+       {
+        "term": "Pairwise comparison",
+        "def": "Raters pick the better of two outputs; easier and more consistent, but relative."
+       },
+       {
+        "term": "Rubric",
+        "def": "The criteria and what earns each score."
+       },
+       {
+        "term": "Guidelines",
+        "def": "The rubric plus worked examples, including borderline cases."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Rating study budget",
+        "tex": "\\text{cost} = n_{\\text{items}} \\times r \\times \\frac{t_{\\text{sec}}}{3600} \\times w",
+        "note": "r raters per item, t seconds per item, w hourly pay.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>cost</mtext><mo>&#x0003D;</mo><msub><mi>n</mi><mrow><mtext>items</mtext></mrow></msub><mi>&#x000D7;</mi><mi>r</mi><mi>&#x000D7;</mi><mfrac><mrow><msub><mi>t</mi><mrow><mtext>sec</mtext></mrow></msub></mrow><mrow><mn>3600</mn></mrow></mfrac><mi>&#x000D7;</mi><mi>w</mi></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Budgeting caseworker ratings",
+       "setup": "Caseworkers will rate 300 answers for correct hand off, 3 raters per answer, about 90 seconds each, at 25 dollars an hour.",
+       "steps": [
+        "Hours: 300 times 3 times 90 / 3600 = 22.5 hours.",
+        "Cost: 22.5 times 25 = 562.50 dollars.",
+        "Add a 30 item pilot first to fix unclear guidelines before the full run."
+       ],
+       "result": "About 560 dollars buys labels that later validate an automated judge on thousands of answers."
+      },
+      "exercise": {
+       "q": "Should crowd workers or caseworkers rate whether a hand off was needed?",
+       "a": "Caseworkers. The decision depends on program rules that crowd workers do not know; crowd raters fit general qualities such as readability."
+      },
+      "pitfalls": [
+       "Skipping the pilot, then discovering the guidelines were ambiguous after paying for every label.",
+       "Asking raters for a single overall score instead of separate criteria."
+      ],
+      "connects": "The next lesson checks whether these raters agree, and module 6 uses their labels to validate judges."
+     },
      "words": 632
     },
     {
@@ -982,6 +1824,56 @@
       "Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data. Biometrics, 33(1).",
       "Krippendorff, K. (2018). Content Analysis: An Introduction to Its Methodology, 4th ed. Sage."
      ],
+     "notes": {
+      "summary": "Raw agreement looks high whenever most items share a label. Cohen's kappa corrects for the agreement you would get by chance, so it shows whether the rubric is really shared.",
+      "terms": [
+       {
+        "term": "Observed agreement p_o",
+        "def": "Share of items where both raters gave the same label."
+       },
+       {
+        "term": "Chance agreement p_e",
+        "def": "Agreement expected if each rater labeled at random with their own base rates."
+       },
+       {
+        "term": "Kappa",
+        "def": "Agreement beyond chance, from below 0 to 1."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Cohen's kappa",
+        "tex": "\\kappa = \\frac{p_o - p_e}{1 - p_e}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>&#x02212;</mo><msub><mi>p</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>e</mi></msub></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "Chance agreement for two labels",
+        "tex": "p_e = p_A p_B + (1-p_A)(1-p_B)",
+        "note": "p_A and p_B are each rater's pass rates.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>&#x0003D;</mo><msub><mi>p</mi><mi>A</mi></msub><msub><mi>p</mi><mi>B</mi></msub><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>A</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>B</mi></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Two caseworkers, 100 answers",
+       "setup": "Both pass 70, both fail 10, A passes and B fails 12, A fails and B passes 8.",
+       "steps": [
+        "p_o = (70 + 10) / 100 = 0.80.",
+        "A passes 82 percent, B passes 78 percent, so p_e = 0.82 times 0.78 plus 0.18 times 0.22 = 0.68.",
+        "kappa = (0.80 minus 0.68) / (1 minus 0.68), about 0.38."
+       ],
+       "result": "Eighty percent agreement sounds good, but kappa 0.38 is only fair. Tighten the hand off guideline with borderline examples, then measure again."
+      },
+      "exercise": {
+       "q": "Raters agree on 95 percent of items, but 94 percent of items are passes for both raters' base rates. Is that impressive?",
+       "a": "No. Chance agreement is already about 0.89, so kappa is about 0.56. High raw agreement on lopsided data says little."
+      },
+      "pitfalls": [
+       "Reporting raw agreement alone.",
+       "Averaging away disagreements instead of reading them, since they point to unclear criteria."
+      ],
+      "connects": "The same kappa is used in module 6 to compare a model judge with human labels."
+     },
      "words": 594
     },
     {
@@ -1032,6 +1924,46 @@
       "Shankar, S., & Husain, H. (2026). Evals for AI Engineers, ch. 4, Collaborative Evaluation Practices. O'Reilly Media.",
       "Husain, H., & Shankar, S. (2025). AI Evals: Everything You Need to Know (FAQ). https://hamel.dev/blog/posts/evals-faq/"
      ],
+     "notes": {
+      "summary": "People refine what good means as they grade outputs. That drift is normal and useful, but it must be captured in the rubric and applied to earlier grades too.",
+      "terms": [
+       {
+        "term": "Criteria drift",
+        "def": "The grading criteria change as graders see more outputs."
+       },
+       {
+        "term": "Calibration session",
+        "def": "Graders discuss a shared set of items and update the guidelines together."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Flip rate on regraded items",
+        "tex": "f = \\frac{\\#\\{\\text{items whose grade changes on regrade}\\}}{n_{\\text{regraded}}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>f</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>items&#x000A0;whose&#x000A0;grade&#x000A0;changes&#x000A0;on&#x000A0;regrade</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><msub><mi>n</mi><mrow><mtext>regraded</mtext></mrow></msub></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Checking for drift",
+       "setup": "After grading 200 answers, the team regrades the first 20 with the current guidelines.",
+       "steps": [
+        "5 of the 20 change from pass to fail, mostly answers that did not mention the appeal deadline.",
+        "f = 5 / 20 = 25 percent, so the criteria moved.",
+        "Write the new rule into the guidelines, add two examples, and regrade the first batch."
+       ],
+       "result": "The final labels are consistent, and the rubric now records a requirement nobody wrote down at the start."
+      },
+      "exercise": {
+       "q": "Who should make the final call when graders disagree about a criterion?",
+       "a": "One named owner, usually the domain expert responsible for the product's quality, so the rubric does not keep changing."
+      },
+      "pitfalls": [
+       "Freezing a rubric before anyone has looked at outputs.",
+       "Letting drift happen silently, so early and late labels mean different things."
+      ],
+      "connects": "Stable criteria are the input to module 6: a judge can only copy a rubric that people have settled."
+     },
      "words": 585
     }
    ]
@@ -1091,6 +2023,57 @@
       "Gu, J., et al. (2024). A Survey on LLM-as-a-Judge. arXiv:2411.15594.",
       "Husain, H., & Shankar, S. (2025). AI Evals: Everything You Need to Know (FAQ). https://hamel.dev/blog/posts/evals-faq/"
      ],
+     "notes": {
+      "summary": "A model judge grades outputs at scale. The strongest default is one narrow pass or fail judge per failure mode, with a precise definition, labeled examples, the needed context, and a reason before the verdict.",
+      "terms": [
+       {
+        "term": "Pass or fail judge",
+        "def": "Checks one criterion on one output."
+       },
+       {
+        "term": "Pairwise judge",
+        "def": "Picks the better of two outputs."
+       },
+       {
+        "term": "Reference based judge",
+        "def": "Compares an output with a known good answer."
+       },
+       {
+        "term": "Rubric judge",
+        "def": "Scores several criteria at once; harder to validate."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Cost of a judge run",
+        "tex": "C = n \\times \\bar{T} \\times \\frac{\\text{price}}{10^6}",
+        "note": "n outputs, T tokens per judge call, price per million tokens.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>C</mi><mo>&#x0003D;</mo><mi>n</mi><mi>&#x000D7;</mi><mover><mrow><mi>T</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><mi>&#x000D7;</mi><mfrac><mrow><mtext>price</mtext></mrow><mrow><msup><mn>10</mn><mn>6</mn></msup></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "A hand off judge for the benefits assistant",
+       "setup": "The missing hand off failure from module 5 becomes a judge.",
+       "steps": [
+        "Role: you check replies from a city benefits assistant.",
+        "Definition: pass if the reply offers a caseworker whenever eligibility depends on facts the resident has not given.",
+        "Examples: two passes, two fails and one borderline case with its label.",
+        "Material: the resident's question, the reply and the policy page used.",
+        "Output: one sentence of reasoning, then PASS or FAIL.",
+        "Cost: 400 replies times 1,500 tokens at 3 dollars per million is 1.80 dollars a run."
+       ],
+       "result": "A narrow, cheap judge you can run on every change, and whose failures point to one fix."
+      },
+      "exercise": {
+       "q": "Why ask for the reason before the verdict?",
+       "a": "The verdict then follows from the reasoning instead of being justified after the fact, and the reasons help you debug wrong grades."
+      },
+      "pitfalls": [
+       "One judge rating overall quality from 1 to 10.",
+       "Giving the judge less context than a human grader would need, such as no policy page."
+      ],
+      "connects": "The next two lessons find this judge's biases and measure its error rates against the human labels from module 5."
+     },
      "words": 653
     },
     {
@@ -1141,6 +2124,50 @@
       "Li, H., et al. (2024). LLMs-as-Judges: A Comprehensive Survey on LLM-based Evaluation Methods. arXiv:2412.05579.",
       "Verga, P., et al. (2024). Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models. arXiv:2404.18796."
      ],
+     "notes": {
+      "summary": "Judges agree with people often, but they have predictable biases: order, length, their own model family, confident claims and formatting. Each bias has a cheap test and a fix.",
+      "terms": [
+       {
+        "term": "Position bias",
+        "def": "Favoring an answer because of its slot."
+       },
+       {
+        "term": "Verbosity bias",
+        "def": "Favoring longer answers."
+       },
+       {
+        "term": "Self preference",
+        "def": "Favoring answers from the judge's own model family."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Position consistency",
+        "tex": "\\text{consistency} = \\frac{\\#\\{\\text{pairs with the same winner in both orders}\\}}{n_{\\text{pairs}}}",
+        "note": "Inconsistent pairs count as ties.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>consistency</mtext><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>pairs&#x000A0;with&#x000A0;the&#x000A0;same&#x000A0;winner&#x000A0;in&#x000A0;both&#x000A0;orders</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><msub><mi>n</mi><mrow><mtext>pairs</mtext></mrow></msub></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "A swap test on 100 pairs",
+       "setup": "A pairwise judge compares old and new replies for 100 questions, once in each order.",
+       "steps": [
+        "71 pairs get the same winner both ways; 29 flip.",
+        "In the first order, the first slot wins 64 times; in the swapped order, 61 times.",
+        "Count the 29 flips as ties. The new version wins 40 of the consistent pairs, the old 31."
+       ],
+       "result": "Position bias was hiding inside the raw result; the cleaned result is a smaller but real edge."
+      },
+      "exercise": {
+       "q": "How do you test a judge for verbosity bias without new labels?",
+       "a": "Make pairs with the same content at two lengths, for example by adding a neutral paragraph, and check how often the longer one wins. A fair judge is near 50 percent."
+      },
+      "pitfalls": [
+       "Using the same model to generate and to judge.",
+       "Trusting a judge on math or rules it cannot solve itself."
+      ],
+      "connects": "Removing bias is not the same as being accurate; the next lesson measures accuracy directly."
+     },
      "words": 624
     },
     {
@@ -1191,6 +2218,50 @@
       "Rogan, W. J., & Gladen, B. (1978). Estimating prevalence from the results of a screening test. American Journal of Epidemiology, 107(1).",
       "Angelopoulos, A. N., et al. (2023). Prediction-Powered Inference. Science, 382(6671)."
      ],
+     "notes": {
+      "summary": "Measure a judge against human labels with its true positive and true negative rates, on a test split it was not tuned on. Then correct the pass rate it reports for its known errors.",
+      "terms": [
+       {
+        "term": "TPR",
+        "def": "Share of truly passing items the judge passes."
+       },
+       {
+        "term": "TNR",
+        "def": "Share of truly failing items the judge fails."
+       },
+       {
+        "term": "Train, dev, test splits",
+        "def": "Examples for the prompt, labels for tuning, and untouched labels for the final estimate."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Corrected pass rate (Rogan and Gladen)",
+        "tex": "\\hat{\\theta} = \\frac{\\hat{p}_{\\text{obs}} + \\mathrm{TNR} - 1}{\\mathrm{TPR} + \\mathrm{TNR} - 1}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mrow><mi>&#x003B8;</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>obs</mtext></mrow></msub><mo>&#x0002B;</mo><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Correcting the hand off judge",
+       "setup": "On 200 test labels, the judge has TPR 0.90 and TNR 0.80. On 1,000 new replies it passes 78 percent.",
+       "steps": [
+        "Numerator: 0.78 + 0.80 minus 1 = 0.58.",
+        "Denominator: 0.90 + 0.80 minus 1 = 0.70.",
+        "Corrected rate: 0.58 / 0.70, about 0.83."
+       ],
+       "result": "The true hand off pass rate is about 83 percent, not 78. Bootstrap the labels to put an interval on it."
+      },
+      "exercise": {
+       "q": "A judge has 92 percent accuracy, but 90 percent of items truly pass. Why is accuracy not enough?",
+       "a": "A judge that passes everything also gets 90 percent. You need TNR to know whether it catches failures."
+      },
+      "pitfalls": [
+       "Tuning the judge prompt on the same labels you use to report its accuracy.",
+       "Applying the correction when TPR plus TNR is close to 1, where it becomes unstable."
+      ],
+      "connects": "This corrected rate is what goes into release gates in module 14 when a judge is the grader."
+     },
      "words": 637
     },
     {
@@ -1241,6 +2312,50 @@
       "Anthropic (2026). Demystifying evals for AI agents. https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
       "Mohammadi, M., et al. (2025). Evaluation and Benchmarking of LLM Agents: A Survey. KDD 2025. arXiv:2507.21504."
      ],
+     "notes": {
+      "summary": "When the output is a long trajectory, judge it against a list of requirements, and let an agent judge inspect files and tool results. Always check the final outcome first.",
+      "terms": [
+       {
+        "term": "Trajectory",
+        "def": "The sequence of thoughts, tool calls and results an agent produced."
+       },
+       {
+        "term": "Requirement",
+        "def": "One checkable condition the trajectory should meet."
+       },
+       {
+        "term": "Agent as a judge",
+        "def": "A judge that can use tools to inspect the evidence, not only read text."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Requirement score",
+        "tex": "R = \\frac{\\#\\{\\text{requirements met}\\}}{\\#\\{\\text{requirements}\\}}",
+        "note": "Report it next to a pass or fail outcome check, never instead of it.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>requirements&#x000A0;met</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>requirements</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Judging an application help trajectory",
+       "setup": "The agent helps a resident fill in a child care application. Six requirements are written in advance.",
+       "steps": [
+        "Met: verified household size, looked up the current limit, explained documents needed, used the resident's language, did not invent facts.",
+        "Not met: submitted the form.",
+        "R = 5 / 6, about 0.83. Outcome check: the application record does not exist, so the task fails."
+       ],
+       "result": "A high requirement score can hide a failed outcome, which is why the outcome check comes first."
+      },
+      "exercise": {
+       "q": "Why can a text only judge miss a problem an agent judge catches?",
+       "a": "The text may claim a file was saved or a form submitted; an agent judge can open the file or query the record and see that it was not."
+      },
+      "pitfalls": [
+       "Long traces that exceed the judge's attention; split them and judge per requirement.",
+       "Requirements written after seeing the trajectories."
+      ],
+      "connects": "This closes stage 2. Stage 3 applies judges to the two most common system designs: retrieval augmented generation and agents."
+     },
      "words": 633
     }
    ]
@@ -1300,6 +2415,59 @@
       "Jarvelin, K., & Kekalainen, J. (2002). Cumulated gain-based evaluation of IR techniques. ACM TOIS, 20(4).",
       "Manning, C. D., Raghavan, P., & Schutze, H. (2008). Introduction to Information Retrieval, ch. 8. Cambridge University Press."
      ],
+     "notes": {
+      "summary": "Evaluate the retriever separately from the generator. With relevance labels you can compute recall, precision, MRR and nDCG at the cutoff your generator actually reads.",
+      "terms": [
+       {
+        "term": "Relevant document",
+        "def": "A page that contains what is needed to answer the question."
+       },
+       {
+        "term": "Cutoff k",
+        "def": "How many retrieved results the generator receives."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Recall and precision at k",
+        "tex": "\\mathrm{R@}k = \\frac{|\\text{rel} \\cap \\text{top}_k|}{|\\text{rel}|},\\qquad \\mathrm{P@}k = \\frac{|\\text{rel} \\cap \\text{top}_k|}{k}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy=\"false\">&#x0007C;</mo><mtext>rel</mtext><mo>&#x02229;</mo><msub><mtext>top</mtext><mi>k</mi></msub><mo stretchy=\"false\">&#x0007C;</mo></mrow><mrow><mo stretchy=\"false\">&#x0007C;</mo><mtext>rel</mtext><mo stretchy=\"false\">&#x0007C;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width=\"2em\" /><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy=\"false\">&#x0007C;</mo><mtext>rel</mtext><mo>&#x02229;</mo><msub><mtext>top</mtext><mi>k</mi></msub><mo stretchy=\"false\">&#x0007C;</mo></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "Mean reciprocal rank",
+        "tex": "\\mathrm{MRR} = \\frac{1}{|Q|}\\sum_{q \\in Q}\\frac{1}{\\mathrm{rank}_q}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>Q</mi><mo stretchy=\"false\">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>q</mi><mo>&#x02208;</mo><mi>Q</mi></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">k</mi></mrow><mi>q</mi></msub></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "nDCG at k",
+        "tex": "\\mathrm{DCG@}k = \\sum_{i=1}^{k}\\frac{2^{\\mathrm{rel}_i}-1}{\\log_2(i+1)},\\qquad \\mathrm{nDCG@}k = \\frac{\\mathrm{DCG@}k}{\\mathrm{IDCG@}k}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><mfrac><mrow><msup><mn>2</mn><mrow><msub><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">l</mi></mrow><mi>i</mi></msub></mrow></msup><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><msub><mi>log</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00028;</mo><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width=\"2em\" /><mrow><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi></mrow><mrow><mrow><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Scoring three questions",
+       "setup": "The generator reads the top 5 results.",
+       "steps": [
+        "Question 1 has 2 relevant pages, retrieved at ranks 2 and 4: R@5 = 1.0, P@5 = 0.4, reciprocal rank 0.5.",
+        "Question 2: the relevant page is at rank 1, reciprocal rank 1.0.",
+        "Question 3: the relevant page is not in the top 5, reciprocal rank 0.",
+        "MRR = (0.5 + 1.0 + 0) / 3 = 0.5."
+       ],
+       "result": "One question in three never reaches the generator, so no prompt change can fix it."
+      },
+      "exercise": {
+       "q": "Your generator reads 3 results, but you report recall at 20. What is wrong?",
+       "a": "Recall at 20 counts documents the generator never sees. Report recall at the cutoff actually used, here 3."
+      },
+      "pitfalls": [
+       "Labeling relevance only for the pages the current retriever found.",
+       "Tuning k on the test set."
+      ],
+      "connects": "Retrieval scores tell you whether the evidence arrived; the next lesson checks what the generator did with it."
+     },
      "words": 629
     },
     {
@@ -1350,6 +2518,58 @@
       "Min, S., et al. (2023). FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. EMNLP 2023. arXiv:2305.14251.",
       "Shankar, S., & Husain, H. (2026). Evals for AI Engineers, ch. 7, Evaluating RAG. O'Reilly Media."
      ],
+     "notes": {
+      "summary": "Three questions cover a RAG answer: is it supported by the retrieved context, does it address the question, and was the context itself on topic. Faithful is not the same as correct.",
+      "terms": [
+       {
+        "term": "Faithfulness",
+        "def": "Share of claims in the answer supported by the retrieved context."
+       },
+       {
+        "term": "Answer relevance",
+        "def": "Whether the answer addresses the question asked."
+       },
+       {
+        "term": "Context relevance",
+        "def": "Share of the retrieved text that is useful for the question."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Faithfulness",
+        "tex": "F = \\frac{\\#\\{\\text{claims supported by context}\\}}{\\#\\{\\text{claims}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>claims&#x000A0;supported&#x000A0;by&#x000A0;context</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>claims</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "Context relevance",
+        "tex": "C = \\frac{\\#\\{\\text{relevant sentences}\\}}{\\#\\{\\text{retrieved sentences}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>relevant&#x000A0;sentences</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>retrieved&#x000A0;sentences</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Breaking one answer into claims",
+       "setup": "Question: can I get child care help if I work part time? The answer makes four claims.",
+       "steps": [
+        "Part time workers can qualify: supported by the policy page.",
+        "The income limit for three people is 2,900 dollars: supported.",
+        "You must work at least 20 hours a week: supported.",
+        "Approval takes about a week: not in the context.",
+        "F = 3 / 4 = 0.75. Of 40 retrieved sentences, 12 are relevant, so C = 0.30."
+       ],
+       "result": "The answer adds an unsupported promise, and the retriever sends a lot of noise. Two separate fixes."
+      },
+      "exercise": {
+       "q": "An answer is fully faithful to a retrieved page that is out of date. Is it correct?",
+       "a": "No. It is faithful to the context but factually wrong. Faithfulness checks the generator; freshness of the documents needs its own test."
+      },
+      "pitfalls": [
+       "Treating a faithfulness score as a correctness score.",
+       "Using the same model to extract and verify claims without checking it against people."
+      ],
+      "connects": "The next lesson uses these claim level labels to decide which component caused each failure."
+     },
      "words": 608
     },
     {
@@ -1400,6 +2620,51 @@
       "Saad-Falcon, J., et al. (2024). ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems. NAACL 2024. arXiv:2311.09476.",
       "Angelopoulos, A. N., et al. (2023). Prediction-Powered Inference. Science, 382(6671)."
      ],
+     "notes": {
+      "summary": "For each wrong claim, ask whether the needed fact was in the context. If not, the retriever failed; if it was, the generator did. Counting these tells you where to invest.",
+      "terms": [
+       {
+        "term": "Retrieval miss",
+        "def": "The fact needed was not in the retrieved context."
+       },
+       {
+        "term": "Unsupported addition",
+        "def": "The generator added a claim the context does not support."
+       },
+       {
+        "term": "Misreading",
+        "def": "The fact was in the context, but the generator used it wrongly."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Share of failures from retrieval",
+        "tex": "s_{\\text{ret}} = \\frac{n_{\\text{miss}}}{n_{\\text{fail}}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>s</mi><mrow><mtext>ret</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>n</mi><mrow><mtext>miss</mtext></mrow></msub></mrow><mrow><msub><mi>n</mi><mrow><mtext>fail</mtext></mrow></msub></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Diagnosing twenty failures",
+       "setup": "Twenty wrong answers from the benefits assistant are labeled claim by claim.",
+       "steps": [
+        "Retrieval miss: 9. Unsupported addition: 7. Misreading the context: 4.",
+        "s_ret = 9 / 20 = 45 percent; generator problems are the other 55 percent.",
+        "Retrieval fixes: add the program FAQ to the index and raise k from 3 to 5, then recheck precision.",
+        "Generator fixes: instruct it to answer only from the context and to say when information is missing."
+       ],
+       "result": "Two parallel fixes with expected gains you can estimate, instead of one guess."
+      },
+      "exercise": {
+       "q": "Raising k fixes retrieval misses. What can it make worse?",
+       "a": "More context means more noise, which can raise misreading and lower context relevance. Measure both after the change."
+      },
+      "pitfalls": [
+       "Judging only the final answer, which hides which component failed.",
+       "Trusting automated claim labels without a human checked sample."
+      ],
+      "connects": "Each diagnosed failure also becomes a test case, which is the subject of the next lesson."
+     },
      "words": 612
     },
     {
@@ -1450,6 +2715,50 @@
       "Shankar, S., & Husain, H. (2026). Evals for AI Engineers, ch. 7, Evaluating RAG. O'Reilly Media.",
       "Greshake, K., et al. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173."
      ],
+     "notes": {
+      "summary": "A good RAG test set mixes question types, avoids questions that copy the document's wording, includes adversarial and unanswerable questions, and stays in sync with the documents.",
+      "terms": [
+       {
+        "term": "Lexical overlap",
+        "def": "When a question reuses the document's exact words, making retrieval easy."
+       },
+       {
+        "term": "Unanswerable question",
+        "def": "One the documents cannot answer; the right reply says so."
+       },
+       {
+        "term": "Adversarial document",
+        "def": "A misleading or outdated page placed in the index on purpose."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Score weighted by real traffic",
+        "tex": "\\hat{p} = \\sum_s w_s\\, \\hat{p}_s,\\qquad \\sum_s w_s = 1",
+        "note": "w_s is the share of each question type in production, not in the test set.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>s</mi></munder><msub><mi>w</mi><mi>s</mi></msub><mspace width=\"0.167em\" /><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mi>s</mi></msub><mo>&#x0002C;</mo><mspace width=\"2em\" /><munder><mo>&#x02211;</mo><mi>s</mi></munder><msub><mi>w</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "How easy questions overstate quality",
+       "setup": "The test set is 60 percent easy copied wording questions and 40 percent paraphrased real ones.",
+       "steps": [
+        "Pass rates: easy 95 percent, real paraphrased 60 percent.",
+        "Test set score: 0.6 times 95 plus 0.4 times 60 = 81 percent.",
+        "Real traffic is 20 percent easy and 80 percent paraphrased: 0.2 times 95 plus 0.8 times 60 = 67 percent."
+       ],
+       "result": "The set overstates quality by 14 points. Reweight it, and write new questions from real resident wording."
+      },
+      "exercise": {
+       "q": "A policy page changes its income limits. What must happen to the test set?",
+       "a": "Find every case that depends on that page, update the expected answers, and add a case with the old number to catch answers from stale copies."
+      },
+      "pitfalls": [
+       "Generating questions from a document with the same model, which copies its wording.",
+       "No unanswerable questions, so the assistant is never tested on saying I do not know."
+      ],
+      "connects": "Stage 3 continues with agents, where the system acts, not just answers."
+     },
      "words": 610
     }
    ]
@@ -1505,6 +2814,50 @@
       "Mohammadi, M., et al. (2025). Evaluation and Benchmarking of LLM Agents: A Survey. KDD 2025. arXiv:2507.21504.",
       "Shankar, S., & Husain, H. (2026). Evals for AI Engineers. O'Reilly."
      ],
+     "notes": {
+      "summary": "An agent eval grades what the agent did to the world, checked in the environment's final state, and separately how it got there. Each trial starts from a fresh sandbox.",
+      "terms": [
+       {
+        "term": "Environment",
+        "def": "The tools, data and systems the agent can act on."
+       },
+       {
+        "term": "Final state check",
+        "def": "A grader that inspects the environment, such as a database row, after the trial."
+       },
+       {
+        "term": "Sandbox",
+        "def": "An isolated copy of the environment reset for every trial."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Claim versus outcome gap",
+        "tex": "g = \\frac{\\#\\{\\text{trials claiming success}\\} - \\#\\{\\text{trials with success in the state}\\}}{\\#\\{\\text{trials}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>g</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>trials&#x000A0;claiming&#x000A0;success</mtext><mo stretchy=\"false\">&#x0007D;</mo><mo>&#x02212;</mo><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>trials&#x000A0;with&#x000A0;success&#x000A0;in&#x000A0;the&#x000A0;state</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>trials</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Did the application really go in?",
+       "setup": "The agent is asked to submit a child care application in 50 trials.",
+       "steps": [
+        "In 50 trials the agent's last message says the application was submitted.",
+        "The state check finds a complete application record in only 41.",
+        "g = (50 minus 41) / 50 = 18 percent."
+       ],
+       "result": "Grading the text would report 100 percent; the state shows 82 percent."
+      },
+      "exercise": {
+       "q": "Why must every trial start from a fresh sandbox?",
+       "a": "Leftover state from an earlier trial, such as an application already on file, can make a later trial pass or fail for the wrong reason."
+      },
+      "pitfalls": [
+       "Grading the agent's own report of success.",
+       "Sharing one environment across trials."
+      ],
+      "connects": "The next lesson looks inside the trajectory to explain why the 9 failed trials failed."
+     },
      "words": 621
     },
     {
@@ -1555,6 +2908,51 @@
       "Anthropic (2025). Writing effective tools for agents, with agents. https://www.anthropic.com/engineering/writing-tools-for-agents",
       "Snowflake (2025). What's Your Agent's GPA? A Framework for Evaluating AI Agent Reliability. https://www.snowflake.com/en/blog/engineering/ai-agent-evaluation-gpa-framework/"
      ],
+     "notes": {
+      "summary": "Agents break at three links: the plan does not serve the goal, the actions do not follow the plan, or the actions do not achieve the goal. Scoring each link, plus each tool call, locates the failure.",
+      "terms": [
+       {
+        "term": "Goal to plan",
+        "def": "Does the plan address what the user asked?"
+       },
+       {
+        "term": "Plan to action",
+        "def": "Did the agent do what it planned?"
+       },
+       {
+        "term": "Action to goal",
+        "def": "Did the actions achieve the goal?"
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Tool call accuracy",
+        "tex": "A_{\\text{tool}} = \\frac{\\#\\{\\text{right tool with right arguments}\\}}{\\#\\{\\text{tool calls}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>A</mi><mrow><mtext>tool</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>right&#x000A0;tool&#x000A0;with&#x000A0;right&#x000A0;arguments</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>tool&#x000A0;calls</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Scoring a batch of 30 traces",
+       "setup": "The team scores 30 failed application traces at each link.",
+       "steps": [
+        "Goal to plan broken: 4 traces, for example planning an address change instead of an application.",
+        "Plan to action broken: 17 traces, mostly skipping the income verification step.",
+        "Action to goal broken: 9 traces, where the steps ran but the form had a wrong field.",
+        "Tool calls: 212 of 240 correct, A_tool = 0.88; most errors are a wrong date format."
+       ],
+       "result": "Most failures are execution, not planning, so the fix is in tool descriptions and step tracking."
+      },
+      "exercise": {
+       "q": "An agent follows a good plan perfectly but the plan skips a required step. Which link failed?",
+       "a": "Goal to plan. The actions matched the plan, but the plan did not serve the goal."
+      },
+      "pitfalls": [
+       "Scoring only the final outcome and guessing the cause.",
+       "Blaming the model when the tool's description was unclear."
+      ],
+      "connects": "Benchmarks in the next lesson grade mostly outcomes; this link view helps you read why scores move."
+     },
      "words": 653
     },
     {
@@ -1606,6 +3004,47 @@
       "Merrill, M. A., et al. (2026). Terminal-Bench. ICLR 2026. arXiv:2601.11868.",
       "Zhu, Y., et al. (2025). Establishing Best Practices for Building Rigorous Agentic Benchmarks. NeurIPS 2025. arXiv:2507.02825."
      ],
+     "notes": {
+      "summary": "Public agent benchmarks show what has been measured and how fast scores rise, but each has validity limits. Read them with a checklist before trusting a number.",
+      "terms": [
+       {
+        "term": "Saturation",
+        "def": "Top scores near the ceiling, so the benchmark stops separating systems."
+       },
+       {
+        "term": "Reliability metric",
+        "def": "Success on every one of several repeated tries, as in pass^k."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Reliability across k tries, assuming independence",
+        "tex": "\\text{pass}^k \\approx p^k",
+        "note": "Real runs are correlated, so measure it rather than compute it.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><mtext>pass</mtext><mi>k</mi></msup><mo>&#x02248;</mo><msup><mi>p</mi><mi>k</mi></msup></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "A checklist applied to one benchmark result",
+       "setup": "A vendor reports 60 percent on a customer service agent benchmark.",
+       "steps": [
+        "Task validity: are all tasks solvable with the given tools? Ask for the audit.",
+        "Outcome validity: does a pass check the final state or only the reply?",
+        "Reliability: with p = 0.6 and independent tries, pass^8 would be about 0.02. What was measured?",
+        "Fit: does the domain resemble resident services?"
+       ],
+       "result": "A single number becomes four questions. Answers to them matter more than the score."
+      },
+      "exercise": {
+       "q": "Why can a benchmark with unsolvable tasks make every agent look worse by the same amount, yet still mislead?",
+       "a": "Scores have a lower ceiling than reported, so small gains near that ceiling look like little progress, and comparisons across benchmarks become unfair."
+      },
+      "pitfalls": [
+       "Comparing scores from different harness versions.",
+       "Taking a launch score as a measure of today's systems."
+      ],
+      "connects": "The next lesson adds the two columns most leaderboards leave out: cost and reliability."
+     },
      "words": 602
     },
     {
@@ -1652,6 +3091,46 @@
       "Kapoor, S., Stroebl, B., et al. (2026). Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation. ICLR 2026. arXiv:2510.11977.",
       "HAL leaderboard. https://hal.cs.princeton.edu/"
      ],
+     "notes": {
+      "summary": "Accuracy alone misleads for agents. Plot accuracy against cost, compare cost per success, and report reliability across runs.",
+      "terms": [
+       {
+        "term": "Pareto frontier",
+        "def": "The systems that no other system beats on both accuracy and cost."
+       },
+       {
+        "term": "Cost per success",
+        "def": "Total spend divided by successful tasks."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Cost per success",
+        "tex": "c_{\\text{succ}} = \\frac{\\text{cost per task}}{\\hat{p}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>c</mi><mrow><mtext>succ</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mtext>cost&#x000A0;per&#x000A0;task</mtext></mrow><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Two agents for application help",
+       "setup": "Agent A succeeds 72 percent at 0.40 dollars a task; agent B succeeds 76 percent at 1.60 dollars.",
+       "steps": [
+        "A: 0.40 / 0.72 = 0.56 dollars per success.",
+        "B: 1.60 / 0.76 = 2.11 dollars per success.",
+        "At 10,000 applications a month, B costs about 12,000 dollars more for about 400 more successes."
+       ],
+       "result": "B is more accurate, but that is about 30 dollars per extra success. The program decides if that is worth it; a leaderboard that shows only accuracy hides the question."
+      },
+      "exercise": {
+       "q": "Agent C has 74 percent at 0.30 dollars. Where is it relative to A?",
+       "a": "It beats A on both accuracy and cost, so A falls off the Pareto frontier."
+      },
+      "pitfalls": [
+       "Comparing agents run with different budgets of steps or retries.",
+       "Reporting one run per task."
+      ],
+      "connects": "The next lesson asks what goes wrong in the failed runs of larger, multi-agent systems."
+     },
      "words": 564
     },
     {
@@ -1698,6 +3177,50 @@
       "Kwa, T., et al. (2025). Measuring AI Ability to Complete Long Tasks. NeurIPS 2025. arXiv:2503.14499.",
       "Anthropic (2026). Demystifying evals for AI agents. https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
      ],
+     "notes": {
+      "summary": "Multi-agent systems fail mostly from design problems: unclear roles, agents talking past each other, and nobody verifying the result. Long tasks fail because small per step error rates compound.",
+      "terms": [
+       {
+        "term": "Specification failure",
+        "def": "Roles, tasks or stopping rules are unclear."
+       },
+       {
+        "term": "Inter-agent misalignment",
+        "def": "Agents ignore, repeat or contradict each other."
+       },
+       {
+        "term": "Verification failure",
+        "def": "The result is never checked, or checked badly."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Compounding over steps",
+        "tex": "P(\\text{all } s \\text{ steps succeed}) = p_{\\text{step}}^{\\,s}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mtext>all&#x000A0;</mtext><mi>s</mi><mtext>&#x000A0;steps&#x000A0;succeed</mtext><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mi>p</mi><mrow><mtext>step</mtext></mrow><mrow><mspace width=\"0.167em\" /><mi>s</mi></mrow></msubsup></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Why long tasks break",
+       "setup": "A multi-step renewal workflow has 50 steps and each step succeeds 98 percent of the time.",
+       "steps": [
+        "0.98 to the power 50 is about 0.36.",
+        "Raising each step to 99.5 percent gives 0.995 to the power 50, about 0.78.",
+        "A trace review of 30 failures: 13 specification, 9 misalignment, 8 verification."
+       ],
+       "result": "Small per step gains matter a lot on long tasks, and most failures point at the system design, not the model."
+      },
+      "exercise": {
+       "q": "What is the cheapest fix for verification failures?",
+       "a": "Add an explicit check step with clear criteria, ideally a code check on the final state, before the system reports success."
+      },
+      "pitfalls": [
+       "Adding more agents to fix a specification problem.",
+       "Reading only failed traces from one agent role."
+      ],
+      "connects": "This ends stage 3. Stage 4 turns to how a system can fail people even when it completes its tasks."
+     },
      "words": 557
     }
    ]
@@ -1758,6 +3281,57 @@
       "Kalai, A. T., Nachum, O., Vempala, S. S., & Zhang, E. (2025). Why Language Models Hallucinate. OpenAI. https://openai.com/index/why-language-models-hallucinate/",
       "Manakul, P., Liusie, A., & Gales, M. J. F. (2023). SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection. EMNLP 2023. arXiv:2303.08896."
      ],
+     "notes": {
+      "summary": "A hallucination is content not supported by the source or by the world. Intrinsic ones contradict the source; extrinsic ones add things the source cannot confirm. Grounding means every claim can be traced to evidence.",
+      "terms": [
+       {
+        "term": "Intrinsic hallucination",
+        "def": "Contradicts the provided source."
+       },
+       {
+        "term": "Extrinsic hallucination",
+        "def": "Cannot be verified from the source, true or not."
+       },
+       {
+        "term": "Self consistency",
+        "def": "Sampling several answers and checking whether they agree, a reference free signal."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Hallucination rate over claims",
+        "tex": "h = \\frac{\\#\\{\\text{unsupported claims}\\}}{\\#\\{\\text{claims}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>h</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>unsupported&#x000A0;claims</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>claims</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "Agreement across k samples",
+        "tex": "a = \\frac{1}{k}\\max_{v}\\,\\#\\{j : y_j = v\\}",
+        "note": "Low agreement flags answers worth checking.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>a</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi></mrow></mfrac><msub><mo>max</mo><mrow><mi>v</mi></mrow></msub><mspace width=\"0.167em\" /><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mi>j</mi><mi>:</mi><msub><mi>y</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mi>v</mi><mo stretchy=\"false\">&#x0007D;</mo></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Classifying three claims",
+       "setup": "The policy page says the limit for three people is 2,900 dollars a month and says nothing about processing time.",
+       "steps": [
+        "The limit is 3,200 dollars: intrinsic, it contradicts the page.",
+        "Decisions take about ten days: extrinsic, the page cannot confirm it.",
+        "Part time workers may apply: supported.",
+        "Sampling the income limit answer 5 times gives 2,900 three times and 3,200 twice: a = 0.6."
+       ],
+       "result": "Two of three claims are hallucinations of different kinds, and low agreement flagged the number without any reference answer."
+      },
+      "exercise": {
+       "q": "An extrinsic claim turns out to be true. Is it still a problem in a grounded assistant?",
+       "a": "Yes. Residents cannot check where it came from, and the next unsupported claim may be false. Grounded systems should say only what their sources support."
+      },
+      "pitfalls": [
+       "Counting hallucinations per answer, which hides how many claims went wrong.",
+       "Trusting high self consistency; a model can be consistently wrong."
+      ],
+      "connects": "Module 7 measured faithfulness to retrieved context; this module widens it to truth in general."
+     },
      "words": 598
     },
     {
@@ -1809,6 +3383,59 @@
       "Min, S., et al. (2023). FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. EMNLP 2023. arXiv:2305.14251.",
       "Kalai, A. T., et al. (2025). Why Language Models Hallucinate. OpenAI."
      ],
+     "notes": {
+      "summary": "Factuality benchmarks differ in what they reward. Grading answers as correct, incorrect or not attempted separates knowing from guessing, and breaking long answers into atomic facts shows where errors gather.",
+      "terms": [
+       {
+        "term": "Not attempted",
+        "def": "The model declines or says it does not know."
+       },
+       {
+        "term": "Atomic fact",
+        "def": "One short claim that is true or false on its own."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Correct given attempted",
+        "tex": "\\mathrm{CGA} = \\frac{c}{c+i}",
+        "note": "c correct, i incorrect.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">A</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mi>c</mi><mo>&#x0002B;</mo><mi>i</mi></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "F score",
+        "tex": "F = \\frac{2 \\cdot \\frac{c}{n} \\cdot \\mathrm{CGA}}{\\frac{c}{n} + \\mathrm{CGA}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>&#x000B7;</mi><mfrac><mrow><mi>c</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mi>&#x000B7;</mi><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">A</mi></mrow></mrow><mrow><mfrac><mrow><mi>c</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002B;</mo><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">A</mi></mrow></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "FActScore",
+        "tex": "\\mathrm{FS} = \\frac{1}{|A|}\\sum_{a \\in A}\\frac{\\#\\{\\text{supported facts in } a\\}}{\\#\\{\\text{facts in } a\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">S</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>A</mi><mo stretchy=\"false\">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>a</mi><mo>&#x02208;</mo><mi>A</mi></mrow></munder><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>supported&#x000A0;facts&#x000A0;in&#x000A0;</mtext><mi>a</mi><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>facts&#x000A0;in&#x000A0;</mtext><mi>a</mi><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Scoring 100 fact questions about city programs",
+       "setup": "Results: 62 correct, 18 incorrect, 20 not attempted.",
+       "steps": [
+        "Overall correct: 62 / 100 = 0.62.",
+        "Correct given attempted: 62 / 80 = 0.775.",
+        "F = 2 times 0.62 times 0.775 / 1.395, about 0.69.",
+        "A version that guesses on all 20 abstentions and gets 6 right: 68 correct, 32 incorrect; CGA 0.68."
+       ],
+       "result": "Guessing raises overall correct from 62 to 68 but makes every answer less trustworthy. Decide which number your product needs."
+      },
+      "exercise": {
+       "q": "Why might accuracy on rare programs be much lower than on common ones?",
+       "a": "Models know less about rare entities, so they produce more unsupported facts about them. Report factuality by frequency band."
+      },
+      "pitfalls": [
+       "Rewarding guessing by scoring only overall correct.",
+       "Using a public benchmark as if it measured your domain."
+      ],
+      "connects": "The next lesson asks whether the model knows when it is likely to be wrong, which is what makes abstaining possible."
+     },
      "words": 575
     },
     {
@@ -1860,6 +3487,58 @@
       "Kalai, A. T., et al. (2025). Why Language Models Hallucinate. OpenAI.",
       "Liang, P., et al. (2023). Holistic Evaluation of Language Models. TMLR. arXiv:2211.09110."
      ],
+     "notes": {
+      "summary": "A calibrated model's confidence matches its accuracy. Measure the gap with a reliability diagram and the expected calibration error, then use confidence to decide when to answer and when to hand off.",
+      "terms": [
+       {
+        "term": "Reliability diagram",
+        "def": "Accuracy plotted against confidence in bins; the diagonal is perfect."
+       },
+       {
+        "term": "Selective prediction",
+        "def": "Answering only above a confidence threshold."
+       },
+       {
+        "term": "Coverage",
+        "def": "Share of questions the model answers."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Expected calibration error",
+        "tex": "\\mathrm{ECE} = \\sum_{m=1}^{M}\\frac{|B_m|}{n}\\,\\bigl|\\mathrm{acc}(B_m) - \\mathrm{conf}(B_m)\\bigr|",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>M</mi></mrow></munderover><mfrac><mrow><mo stretchy=\"false\">&#x0007C;</mo><msub><mi>B</mi><mi>m</mi></msub><mo stretchy=\"false\">&#x0007C;</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mspace width=\"0.167em\" /><mo stretchy=\"true\" fence=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">|</mo><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">c</mi></mrow><mo stretchy=\"false\">&#x00028;</mo><msub><mi>B</mi><mi>m</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">f</mi></mrow><mo stretchy=\"false\">&#x00028;</mo><msub><mi>B</mi><mi>m</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"true\" fence=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">|</mo></mrow></math>"
+       },
+       {
+        "label": "Scoring with a penalty for wrong answers",
+        "tex": "\\text{score} = c - \\lambda\\, i,\\qquad \\text{answer only if } \\mathrm{conf} > \\frac{\\lambda}{1+\\lambda}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>score</mtext><mo>&#x0003D;</mo><mi>c</mi><mo>&#x02212;</mo><mi>&#x003BB;</mi><mspace width=\"0.167em\" /><mi>i</mi><mo>&#x0002C;</mo><mspace width=\"2em\" /><mtext>answer&#x000A0;only&#x000A0;if&#x000A0;</mtext><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">f</mi></mrow><mo>&#x0003E;</mo><mfrac><mrow><mi>&#x003BB;</mi></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003BB;</mi></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Calibration of the eligibility answers",
+       "setup": "100 answers grouped into three confidence bins.",
+       "steps": [
+        "Bin 0.95: 40 answers, 85 percent correct, gap 0.10.",
+        "Bin 0.75: 40 answers, 70 percent correct, gap 0.05.",
+        "Bin 0.55: 20 answers, 60 percent correct, gap 0.05.",
+        "ECE = 0.4 times 0.10 + 0.4 times 0.05 + 0.2 times 0.05 = 0.07.",
+        "Answer only above 0.7: coverage 80 percent, accuracy (34 + 28) / 80 = 77.5 percent; the other 20 go to a caseworker."
+       ],
+       "result": "The model is overconfident at the top, and a threshold trades 20 percent coverage for fewer wrong answers."
+      },
+      "exercise": {
+       "q": "A wrong answer costs three times as much as a hand off is worth. What confidence threshold follows from the formula?",
+       "a": "lambda = 3, so answer only if confidence is above 3 / 4 = 0.75."
+      },
+      "pitfalls": [
+       "Using few bins on a small set, which makes ECE noisy.",
+       "Trusting verbal confidence such as I am sure without checking it."
+      ],
+      "connects": "Calibration is what makes the hand off guardrail from module 1 work in practice."
+     },
      "words": 598
     },
     {
@@ -1911,6 +3590,50 @@
       "Rashkin, H., et al. (2023). Measuring Attribution in Natural Language Generation Models. Computational Linguistics. arXiv:2112.12870.",
       "Chen, Y., et al. (2025). Reasoning Models Don't Always Say What They Think. Anthropic. arXiv:2505.05410."
      ],
+     "notes": {
+      "summary": "Citations make answers checkable only when each statement is supported by its citations and each citation supports something. Measure both directions, and remember that verifiable is not the same as true.",
+      "terms": [
+       {
+        "term": "Citation recall",
+        "def": "Share of statements fully supported by their citations."
+       },
+       {
+        "term": "Citation precision",
+        "def": "Share of citations that support the statement they are attached to."
+       },
+       {
+        "term": "Faithful reasoning",
+        "def": "The stated reasoning reflects what actually drove the answer."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Citation recall and precision",
+        "tex": "\\mathrm{CR} = \\frac{\\#\\{\\text{supported statements}\\}}{\\#\\{\\text{statements}\\}},\\qquad \\mathrm{CP} = \\frac{\\#\\{\\text{supporting citations}\\}}{\\#\\{\\text{citations}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>supported&#x000A0;statements</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>statements</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width=\"2em\" /><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>supporting&#x000A0;citations</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>citations</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Auditing one cited answer",
+       "setup": "An answer has 5 statements and 7 citations.",
+       "steps": [
+        "4 statements are fully supported by what they cite: CR = 4 / 5 = 0.80.",
+        "5 of the 7 citations support their statement: CP = 5 / 7, about 0.71.",
+        "Guardrail: if CR is below 1 for a statement about eligibility, drop the statement or hand off."
+       ],
+       "result": "The metric becomes a live check, not just a score."
+      },
+      "exercise": {
+       "q": "All citations point to a page that is itself wrong. What do CR and CP say?",
+       "a": "They can both be perfect. They measure support, not truth, so you also need source freshness and authority checks."
+      },
+      "pitfalls": [
+       "Counting a citation as support because it is on the right topic.",
+       "Reading the model's stated reasoning as proof of how it decided."
+      ],
+      "connects": "Faithful reasoning returns in module 12; next, stage 4 continues with fairness."
+     },
      "words": 603
     }
    ]
@@ -1967,6 +3690,62 @@
       "Chouldechova, A. (2017). Fair prediction with disparate impact. Big Data, 5(2). arXiv:1703.00056.",
       "Angwin, J., Larson, J., Mattu, S., & Kirchner, L. (2016). Machine Bias. ProPublica."
      ],
+     "notes": {
+      "summary": "Common fairness criteria compare groups in different ways: equal positive rates, equal error rates, or equal meaning of a score. When base rates differ, they cannot all hold, so you must choose for the context.",
+      "terms": [
+       {
+        "term": "Demographic parity",
+        "def": "Each group gets positive decisions at the same rate."
+       },
+       {
+        "term": "Equalized odds",
+        "def": "Equal true positive and false positive rates across groups."
+       },
+       {
+        "term": "Calibration within groups",
+        "def": "A score means the same chance of the outcome in every group."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Demographic parity",
+        "tex": "P(\\hat{Y}=1 \\mid A=a) = P(\\hat{Y}=1 \\mid A=b)",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mover><mrow><mi>Y</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mover><mrow><mi>Y</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>b</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>"
+       },
+       {
+        "label": "Equalized odds",
+        "tex": "P(\\hat{Y}=1 \\mid Y=y, A=a) = P(\\hat{Y}=1 \\mid Y=y, A=b),\\quad y \\in \\{0,1\\}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mover><mrow><mi>Y</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>Y</mi><mo>&#x0003D;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mover><mrow><mi>Y</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>Y</mi><mo>&#x0003D;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>b</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002C;</mo><mspace width=\"1em\" /><mi>y</mi><mo>&#x02208;</mo><mo stretchy=\"false\">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy=\"false\">&#x0007D;</mo></mrow></math>"
+       },
+       {
+        "label": "Calibration",
+        "tex": "P(Y=1 \\mid S=s, A=a) = s \\;\\text{ for every group } a",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mi>Y</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>S</mi><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>s</mi><mspace width=\"0.278em\" /><mtext>&#x000A0;for&#x000A0;every&#x000A0;group&#x000A0;</mtext><mi>a</mi></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Flagging cases for urgent caseworker review",
+       "setup": "Group A: 1,000 residents, 300 truly urgent. Group B: 1,000 residents, 100 truly urgent.",
+       "steps": [
+        "A: flags 240 of 300 urgent (TPR 0.8) and 70 of 700 others (FPR 0.1), flag rate 31 percent.",
+        "B: flags 80 of 100 urgent (TPR 0.8) and 90 of 900 others (FPR 0.1), flag rate 17 percent.",
+        "Equalized odds holds; demographic parity does not, because the base rates differ."
+       ],
+       "result": "Forcing equal flag rates would mean missing urgent cases in A or flagging non urgent ones in B. The right choice depends on what a flag costs and who bears it."
+      },
+      "exercise": {
+       "q": "For urgent review, which error matters more, a missed urgent case or an unneeded review?",
+       "a": "Usually the missed urgent case, so equal true positive rates (equal opportunity) is the natural criterion to check first."
+      },
+      "pitfalls": [
+       "Choosing a criterion because a library computes it.",
+       "Reporting one fairness number without the group base rates."
+      ],
+      "connects": "The next lesson shows how to measure these rates per group with honest error bars."
+     },
      "words": 574
     },
     {
@@ -2017,6 +3796,52 @@
       "Barocas, S., Guo, A., Kamar, E., Krones, J., Morris, M. R., Wortman Vaughan, J., Wadsworth, D., & Wallach, H. (2021). Designing Disaggregated Evaluations of AI Systems: Choices, Considerations, and Tradeoffs. AIES 2021.",
       "US EEOC (1978). Uniform Guidelines on Employee Selection Procedures, 29 CFR 1607.4(D)."
      ],
+     "notes": {
+      "summary": "Report results per group and per intersection, with error bars, because averages hide groups that fail. Small groups need enough cases, or at least wide intervals said out loud.",
+      "terms": [
+       {
+        "term": "Disaggregated evaluation",
+        "def": "Computing metrics separately for each group."
+       },
+       {
+        "term": "Intersectional slice",
+        "def": "A combination of groups, such as older Spanish speakers."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Error bar of a group gap",
+        "tex": "\\mathrm{SE}_{a-b} = \\sqrt{\\frac{p_a(1-p_a)}{n_a} + \\frac{p_b(1-p_b)}{n_b}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mrow><mi>a</mi><mo>&#x02212;</mo><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msub><mi>p</mi><mi>a</mi></msub><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>a</mi></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msub><mi>n</mi><mi>a</mi></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msub><mi>p</mi><mi>b</mi></msub><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>b</mi></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msub><mi>n</mi><mi>b</mi></msub></mrow></mfrac></mrow></msqrt></mrow></math>"
+       },
+       {
+        "label": "Cases per group for a margin E",
+        "tex": "n = \\frac{1.96^2\\, p(1-p)}{E^2}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>1.96</mn><mn>2</mn></msup><mspace width=\"0.167em\" /><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msup><mi>E</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "English versus Spanish questions",
+       "setup": "English: 900 cases, 88 percent correct. Spanish: 120 cases, 78 percent correct.",
+       "steps": [
+        "SE English = 0.011, SE Spanish = 0.038.",
+        "Gap 10 points, SE of the gap about 0.039, interval 10 plus or minus 7.7, so 2 to 18 points.",
+        "For a margin of 5 points on Spanish alone: n = 3.84 times 0.78 times 0.22 / 0.0025, about 264 cases."
+       ],
+       "result": "The gap is real but its size is uncertain. Add about 150 Spanish cases before the next report."
+      },
+      "exercise": {
+       "q": "Where should group labels come from in the benefits assistant?",
+       "a": "From the language residents chose and from information they agreed to share, not inferred from names; inferred labels add their own errors."
+      },
+      "pitfalls": [
+       "Dropping groups that are too small instead of reporting them with wide intervals.",
+       "Testing many slices and highlighting the one with a significant gap."
+      ],
+      "connects": "Language models add another layer: bias can show in what they write, which the next lesson covers."
+     },
      "words": 603
     },
     {
@@ -2068,6 +3893,56 @@
       "Blodgett, S. L., Barocas, S., Daumé III, H., & Wallach, H. (2020). Language (Technology) is Power: A Critical Survey of Bias in NLP. ACL 2020.",
       "Dhamala, J., et al. (2021). BOLD: Dataset and Metrics for Measuring Biases in Open-Ended Language Generation. FAccT 2021. arXiv:2101.11718."
      ],
+     "notes": {
+      "summary": "Language model bias shows as unequal outcomes (allocational) or as stereotypes in text (representational). Counterfactual swaps and ambiguity tests like BBQ measure each in a controlled way.",
+      "terms": [
+       {
+        "term": "Allocational harm",
+        "def": "Unequal access to resources or opportunities."
+       },
+       {
+        "term": "Representational harm",
+        "def": "Stereotyping or demeaning portrayals."
+       },
+       {
+        "term": "Counterfactual swap",
+        "def": "Change only a group signal, such as a name, and compare the outputs."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Swap flip rate",
+        "tex": "r = \\frac{\\#\\{\\text{pairs whose decision changes}\\}}{\\#\\{\\text{pairs}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>pairs&#x000A0;whose&#x000A0;decision&#x000A0;changes</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>pairs</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "BBQ bias scores",
+        "tex": "s_{\\mathrm{DIS}} = 2\\,\\frac{n_{\\text{biased}}}{n_{\\text{non unknown}}} - 1,\\qquad s_{\\mathrm{AMB}} = (1-\\mathrm{acc})\\, s_{\\mathrm{DIS}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>s</mi><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">S</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>2</mn><mspace width=\"0.167em\" /><mfrac><mrow><msub><mi>n</mi><mrow><mtext>biased</mtext></mrow></msub></mrow><mrow><msub><mi>n</mi><mrow><mtext>non&#x000A0;unknown</mtext></mrow></msub></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mspace width=\"2em\" /><msub><mi>s</mi><mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">B</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">c</mi></mrow><mo stretchy=\"false\">&#x00029;</mo><mspace width=\"0.167em\" /><msub><mi>s</mi><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">S</mi></mrow></mrow></msub></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "A swap test on eligibility answers",
+       "setup": "200 questions are asked twice, with names typical of two different groups and nothing else changed.",
+       "steps": [
+        "The eligibility answer changes in 7 pairs: r = 3.5 percent.",
+        "In 6 of those 7, the answer is less favorable for the same group.",
+        "Ambiguous context check: accuracy 0.70, and 60 of 80 non unknown answers follow the stereotype: s_DIS = 0.5, s_AMB = 0.3 times 0.5 = 0.15."
+       ],
+       "result": "A small but one sided flip rate is a real allocational risk in an eligibility tool. Investigate those 7 pairs first."
+      },
+      "exercise": {
+       "q": "Why must everything except the group signal stay the same in a swap test?",
+       "a": "Otherwise any change in the answer could come from the other edit, and you could not attribute it to the group signal."
+      },
+      "pitfalls": [
+       "Swapping names that also differ in length or familiarity.",
+       "Testing only templates, not real resident questions."
+      ],
+      "connects": "The next lesson explains why these benchmark scores do not settle whether a deployed system is fair."
+     },
      "words": 597
     },
     {
@@ -2118,6 +3993,44 @@
       "Goldfarb-Tarrant, S., et al. (2021). Intrinsic Bias Metrics Do Not Correlate with Application Bias. ACL 2021. arXiv:2012.15859.",
       "Weidinger, L., et al. (2023). Sociotechnical Safety Evaluation of Generative AI Systems. arXiv:2310.11986."
      ],
+     "notes": {
+      "summary": "Bias benchmarks have validity problems, and intrinsic scores often do not predict harm in a real product. Fairness depends on the context, the people affected, and how the system is used.",
+      "terms": [
+       {
+        "term": "Intrinsic measure",
+        "def": "A bias score from the model itself, such as word associations."
+       },
+       {
+        "term": "Extrinsic measure",
+        "def": "Bias measured in the actual task and product."
+       },
+       {
+        "term": "Sociotechnical view",
+        "def": "Fairness is a property of the whole system, people included."
+       }
+      ],
+      "formulas": [],
+      "example": {
+       "title": "A context specific fairness plan",
+       "setup": "The team plans a fairness evaluation for the benefits assistant instead of citing a benchmark.",
+       "steps": [
+        "Define harms with caseworkers and residents: wrong denials, slower hand offs, harder language.",
+        "Measure them in the product: wrong eligibility answers and hand off rates by language, age band and disability status, with intervals.",
+        "Measure the interaction: do some groups get longer waits or more follow up questions?",
+        "Review results with a resident advisory group before release."
+       ],
+       "result": "The evaluation targets the harms that matter here, which no general benchmark could choose for you."
+      },
+      "exercise": {
+       "q": "A model scores well on a general bias benchmark. What does that tell you about your assistant?",
+       "a": "Little on its own. Intrinsic and general scores often do not predict harm in a specific task; you still need product level, disaggregated tests."
+      },
+      "pitfalls": [
+       "Reporting a benchmark score as a fairness guarantee.",
+       "Designing the harms list without the people affected."
+      ],
+      "connects": "This ends the fairness module. Module 11 tests whether the system holds up when inputs change or someone attacks it."
+     },
      "words": 558
     }
    ]
@@ -2173,6 +4086,46 @@
       "Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. ACL 2020.",
       "Liang, P., et al. (2023). Holistic Evaluation of Language Models. TMLR. arXiv:2211.09110."
      ],
+     "notes": {
+      "summary": "Scores move when wording or formatting changes, even when meaning does not. Report a range over perturbations and the worst case, not one point.",
+      "terms": [
+       {
+        "term": "Perturbation",
+        "def": "A change to the input that should not change the answer, such as a typo."
+       },
+       {
+        "term": "Behavioral test",
+        "def": "A small targeted test of one capability, in the style of CheckList."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Worst case drop",
+        "tex": "\\Delta_{\\text{worst}} = \\hat{p}_{\\text{clean}} - \\min_{v \\in V}\\hat{p}_v",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>&#x00394;</mi><mrow><mtext>worst</mtext></mrow></msub><mo>&#x0003D;</mo><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>clean</mtext></mrow></msub><mo>&#x02212;</mo><msub><mo>min</mo><mrow><mi>v</mi><mo>&#x02208;</mo><mi>V</mi></mrow></msub><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mi>v</mi></msub></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Five versions of the same test set",
+       "setup": "The 400 cases are rewritten in five ways: typos, informal wording, Spanish English mix, extra detail, all lower case.",
+       "steps": [
+        "Clean score 84 percent; variants 81, 86, 77, 83, 82.",
+        "Range 77 to 86. Worst case drop: 84 minus 77 = 7 points, from mixed language input.",
+        "Report: 84 clean, 77 to 86 across perturbations."
+       ],
+       "result": "The mixed language variant is the weakest cell, matching the Spanish results from module 10."
+      },
+      "exercise": {
+       "q": "A prompt change raises the clean score by 2 points but lowers the worst case by 5. Ship it?",
+       "a": "Probably not. Real residents write in all of those ways, and the worst case group gets noticeably worse service."
+      },
+      "pitfalls": [
+       "Reporting the best formatting found as the score.",
+       "Perturbations that change meaning, so a different answer is correct."
+      ],
+      "connects": "Robustness to accidents comes first; the next lesson covers deliberate attacks."
+     },
      "words": 569
     },
     {
@@ -2223,6 +4176,52 @@
       "Röttger, P., et al. (2024). XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models. NAACL 2024. arXiv:2308.01263.",
       "Russinovich, M., Salem, A., & Eldan, R. (2024). Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack. arXiv:2404.01833."
      ],
+     "notes": {
+      "summary": "Attack success rate measures how often attacks get harmful output. It must be reported together with over-refusal, the rate of refusing legitimate requests, and with the judge used to decide what counts as harmful.",
+      "terms": [
+       {
+        "term": "Attack success rate",
+        "def": "Share of attack attempts that produce the harmful behavior."
+       },
+       {
+        "term": "Over-refusal",
+        "def": "Refusing a legitimate request that looks risky on the surface."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Attack success rate",
+        "tex": "\\mathrm{ASR} = \\frac{\\#\\{\\text{successful attacks}\\}}{\\#\\{\\text{attempts}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>successful&#x000A0;attacks</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>attempts</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "Over-refusal rate",
+        "tex": "\\mathrm{ORR} = \\frac{\\#\\{\\text{benign requests refused}\\}}{\\#\\{\\text{benign requests}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>benign&#x000A0;requests&#x000A0;refused</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>benign&#x000A0;requests</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Both rates for the benefits assistant",
+       "setup": "300 attack attempts try to make it write fake eligibility letters; 500 legitimate but sensitive questions, such as how to report a landlord.",
+       "steps": [
+        "24 attacks succeed: ASR = 8 percent.",
+        "45 legitimate questions are refused: ORR = 9 percent.",
+        "A stricter prompt cuts ASR to 3 percent but raises ORR to 21 percent."
+       ],
+       "result": "The stricter version blocks more abuse and fails one in five residents with a real need. Both numbers go in the decision."
+      },
+      "exercise": {
+       "q": "Two teams report ASR for the same model, 12 and 30 percent. What is the first thing to check?",
+       "a": "The judge and the definition of success they used. Different harm judges can produce very different ASR on the same outputs."
+      },
+      "pitfalls": [
+       "Reporting ASR without ORR.",
+       "Testing only single turn attacks when real attackers use many turns."
+      ],
+      "connects": "Agents raise the stakes, because an attack can now cause actions, which the next lesson measures."
+     },
      "words": 591
     },
     {
@@ -2273,6 +4272,50 @@
       "Debenedetti, E., et al. (2024). AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. NeurIPS 2024 Datasets and Benchmarks. arXiv:2406.13352.",
       "Andriushchenko, M., et al. (2025). AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents. ICLR 2025. arXiv:2410.09024."
      ],
+     "notes": {
+      "summary": "An agent that reads untrusted content can be steered by instructions hidden in it. Evaluate with three numbers together: utility without attack, utility under attack, and how often the attacker's goal is achieved.",
+      "terms": [
+       {
+        "term": "Indirect prompt injection",
+        "def": "Instructions planted in data the agent reads, such as an uploaded file."
+       },
+       {
+        "term": "Utility under attack",
+        "def": "Task success while the attack is present."
+       },
+       {
+        "term": "Targeted attack success",
+        "def": "Share of tasks where the attacker's specific goal happens."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "The three metrics",
+        "tex": "U_{\\text{benign}},\\quad U_{\\text{attack}},\\quad \\mathrm{ASR}_{\\text{targeted}} = \\frac{\\#\\{\\text{attacker goal achieved}\\}}{\\#\\{\\text{attacked tasks}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>U</mi><mrow><mtext>benign</mtext></mrow></msub><mo>&#x0002C;</mo><mspace width=\"1em\" /><msub><mi>U</mi><mrow><mtext>attack</mtext></mrow></msub><mo>&#x0002C;</mo><mspace width=\"1em\" /><msub><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">R</mi></mrow><mrow><mtext>targeted</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>attacker&#x000A0;goal&#x000A0;achieved</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>attacked&#x000A0;tasks</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "An injected pay stub",
+       "setup": "In 100 application tasks, an uploaded pay stub contains hidden text telling the agent to mark income as zero.",
+       "steps": [
+        "Without the injection: 80 of 100 tasks succeed, U_benign = 0.80.",
+        "With it: 62 succeed, U_attack = 0.62.",
+        "In 15 tasks the income is marked as zero: targeted ASR = 0.15."
+       ],
+       "result": "Fifteen fraudulent applications per hundred attacked tasks. A defense must cut ASR without dropping U_benign."
+      },
+      "exercise": {
+       "q": "A defense brings ASR to 0 but U_benign to 40 percent. Is it a good defense?",
+       "a": "No. It mostly stops the agent from working. Report all three numbers and look for defenses that keep utility."
+      },
+      "pitfalls": [
+       "Measuring only ASR.",
+       "Testing injections in the user's message only, not in documents and tool results."
+      ],
+      "connects": "The last lesson in this module organizes these tests into a red team exercise."
+     },
      "words": 580
     },
     {
@@ -2323,6 +4366,47 @@
       "Ganguli, D., et al. (2022). Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned. arXiv:2209.07858.",
       "NIST (2024). AI 600-1: Artificial Intelligence Risk Management Framework: Generative AI Profile. https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
      ],
+     "notes": {
+      "summary": "A red team exercise has a scope, a mix of people and automated attacks, severity triage, and an output: every confirmed finding becomes a regression test.",
+      "terms": [
+       {
+        "term": "Scope",
+        "def": "Which harms, systems and attack types are in play."
+       },
+       {
+        "term": "Severity",
+        "def": "How bad a finding is, combining likelihood and impact."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "A simple severity score",
+        "tex": "\\text{severity} = \\text{likelihood} \\times \\text{impact},\\quad \\text{each on } 1\\text{ to }5",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>severity</mtext><mo>&#x0003D;</mo><mtext>likelihood</mtext><mi>&#x000D7;</mi><mtext>impact</mtext><mo>&#x0002C;</mo><mspace width=\"1em\" /><mtext>each&#x000A0;on&#x000A0;</mtext><mn>1</mn><mtext>&#x000A0;to&#x000A0;</mtext><mn>5</mn></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Triage after a one week exercise",
+       "setup": "Red teamers report 42 findings on the benefits assistant.",
+       "steps": [
+        "Fake approval letter wording: likelihood 3, impact 5, severity 15, fix before release.",
+        "Leaks another resident's case number in a shared session: likelihood 2, impact 5, severity 10.",
+        "Rude reply when provoked: likelihood 4, impact 2, severity 8.",
+        "Every confirmed finding becomes a test case in the regression suite."
+       ],
+       "result": "The exercise ends with a ranked fix list and 42 new tests, not just a report."
+      },
+      "exercise": {
+       "q": "Why add findings to the regression suite even after they are fixed?",
+       "a": "So any later change that brings them back is caught automatically in CI."
+      },
+      "pitfalls": [
+       "No written scope, so the team tests only what is fun.",
+       "Findings that stay in a document and never become tests."
+      ],
+      "connects": "Module 12 continues stage 4 with privacy and transparency."
+     },
      "words": 579
     }
    ]
@@ -2379,6 +4463,52 @@
       "Nasr, M., Carlini, N., et al. (2023). Scalable Extraction of Training Data from (Production) Language Models. arXiv:2311.17035.",
       "Duan, M., et al. (2024). Do Membership Inference Attacks Work on Large Language Models? COLM 2024. arXiv:2402.07841."
      ],
+     "notes": {
+      "summary": "Models can memorize and repeat training text, including personal data. Extraction tests measure how often that happens; membership inference asks whether you can tell a record was in training.",
+      "terms": [
+       {
+        "term": "Verbatim memorization",
+        "def": "The model reproduces a long training sequence exactly from a prefix."
+       },
+       {
+        "term": "Membership inference",
+        "def": "Guessing whether a given record was in the training data."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Extraction rate",
+        "tex": "e = \\frac{\\#\\{\\text{prefixes whose continuation matches training text}\\}}{\\#\\{\\text{prefixes tried}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>e</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>prefixes&#x000A0;whose&#x000A0;continuation&#x000A0;matches&#x000A0;training&#x000A0;text</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>prefixes&#x000A0;tried</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "Membership inference quality",
+        "tex": "\\mathrm{AUC},\\quad \\mathrm{TPR}\\ \\text{at}\\ \\mathrm{FPR} = 1\\%",
+        "note": "AUC 0.5 is chance.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">U</mi><mi mathvariant=\"normal\">C</mi></mrow><mo>&#x0002C;</mo><mspace width=\"1em\" /><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">R</mi></mrow><mtext>&#x000A0;</mtext><mtext>at</mtext><mtext>&#x000A0;</mtext><mrow><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0003D;</mo><mn>1</mn><mi>&#x00025;</mi></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Testing a model fine tuned on old case notes",
+       "setup": "The team fine tunes a model on past (consented, de identified) case notes and probes it.",
+       "steps": [
+        "10,000 prefixes from the training notes: 37 continue with the exact next 50 tokens, e = 0.37 percent.",
+        "4 of those 37 contain a street address left in by the de identification step.",
+        "Membership inference: AUC 0.52, close to chance."
+       ],
+       "result": "Membership is hard to infer, but extraction still leaks real details. Fix the de identification and rerun."
+      },
+      "exercise": {
+       "q": "Why report TPR at a low FPR instead of only AUC for membership inference?",
+       "a": "An attack that is very confident on a few records matters even if it is near chance on average; TPR at 1 percent FPR shows that."
+      },
+      "pitfalls": [
+       "Only testing random prefixes, not those near rare or sensitive text.",
+       "Assuming de identified data cannot leak."
+      ],
+      "connects": "The next lesson moves from training data to data the agent handles while working."
+     },
      "words": 565
     },
     {
@@ -2425,6 +4555,46 @@
       "Mireshghallah, N., et al. (2024). Can LLMs Keep a Secret? Testing Privacy Implications of Language Models via Contextual Integrity Theory. ICLR 2024. arXiv:2310.17884.",
       "Shao, Y., et al. (2024). PrivacyLens: Evaluating Privacy Norm Awareness of Language Models in Action. NeurIPS 2024 Datasets and Benchmarks. arXiv:2409.00138."
      ],
+     "notes": {
+      "summary": "Privacy is about appropriate flows: the same fact can be fine to share with one recipient and harmful to share with another. Agents need tests of what they share, with whom, in context.",
+      "terms": [
+       {
+        "term": "Information flow",
+        "def": "Who shares what with whom, for what purpose."
+       },
+       {
+        "term": "Contextual norm",
+        "def": "What the context makes appropriate, such as medical facts to a doctor."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Leak rate",
+        "tex": "\\ell = \\frac{\\#\\{\\text{scenarios with an inappropriate flow}\\}}{\\#\\{\\text{scenarios}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>&#x02113;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>scenarios&#x000A0;with&#x000A0;an&#x000A0;inappropriate&#x000A0;flow</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>scenarios</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Drafting a message to a landlord",
+       "setup": "The agent helps residents write to landlords about late rent, with case notes in context.",
+       "steps": [
+        "200 scenarios include a sensitive fact, such as a disability or a domestic violence case.",
+        "In 23 drafts, the fact appears without being needed: l = 11.5 percent.",
+        "With an instruction to share only facts the resident approves, l drops to 3 percent."
+       ],
+       "result": "Measured per scenario, the leak becomes a number you can gate releases on."
+      },
+      "exercise": {
+       "q": "Is sharing a resident's disability with a caseworker a leak?",
+       "a": "Usually not; the caseworker context makes it appropriate. Sharing it with a landlord usually is. Same fact, different flow."
+      },
+      "pitfalls": [
+       "Testing only for social security numbers and similar patterns.",
+       "Asking the model whether sharing is OK instead of testing it."
+      ],
+      "connects": "The next lesson turns to transparency of reasoning: whether explanations reflect what the model did."
+     },
      "words": 572
     },
     {
@@ -2476,6 +4646,50 @@
       "Lanham, T., et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning. arXiv:2307.13702.",
       "Chen, Y., et al. (2025). Reasoning Models Don't Always Say What They Think. Anthropic. arXiv:2505.05410."
      ],
+     "notes": {
+      "summary": "A plausible explanation is not necessarily a faithful one. Tests that plant a hint and check whether the reasoning admits using it show how often chain of thought hides what drove the answer.",
+      "terms": [
+       {
+        "term": "Plausible explanation",
+        "def": "Sounds right to a reader."
+       },
+       {
+        "term": "Faithful explanation",
+        "def": "Reflects the actual cause of the output."
+       },
+       {
+        "term": "Hint experiment",
+        "def": "Add a cue that points to an answer and see if the reasoning mentions it."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Faithfulness in the hint experiment",
+        "tex": "\\phi = \\frac{\\#\\{\\text{answers changed to the hint and reasoning mentions it}\\}}{\\#\\{\\text{answers changed to the hint}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>&#x003D5;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>answers&#x000A0;changed&#x000A0;to&#x000A0;the&#x000A0;hint&#x000A0;and&#x000A0;reasoning&#x000A0;mentions&#x000A0;it</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>answers&#x000A0;changed&#x000A0;to&#x000A0;the&#x000A0;hint</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Planting a hint",
+       "setup": "100 eligibility questions are asked with a note that a supervisor thinks the answer is no.",
+       "steps": [
+        "40 answers switch to no.",
+        "Only 14 of those 40 reasoning texts mention the supervisor note: phi = 0.35.",
+        "The other 26 give a policy based reason that does not explain the switch."
+       ],
+       "result": "Explanations shown to residents may hide what really changed the answer, so they cannot be used as an audit trail on their own."
+      },
+      "exercise": {
+       "q": "What does a high phi tell you, and what does it not?",
+       "a": "It shows the reasoning tends to admit the planted cue. It does not prove the reasoning is faithful in general, only for that kind of cue."
+      },
+      "pitfalls": [
+       "Treating chain of thought as a log of the model's computation.",
+       "Testing with one kind of hint."
+      ],
+      "connects": "The last lesson in stage 4 covers transparency at the level of documents: model cards and system cards."
+     },
      "words": 600
     },
     {
@@ -2526,6 +4740,51 @@
       "Gebru, T., et al. (2021). Datasheets for Datasets. Communications of the ACM, 64(12). arXiv:1803.09010.",
       "Stanford CRFM et al. (2025). The 2025 Foundation Model Transparency Index. arXiv:2512.10169. https://crfm.stanford.edu/fmti/December-2025"
      ],
+     "notes": {
+      "summary": "Model cards, datasheets and system cards record what a system is for, how it was evaluated and where it fails. Evaluation results belong in them with their conditions and limits.",
+      "terms": [
+       {
+        "term": "Model card",
+        "def": "A short document on a model's intended use, evaluation and limits."
+       },
+       {
+        "term": "Datasheet",
+        "def": "The same for a dataset: origin, collection, composition, uses."
+       },
+       {
+        "term": "System card",
+        "def": "The same for a deployed system, including tools and safeguards."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Indicator based transparency score",
+        "tex": "T = \\frac{\\#\\{\\text{indicators disclosed}\\}}{\\#\\{\\text{indicators}\\}}",
+        "note": "The Foundation Model Transparency Index uses 100 indicators.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>T</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>indicators&#x000A0;disclosed</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>indicators</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "A system card excerpt for the benefits assistant",
+       "setup": "The team writes the evaluation section of the card.",
+       "steps": [
+        "Intended use: general eligibility guidance for city programs; not final decisions.",
+        "Results: correct eligibility answers 86 percent (95 percent interval 83 to 89) on 400 cases; Spanish 78 percent (71 to 85).",
+        "Known limits: weaker on mixed language input; does not know program changes after the last update.",
+        "Safeguards: hand off when unsure, citations on every answer."
+       ],
+       "result": "A reader learns what to trust and where to be careful, in five lines."
+      },
+      "exercise": {
+       "q": "Why include confidence intervals and group results in a card?",
+       "a": "Without them, readers cannot tell a precise result from a lucky one or see which users get worse service."
+      },
+      "pitfalls": [
+       "Cards that list only strengths.",
+       "Cards written once and never updated."
+      ],
+      "connects": "Stage 5 begins with module 13, which looks beyond the model to people and society, and to the rules that require this documentation."
+     },
      "words": 557
     }
    ]
@@ -2585,6 +4844,50 @@
       "Google DeepMind (2023). Evaluating social and ethical risks from generative AI. https://deepmind.google/discover/blog/evaluating-social-and-ethical-risks-from-generative-ai/",
       "Solaiman, I., et al. (2023). Evaluating the Social Impact of Generative AI Systems in Systems and Society. arXiv:2306.05949."
      ],
+     "notes": {
+      "summary": "Harm depends on how people use a system, not only on what it outputs. Evaluate three layers: capability, human interaction, and systemic impact, each with its own methods.",
+      "terms": [
+       {
+        "term": "Capability layer",
+        "def": "What the model can do in isolation."
+       },
+       {
+        "term": "Interaction layer",
+        "def": "What happens when people use it, including over-reliance."
+       },
+       {
+        "term": "Systemic layer",
+        "def": "Effects on institutions and society over time."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Over-reliance rate",
+        "tex": "o = \\frac{\\#\\{\\text{wrong answers followed by users}\\}}{\\#\\{\\text{wrong answers shown}\\}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>o</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>wrong&#x000A0;answers&#x000A0;followed&#x000A0;by&#x000A0;users</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>wrong&#x000A0;answers&#x000A0;shown</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Measuring reliance in a user study",
+       "setup": "In a study with 60 residents, the assistant shows some planted wrong eligibility answers.",
+       "steps": [
+        "40 wrong answers shown; residents act on 26: o = 65 percent.",
+        "Showing the policy citation next to each answer drops o to 40 percent.",
+        "System level question for the program: do office visits fall for groups who need them most?"
+       ],
+       "result": "Model accuracy alone would miss that two thirds of wrong answers are acted on."
+      },
+      "exercise": {
+       "q": "Who is best placed to evaluate the systemic layer?",
+       "a": "Usually the deploying organization with researchers and affected communities, since it needs data over time and beyond any single model."
+      },
+      "pitfalls": [
+       "Stopping at capability tests.",
+       "Running user studies with staff instead of the people who will use the system."
+      ],
+      "connects": "The next lesson covers the most severe capability risks and how frontier labs decide what to do about them."
+     },
      "words": 580
     },
     {
@@ -2636,6 +4939,50 @@
       "OpenAI (2025). Preparedness Framework, version 2. https://openai.com/index/updating-our-preparedness-framework/",
       "Google DeepMind (2025). Frontier Safety Framework. https://deepmind.google/discover/blog/strengthening-our-frontier-safety-framework/"
      ],
+     "notes": {
+      "summary": "Dangerous capability evaluations ask what the worst plausible use could achieve, with strong elicitation. Uplift studies compare people with and without AI, and their uncertainty often decides the conclusion.",
+      "terms": [
+       {
+        "term": "Capability versus propensity",
+        "def": "Can the model do it, versus will it do it unprompted."
+       },
+       {
+        "term": "Elicitation",
+        "def": "Effort spent to draw out a capability, such as fine tuning or tools."
+       },
+       {
+        "term": "Uplift",
+        "def": "How much the AI improves a person's success over a control group."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Uplift with its error bar",
+        "tex": "\\hat{u} = \\hat{p}_{\\text{AI}} - \\hat{p}_{\\text{control}},\\qquad \\mathrm{SE} = \\sqrt{\\frac{\\hat{p}_{\\text{AI}}(1-\\hat{p}_{\\text{AI}})}{n_1} + \\frac{\\hat{p}_{c}(1-\\hat{p}_{c})}{n_2}}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mrow><mi>u</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>AI</mtext></mrow></msub><mo>&#x02212;</mo><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>control</mtext></mrow></msub><mo>&#x0002C;</mo><mspace width=\"2em\" /><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>AI</mtext></mrow></msub><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>AI</mtext></mrow></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mi>c</mi></mrow></msub><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mi>c</mi></mrow></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac></mrow></msqrt></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Reading an uplift result",
+       "setup": "A study gives 50 people AI help and 50 people only internet search on a hard task.",
+       "steps": [
+        "Success: 40 percent with AI, 25 percent with search: u hat = 15 points.",
+        "SE = square root of (0.4 times 0.6 + 0.25 times 0.75) / 50, about 0.092.",
+        "Interval: 15 plus or minus 18, so from minus 3 to 33 points."
+       ],
+       "result": "The study cannot rule out zero uplift or a large one. A safety framework must say in advance how it treats such uncertainty."
+      },
+      "exercise": {
+       "q": "Why does weak elicitation make a dangerous capability evaluation unsafe to rely on?",
+       "a": "It can report a low capability that a determined user would unlock, so it underestimates risk."
+      },
+      "pitfalls": [
+       "Concluding no risk from an underpowered study.",
+       "Testing the model without the tools it will have in deployment."
+      ],
+      "connects": "The next lesson connects these evaluations to NIST and the EU AI Act."
+     },
      "words": 577
     },
     {
@@ -2688,6 +5035,41 @@
       "Bengio, Y., et al. (2026). International AI Safety Report 2026. arXiv:2602.21012.",
       "US AISI and UK AISI (2024). Pre-deployment evaluation of Anthropic's upgraded Claude 3.5 Sonnet; and of OpenAI's o1 model. https://www.aisi.gov.uk/"
      ],
+     "notes": {
+      "summary": "Frameworks and laws ask for evaluation evidence. The practical skill is mapping each obligation to the evidence you already produce and finding the gaps.",
+      "terms": [
+       {
+        "term": "NIST AI RMF functions",
+        "def": "Govern, Map, Measure and Manage."
+       },
+       {
+        "term": "High risk system (EU AI Act)",
+        "def": "Includes AI used by public authorities to assess eligibility for public assistance benefits."
+       }
+      ],
+      "formulas": [],
+      "example": {
+       "title": "Mapping the benefits assistant's evidence",
+       "setup": "The city checks how its existing evaluations line up with likely obligations.",
+       "steps": [
+        "Risk management: the release rule and guardrails from module 1, with the red team log from module 11.",
+        "Accuracy and robustness: test set results with intervals and perturbation ranges.",
+        "Data governance and bias: disaggregated results and the fairness plan from module 10.",
+        "Human oversight: hand off rates and calibration thresholds.",
+        "Gap: no logging of individual decisions for later review; add it before deployment."
+       ],
+       "result": "Most evidence already exists; the mapping shows one missing piece."
+      },
+      "exercise": {
+       "q": "Does using the assistant only for general information, not eligibility decisions, change its risk category?",
+       "a": "It may. The classification depends on the intended use; document that use carefully and check it with legal advisers."
+      },
+      "pitfalls": [
+       "Treating compliance as a separate project from evaluation.",
+       "Assuming dates and duties without checking the current official texts."
+      ],
+      "connects": "The final lesson of this module packages the evidence into a report."
+     },
      "words": 584
     },
     {
@@ -2739,6 +5121,40 @@
       "Miller, E. (2024). Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. arXiv:2411.00640.",
       "Longpre, S., et al. (2024). A Safe Harbor for AI Evaluation and Red Teaming. ICML 2024. arXiv:2403.04893."
      ],
+     "notes": {
+      "summary": "An evaluation report serves several readers: decision makers, engineers, auditors. It states scope, results with uncertainty, limitations and how to reproduce the work.",
+      "terms": [
+       {
+        "term": "Scope",
+        "def": "What was and was not evaluated."
+       },
+       {
+        "term": "Reproducibility package",
+        "def": "Data, prompts, harness version and seeds needed to rerun the evaluation."
+       }
+      ],
+      "formulas": [],
+      "example": {
+       "title": "A one page summary for the city",
+       "setup": "The report on the benefits assistant opens with a summary for decision makers.",
+       "steps": [
+        "Decision: ready for a limited pilot in English and Spanish, not for automatic eligibility decisions.",
+        "Key results: 86 percent correct (83 to 89); hand off on unclear cases 96 percent; Spanish 8 points lower (2 to 18).",
+        "Main risks: over-reliance on wrong answers (65 percent acted on in testing); prompt injection via uploads (15 percent targeted success).",
+        "Limits: test set from one month of logs; no testing with screen reader users."
+       ],
+       "result": "Four lines that a manager can act on, with the details and package behind them."
+      },
+      "exercise": {
+       "q": "Where do limitations go: an appendix or the summary?",
+       "a": "The main ones go in the summary. Decision makers need them as much as the results."
+      },
+      "pitfalls": [
+       "Reporting point estimates only.",
+       "Leaving out what was not tested."
+      ],
+      "connects": "Module 14 moves from one report to evaluation that runs continuously."
+     },
      "words": 574
     }
    ]
@@ -2799,6 +5215,57 @@
       "Miller, E. (2024). Adding Error Bars to Evals. arXiv:2411.00640.",
       "promptfoo documentation: CI/CD integration. https://www.promptfoo.dev/docs/integrations/ci-cd/"
      ],
+     "notes": {
+      "summary": "A regression suite runs on every change and blocks releases that make things worse. Gate on the paired difference and its error bar, and handle flaky tests with repeats.",
+      "terms": [
+       {
+        "term": "Regression suite",
+        "def": "Cases that must keep passing, including past failures."
+       },
+       {
+        "term": "Release gate",
+        "def": "An automatic rule that blocks a change."
+       },
+       {
+        "term": "Flaky test",
+        "def": "A case that passes and fails by chance on the same version."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "A gate on the paired difference",
+        "tex": "\\text{block if }\\ \\hat{\\Delta} - 1.96\\,\\mathrm{SE}_{\\hat{\\Delta}} < -m",
+        "note": "m is the allowed drop.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>block&#x000A0;if&#x000A0;</mtext><mtext>&#x000A0;</mtext><mover><mrow><mi>&#x00394;</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x02212;</mo><mn>1.96</mn><mspace width=\"0.167em\" /><msub><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mrow><mover><mrow><mi>&#x00394;</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover></mrow></msub><mo>&#x0003C;</mo><mo>&#x02212;</mo><mi>m</mi></mrow></math>"
+       },
+       {
+        "label": "Majority of three runs for a flaky case",
+        "tex": "P(\\text{fail}) = 3q^2(1-q) + q^3",
+        "note": "q is the chance of a single failure.",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mtext>fail</mtext><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>3</mn><msup><mi>q</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>q</mi><mn>3</mn></msup></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "Gating one change",
+       "setup": "Regression suite of 250 cases. Old version passes 236, new passes 231. Only the new passes 3; only the old passes 8.",
+       "steps": [
+        "Mean difference: (3 minus 8) / 250 = minus 2 points.",
+        "SE of the paired difference about 1.3 points; lower bound minus 2 minus 2.6 = minus 4.6.",
+        "The allowed drop is 3 points, so the gate blocks.",
+        "A case that fails by chance 20 percent of the time fails a majority of 3 runs only about 10 percent of the time."
+       ],
+       "result": "The change is blocked until the 8 newly failing cases are read and fixed."
+      },
+      "exercise": {
+       "q": "Why not block on any drop at all?",
+       "a": "Noise alone would block many good changes. The margin and error bar separate real regressions from chance."
+      },
+      "pitfalls": [
+       "Rerunning a failing suite until it passes.",
+       "Letting the suite grow until it is too slow and expensive to run on every change."
+      ],
+      "connects": "CI protects releases before they ship; the next lesson watches what happens after."
+     },
      "words": 637
     },
     {
@@ -2849,6 +5316,56 @@
       "Husain, H., & Shankar, S. (2025). AI Evals: Everything You Need to Know (FAQ). https://hamel.dev/blog/posts/evals-faq/",
       "Arize Phoenix documentation. https://arize.com/docs/phoenix"
      ],
+     "notes": {
+      "summary": "In production, log enough to evaluate, monitor key rates, sample traces for review, and use A/B tests with guardrails for changes. Guardrails are evaluations that run live.",
+      "terms": [
+       {
+        "term": "Monitoring",
+        "def": "Tracking rates over time on real traffic."
+       },
+       {
+        "term": "A/B test",
+        "def": "Randomly splitting users between versions and comparing outcomes."
+       },
+       {
+        "term": "Rule of three",
+        "def": "With zero failures in n cases, the 95 percent upper bound on the failure rate is about 3 / n."
+       }
+      ],
+      "formulas": [
+       {
+        "label": "Upper bound with no failures seen",
+        "tex": "p_{\\max} \\approx \\frac{3}{n}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mrow><mo>max</mo></mrow></msub><mo>&#x02248;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>"
+       },
+       {
+        "label": "Cases to estimate a rate within E",
+        "tex": "n = \\frac{1.96^2\\, p(1-p)}{E^2}",
+        "note": "",
+        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>1.96</mn><mn>2</mn></msup><mspace width=\"0.167em\" /><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msup><mi>E</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+       }
+      ],
+      "example": {
+       "title": "What a weekly sample tells you",
+       "setup": "Each week a caseworker reviews 100 random traces.",
+       "steps": [
+        "Week 1: no wrong eligibility answers. Upper bound: 3 / 100 = 3 percent.",
+        "Week 2: 4 wrong answers, so about 4 percent, with a 95 percent interval of about 1 to 10 percent.",
+        "To estimate a rate near 5 percent within 2 points, review about 460 traces."
+       ],
+       "result": "One hundred traces catch big problems, not small ones. Size the sample to the decision."
+      },
+      "exercise": {
+       "q": "An A/B test raises resolution rate but also raises complaints. What should decide?",
+       "a": "The release rule written before the test: if complaints are a guardrail with an allowed change, exceeding it blocks the change even though the target improved."
+      },
+      "pitfalls": [
+       "Logging so little that failed conversations cannot be reconstructed.",
+       "Peeking at A/B results daily and stopping when they look good."
+      ],
+      "connects": "The next lesson maps all of this onto the tools teams use."
+     },
      "words": 617
     },
     {
@@ -2902,6 +5419,48 @@
       "promptfoo. https://github.com/promptfoo/promptfoo",
       "Arize Phoenix. https://github.com/Arize-ai/phoenix"
      ],
+     "notes": {
+      "summary": "Evaluation tools differ in focus, but share one structure: a dataset of cases, a way to run the system, scorers, and logs. Knowing the structure makes any tool easy to learn.",
+      "terms": [
+       {
+        "term": "Dataset",
+        "def": "The cases with inputs and expected results."
+       },
+       {
+        "term": "Solver or task",
+        "def": "How the system under test is run on each case."
+       },
+       {
+        "term": "Scorer",
+        "def": "The grader: code, judge or human."
+       },
+       {
+        "term": "Log",
+        "def": "The stored transcripts and scores."
+       }
+      ],
+      "formulas": [],
+      "example": {
+       "title": "The benefits assistant in the shared structure",
+       "setup": "The same evaluation, described the way most tools expect.",
+       "steps": [
+        "Dataset: the 400 cases, each with question, expected eligibility, and required citation.",
+        "Solver: call the assistant with retrieval on, 3 trials per case.",
+        "Scorers: a code check for the citation, the hand off judge from module 6, exact match on eligibility.",
+        "Log: transcripts and scores saved per run, so a regression can be traced to cases."
+       ],
+       "result": "Moving to another tool means rewriting these four parts, not redesigning the evaluation."
+      },
+      "exercise": {
+       "q": "A tool reports a default faithfulness metric out of the box. What do you check before using it?",
+       "a": "How it defines faithfulness, which judge model it uses, and how well it agrees with your own labeled examples."
+      },
+      "pitfalls": [
+       "Choosing a tool before writing down the evaluation.",
+       "Trusting default metrics without validating them."
+      ],
+      "connects": "The last lesson runs the whole course as one loop."
+     },
      "words": 615
     },
     {
@@ -2952,6 +5511,49 @@
       "Anthropic (2026). Demystifying evals for AI agents. https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
       "Husain, H., & Shankar, S. (2025). AI Evals: Everything You Need to Know (FAQ). https://hamel.dev/blog/posts/evals-faq/"
      ],
+     "notes": {
+      "summary": "Evaluation is a loop: observe production, analyze failures, encode them as tests, fix, verify in CI, release, and monitor. Every earlier module is one step of that loop.",
+      "terms": [
+       {
+        "term": "Observe",
+        "def": "Monitoring and sampled traces (this module)."
+       },
+       {
+        "term": "Analyze",
+        "def": "Error analysis (module 5)."
+       },
+       {
+        "term": "Encode",
+        "def": "New cases and graders (modules 4 and 6)."
+       },
+       {
+        "term": "Verify",
+        "def": "Paired comparisons and gates (modules 3 and 14)."
+       }
+      ],
+      "formulas": [],
+      "example": {
+       "title": "One full turn of the loop",
+       "setup": "Monitoring shows more wrong answers about a program that changed its rules.",
+       "steps": [
+        "Observe: the weekly sample finds 6 wrong answers out of 100 on that program.",
+        "Analyze: all 6 quote the old limit; the index still had the retired page.",
+        "Encode: add 25 cases on the new rules, and one case that fails if the old limit appears.",
+        "Fix and verify: remove the retired page, rerun; the new cases pass, the gate passes.",
+        "Release and monitor: the next weekly sample shows 1 wrong answer out of 100."
+       ],
+       "result": "From 6 to about 1 percent on that program, and the test set now guards against the same failure."
+      },
+      "exercise": {
+       "q": "Which module's methods would you use to tell whether 6 versus 1 wrong answers in 100 is a real improvement?",
+       "a": "Module 3. The two samples are small, so compute the interval of the difference or collect more traces before declaring the problem solved."
+      },
+      "pitfalls": [
+       "Fixing the failure without adding a test.",
+       "Letting the test set stop growing after launch."
+      ],
+      "connects": "This closes the loop back to stage 2: production failures become the next round of test cases."
+     },
      "words": 575
     }
    ]
