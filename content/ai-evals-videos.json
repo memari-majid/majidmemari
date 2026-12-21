@@ -1,0 +1,230 @@
+{
+  "ai-evals-why-evaluation-matters": {
+    "youtube": "N3Rjm92zKSg",
+    "seconds": 260
+  },
+  "ai-evals-anatomy-of-an-evaluation": {
+    "youtube": "trHq-wqTMKU",
+    "seconds": 252
+  },
+  "ai-evals-what-trustworthy-means": {
+    "youtube": "U_M4gN4w0oI",
+    "seconds": 245
+  },
+  "ai-evals-from-goals-to-metrics": {
+    "youtube": "_U2_lO2714c",
+    "seconds": 262
+  },
+  "ai-evals-evaluation-is-measurement": {
+    "youtube": "ugIsNMDmSGo",
+    "seconds": 270
+  },
+  "ai-evals-validity-does-it-measure-what-it-claims": {
+    "youtube": "58cQ4JHPnrU",
+    "seconds": 261
+  },
+  "ai-evals-reliability-contamination-saturation": {
+    "youtube": "VK3eEmLTdbY",
+    "seconds": 261
+  },
+  "ai-evals-leaderboards-and-goodhart": {
+    "youtube": "5x1-I4orQKI",
+    "seconds": 256
+  },
+  "ai-evals-every-score-is-an-estimate": {
+    "youtube": "zv_EzBHWXB0",
+    "seconds": 252
+  },
+  "ai-evals-clusters-and-paired-comparisons": {
+    "youtube": "b5uoJR3EPDs",
+    "seconds": 261
+  },
+  "ai-evals-repeated-trials-pass-at-k": {
+    "youtube": "Afbuge3ZW30",
+    "seconds": 255
+  },
+  "ai-evals-power-and-reporting": {
+    "youtube": "xbHLtzXaQ8E",
+    "seconds": 248
+  },
+  "ai-evals-holistic-evaluation": {
+    "youtube": "4PF1S_iI3Mw",
+    "seconds": 268
+  },
+  "ai-evals-arenas-and-preference-rankings": {
+    "youtube": "ER6FXYupsp4",
+    "seconds": 254
+  },
+  "ai-evals-measuring-progress-over-time": {
+    "youtube": "uwxybm5MMPQ",
+    "seconds": 256
+  },
+  "ai-evals-building-your-own-eval-set": {
+    "youtube": "nvpi7d50GmI",
+    "seconds": 251
+  },
+  "ai-evals-error-analysis": {
+    "youtube": "7eMZJGOxVnc",
+    "seconds": 263
+  },
+  "ai-evals-designing-human-evaluation": {
+    "youtube": "q-45EcMLo-U",
+    "seconds": 260
+  },
+  "ai-evals-agreement-between-raters": {
+    "youtube": "aGTl157a9cc",
+    "seconds": 251
+  },
+  "ai-evals-criteria-drift": {
+    "youtube": "keLujwWpv4c",
+    "seconds": 249
+  },
+  "ai-evals-designing-an-llm-judge": {
+    "youtube": "zP71WCqAvKA",
+    "seconds": 262
+  },
+  "ai-evals-judge-biases": {
+    "youtube": "nWjBZOj03d0",
+    "seconds": 253
+  },
+  "ai-evals-validating-a-judge": {
+    "youtube": "p50zW6yVogw",
+    "seconds": 251
+  },
+  "ai-evals-agents-as-judges": {
+    "youtube": "EuMdKXuyRxo",
+    "seconds": 258
+  },
+  "ai-evals-evaluating-retrieval": {
+    "youtube": "tm22HMe_wc8",
+    "seconds": 250
+  },
+  "ai-evals-faithfulness-and-relevance": {
+    "youtube": "5_61EoPuK94",
+    "seconds": 251
+  },
+  "ai-evals-diagnosing-rag-failures": {
+    "youtube": "xzs7xmK2gAE",
+    "seconds": 258
+  },
+  "ai-evals-building-a-rag-test-set": {
+    "youtube": "3TMQJAdSud4",
+    "seconds": 250
+  },
+  "ai-evals-outcome-versus-trajectory": {
+    "youtube": "zdAwyTA_Mus",
+    "seconds": 247
+  },
+  "ai-evals-goal-plan-action": {
+    "youtube": "vrzD57ld05Q",
+    "seconds": 265
+  },
+  "ai-evals-agent-benchmarks-case-studies": {
+    "youtube": "u5wjw_rtVbU",
+    "seconds": 257
+  },
+  "ai-evals-cost-reliability-leaderboards": {
+    "youtube": "t1Rf-2bwpWw",
+    "seconds": 245
+  },
+  "ai-evals-multi-agent-long-horizon-failures": {
+    "youtube": "fp3K5IGIrMc",
+    "seconds": 245
+  },
+  "ai-evals-kinds-of-hallucination": {
+    "youtube": "ceS4soeonmw",
+    "seconds": 272
+  },
+  "ai-evals-measuring-factuality": {
+    "youtube": "rdYMaAYwLaw",
+    "seconds": 260
+  },
+  "ai-evals-calibration": {
+    "youtube": "tGbOWOibxzY",
+    "seconds": 263
+  },
+  "ai-evals-citations-and-attribution": {
+    "youtube": "2hyYkvTteFk",
+    "seconds": 257
+  },
+  "ai-evals-fairness-definitions": {
+    "youtube": "6EQH1o8z_fA",
+    "seconds": 252
+  },
+  "ai-evals-disaggregated-evaluation": {
+    "youtube": "RUR9vPjbXTo",
+    "seconds": 253
+  },
+  "ai-evals-bias-in-llms": {
+    "youtube": "0UvNzZZMOd8",
+    "seconds": 258
+  },
+  "ai-evals-limits-of-bias-benchmarks": {
+    "youtube": "1MLHmPQhTdw",
+    "seconds": 253
+  },
+  "ai-evals-robustness-and-prompt-sensitivity": {
+    "youtube": "BVrNvuVoeH8",
+    "seconds": 242
+  },
+  "ai-evals-jailbreaks-and-refusal": {
+    "youtube": "usMXrRGQrJ4",
+    "seconds": 254
+  },
+  "ai-evals-prompt-injection-in-agents": {
+    "youtube": "SDTLuhhie4E",
+    "seconds": 262
+  },
+  "ai-evals-running-a-red-team": {
+    "youtube": "OFOt2YTy89A",
+    "seconds": 246
+  },
+  "ai-evals-memorization-and-extraction": {
+    "youtube": "3v_L6bxb11U",
+    "seconds": 245
+  },
+  "ai-evals-contextual-integrity": {
+    "youtube": "0LGrJ9cpiSM",
+    "seconds": 241
+  },
+  "ai-evals-explanations-and-cot-faithfulness": {
+    "youtube": "SuK1ldb1Cjk",
+    "seconds": 256
+  },
+  "ai-evals-transparency-and-documentation": {
+    "youtube": "XqjGjWuy3Wo",
+    "seconds": 253
+  },
+  "ai-evals-sociotechnical-safety-evaluation": {
+    "youtube": "ta_y_J3HMeU",
+    "seconds": 261
+  },
+  "ai-evals-dangerous-capability-evaluations": {
+    "youtube": "8H3wVUwZTbs",
+    "seconds": 271
+  },
+  "ai-evals-frameworks-and-regulation": {
+    "youtube": "XkByB4IQbbo",
+    "seconds": 288
+  },
+  "ai-evals-writing-an-evaluation-report": {
+    "youtube": "BRW_PkPIzoo",
+    "seconds": 256
+  },
+  "ai-evals-evals-in-ci": {
+    "youtube": "RxS09WXzp9c",
+    "seconds": 263
+  },
+  "ai-evals-online-evaluation": {
+    "youtube": "G0iuo4Acujs",
+    "seconds": 262
+  },
+  "ai-evals-tooling-tour": {
+    "youtube": "cjJkQzDnDQ4",
+    "seconds": 258
+  },
+  "ai-evals-the-improvement-loop": {
+    "youtube": "OfFo2u0UX4E",
+    "seconds": 256
+  }
+}
