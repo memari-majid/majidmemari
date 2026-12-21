@@ -1,6 +1,7 @@
 import { MAJID } from "@/lib/majid";
 import { SITE, SITE_URL } from "@/lib/site";
 import { PROJECTS } from "@/lib/projects";
+import { agentModules } from "@/lib/ai-agents-course";
 
 export const INDEXABLE_PATHS = [
   "/",
@@ -9,6 +10,7 @@ export const INDEXABLE_PATHS = [
   "/projects",
   ...PROJECTS.map(({ slug }) => `/projects/${slug}`),
   "/teaching/ai-solutions/demo",
+  ...agentModules.map(({ slug }) => `/teaching/ai-agents/${slug}`),
 ] as const;
 
 export function absoluteUrl(path = "/"): string {

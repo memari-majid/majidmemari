@@ -1,0 +1,22 @@
+.module { max-width: 48rem; margin: 0 auto; line-height: 1.7; }
+.module a { color: #08646c; text-decoration: underline; text-underline-offset: .18em; }
+.eyebrow { color: #08646c; font-size: .9rem; font-weight: 650; }
+.module h1 { margin: .4rem 0 1rem; font: 500 clamp(2.2rem, 5vw, 3.4rem)/1.08 Georgia, serif; letter-spacing: -.035em; }
+.intro { color: #43566a; font-size: 1.1rem; }
+.topics { margin: 1.8rem 0 0; padding: 1rem 1.4rem; background: #e7efeb; border-top: 3px solid #2d6b69; }
+.topics ol { margin: 0; padding-left: 1.3rem; list-style: decimal; }
+.topics li { padding: .3rem 0; }
+.topics span { color: #43566a; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.topic { padding: 2.6rem 0; border-bottom: 1px solid #c8d3d3; }
+.topic h2 { margin: 0 0 1.1rem; font: 500 clamp(1.6rem, 3.4vw, 2.2rem)/1.18 Georgia, serif; letter-spacing: -.025em; }
+.topic h3 { margin: 1.5rem 0 .3rem; font-size: 1.12rem; font-weight: 650; }
+.topic video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 1.3rem; background: #0b1526; border-radius: .4rem; }
+.takeaway { margin-top: 1.6rem; padding: .9rem 1.1rem; background: #e7efeb; border-radius: .35rem; }
+.check, .sources { margin-top: 1rem; }
+.check summary, .sources summary { cursor: pointer; padding: .55rem 0; }
+.check p { padding-left: 1.1rem; }
+.sources { font-size: .94rem; }
+.sources ul { margin: 0; padding-left: 1.3rem; list-style: disc; }
+.credit { margin-top: 1.8rem; color: #43566a; font-size: .88rem; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 1.5rem; }
+.pager a { padding: .6rem 0; font-weight: 600; }

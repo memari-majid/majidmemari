@@ -19,7 +19,15 @@ export const appliedAiCourse = {
   href: "/teaching/ai-solutions/overview",
 };
 
+export const aiAgentsCourse = {
+  id: "ai-agents",
+  title: "AI Agents",
+  summary: "Build, evaluate, and secure AI agents with short videos and readings.",
+  href: "/teaching/ai-agents",
+};
+
 export const teachingLinks = [
+  aiAgentsCourse,
   {
     id: "fde",
     title: "Forward Deployed Engineering",
