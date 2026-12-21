@@ -29,7 +29,7 @@ export const aiAgentsCourse = {
 export const aiEvalsCourse = {
   id: "ai-evals",
   title: "Evaluating AI Systems",
-  summary: "A self-paced video course on evaluating AI systems with scientific rigor, with readings for every video.",
+  summary: "A course on the measurement, statistical inference and validity of AI system evaluation.",
   href: "/teaching/ai-evals",
 };
 

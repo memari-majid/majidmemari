@@ -74,7 +74,6 @@
       "formulas": [
        {
         "label": "Pass rate",
-        "tex": "\\hat{p} = \\frac{\\text{cases passed}}{n}",
         "note": "The simplest evaluation score. Module 3 adds the error bar that should always come with it.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mtext>cases&#x000A0;passed</mtext></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>"
        }
@@ -83,7 +82,7 @@
        "title": "Demo versus evaluation for the benefits assistant",
        "setup": "The team shows the assistant five questions they chose. It answers all five well.",
        "steps": [
-        "Pull 200 real resident questions from last month's logs instead of choosing them.",
+        "Pull 200 real resident questions from last month&#x27;s logs instead of choosing them.",
         "Write what a pass means: the eligibility answer matches the policy, the right page is cited, and unclear cases are handed to a caseworker.",
         "Run the assistant once on all 200 and grade each answer: 148 pass.",
         "Group the 52 failures: 21 wrong income limits, 18 missing hand offs, 13 out of date pages."
@@ -173,7 +172,6 @@
       "formulas": [
        {
         "label": "Score over tasks and trials",
-        "tex": "S = \\frac{1}{n}\\sum_{i=1}^{n}\\frac{1}{k}\\sum_{j=1}^{k} g(y_{ij})",
         "note": "n tasks, k trials each, g is the grader that returns 1 for pass and 0 for fail.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>S</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><mi>g</mi><mo stretchy=\"false\">&#x00028;</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>"
        }
@@ -191,7 +189,7 @@
        "result": "Every part is written down, so anyone can rerun it next month and compare."
       },
       "exercise": {
-       "q": "A test checks that last month's fixed bug, quoting the old income limit, does not come back. Is it a capability eval or a regression eval?",
+       "q": "A test checks that last month&#x27;s fixed bug, quoting the old income limit, does not come back. Is it a capability eval or a regression eval?",
        "a": "A regression eval. It protects something that already works, so you expect it to pass close to 100 percent of the time, and any failure blocks a release."
       },
       "pitfalls": [
@@ -279,7 +277,7 @@
         "Safe: percent of urgent situations, such as an eviction notice, that are handed to a person.",
         "Secure: share of injected instructions in uploaded documents that the assistant follows.",
         "Transparent and explainable: every answer cites the policy section it used.",
-        "Privacy: no answer repeats another resident's details.",
+        "Privacy: no answer repeats another resident&#x27;s details.",
         "Fair: answer accuracy is reported for English and Spanish speakers separately."
        ],
        "result": "Seven characteristics become six measurable checks. Later modules teach how to run each one."
@@ -367,7 +365,6 @@
       "formulas": [
        {
         "label": "A written release rule",
-        "tex": "\\text{ship} \\iff \\hat{p}_{\\text{target}} \\ge \\tau \\;\\wedge\\; \\forall g:\\ \\hat{p}_g \\ge \\hat{p}_g^{\\text{old}} - \\epsilon_g",
         "note": "The target must clear its threshold tau, and every guardrail g may drop by at most its tolerance epsilon.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>ship</mtext><mi>&#x027FA;</mi><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>target</mtext></mrow></msub><mo>&#x02265;</mo><mi>&#x003C4;</mi><mspace width=\"0.278em\" /><mo>&#x02227;</mo><mspace width=\"0.278em\" /><mo>&#x02200;</mo><mi>g</mi><mi>:</mi><mtext>&#x000A0;</mtext><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mi>g</mi></msub><mo>&#x02265;</mo><msubsup><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mi>g</mi><mrow><mtext>old</mtext></mrow></msubsup><mo>&#x02212;</mo><msub><mi>&#x003F5;</mi><mi>g</mi></msub></mrow></math>"
        }
@@ -489,7 +486,7 @@
        "a": "The systematized concept. They define reasoning differently, so they are measuring different things under the same name."
       },
       "pitfalls": [
-       "Trusting a benchmark's name instead of reading its definition and items.",
+       "Trusting a benchmark&#x27;s name instead of reading its definition and items.",
        "Letting the instrument define the concept by accident, because it was easy to build."
       ],
       "connects": "The next lesson tests whether the instrument really measures the concept (validity), and the one after asks whether it does so consistently (reliability)."
@@ -545,7 +542,7 @@
       "Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. arXiv:2306.05685."
      ],
      "notes": {
-      "summary": "A valid test measures what it claims, predicts what you care about, and cannot be passed by a shortcut. You check validity with evidence, not by trusting the test's name.",
+      "summary": "A valid test measures what it claims, predicts what you care about, and cannot be passed by a shortcut. You check validity with evidence, not by trusting the test&#x27;s name.",
       "terms": [
        {
         "term": "Content validity",
@@ -571,7 +568,6 @@
       "formulas": [
        {
         "label": "Predictive validity as correlation",
-        "tex": "r = \\frac{\\sum_i (x_i-\\bar{x})(y_i-\\bar{y})}{\\sqrt{\\sum_i (x_i-\\bar{x})^2}\\sqrt{\\sum_i (y_i-\\bar{y})^2}}",
         "note": "x is the offline score of each version, y the real outcome, such as the share of resident cases closed without an office visit.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy=\"false\">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>x</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy=\"false\">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>y</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math>"
        }
@@ -587,7 +583,7 @@
        "result": "High predictive validity: improving the offline score has gone with better real results so far. With only five points, keep checking."
       },
       "exercise": {
-       "q": "A judge's helpfulness score correlates 0.7 with answer length. What kind of validity is in doubt, and how do you test it?",
+       "q": "A judge&#x27;s helpfulness score correlates 0.7 with answer length. What kind of validity is in doubt, and how do you test it?",
        "a": "Discriminant validity. Score pairs of answers with the same content at different lengths. If the longer one wins, the score partly measures length."
       },
       "pitfalls": [
@@ -665,13 +661,11 @@
       "formulas": [
        {
         "label": "Run to run spread",
-        "tex": "s = \\sqrt{\\frac{1}{R-1}\\sum_{r=1}^{R}(S_r-\\bar{S})^2}",
         "note": "Rerun the same version R times; s is how much the score moves by chance.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>s</mi><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>R</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><msubsup><mo>&#x02211;</mo><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>R</mi></mrow></msubsup><mo stretchy=\"false\">&#x00028;</mo><msub><mi>S</mi><mi>r</mi></msub><mo>&#x02212;</mo><mover><mrow><mi>S</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math>"
        },
        {
         "label": "Contamination rate",
-        "tex": "c = \\frac{\\#\\{\\text{items with a long overlap in training text}\\}}{n}",
         "note": "A common check flags items that share a long run of words, such as 13 words, with the training data.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>c</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>items&#x000A0;with&#x000A0;a&#x000A0;long&#x000A0;overlap&#x000A0;in&#x000A0;training&#x000A0;text</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>"
        }
@@ -761,8 +755,7 @@
       "formulas": [
        {
         "label": "Best of k inflation",
-        "tex": "\\mathbb{E}\\left[\\max_{1\\le i\\le k} S_i\\right] \\approx \\mu + \\sigma\\, c_k,\\quad c_{10}\\approx 1.54",
-        "note": "If k versions all have true score mu and noise sigma, the best one looks about c_k sigma better than it is.",
+        "note": "If <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>k</mi></mrow></math> versions all have true score <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BC;</mi></mrow></math> and noise <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C3;</mi></mrow></math>, the best one looks about <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>c</mi><mi>k</mi></msub><mi>&#x003C3;</mi></mrow></math> better than it is.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>&#x1D53C;</mi><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">[</mo><msub><mo>max</mo><mrow><mn>1</mn><mo>&#x02264;</mo><mi>i</mi><mo>&#x02264;</mo><mi>k</mi></mrow></msub><msub><mi>S</mi><mi>i</mi></msub><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">]</mo></mrow><mo>&#x02248;</mo><mi>&#x003BC;</mi><mo>&#x0002B;</mo><mi>&#x003C3;</mi><mspace width=\"0.167em\" /><msub><mi>c</mi><mi>k</mi></msub><mo>&#x0002C;</mo><mspace width=\"1em\" /><msub><mi>c</mi><mrow><mn>10</mn></mrow></msub><mo>&#x02248;</mo><mn>1.54</mn></mrow></math>"
        }
       ],
@@ -770,8 +763,8 @@
        "title": "Ten prompts that are all the same",
        "setup": "The team tries 10 prompt variants that are equally good: true score 80 percent on 200 cases.",
        "steps": [
-        "Noise per run: sigma is about the square root of 0.8 times 0.2 over 200, which is 2.8 points.",
-        "Expected best of the ten: 80 plus 1.54 times 2.8, about 84.3 percent.",
+        "Noise per run: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C3;</mi><mo>&#x02248;</mo><msqrt><mrow><mn>0.8</mn><mi>&#x000D7;</mi><mn>0.2</mn><mo>&#x0002F;</mo><mn>200</mn></mrow></msqrt><mo>&#x0003D;</mo><mn>0.028</mn></mrow></math>, or 2.8 points.",
+        "Expected best of the ten: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>80</mn><mo>&#x0002B;</mo><mn>1.54</mn><mi>&#x000D7;</mi><mn>2.8</mn><mo>&#x02248;</mo><mn>84.3</mn></mrow></math> percent.",
         "The team ships the winner and reports 84 percent."
        ],
        "result": "On fresh cases it scores about 80 percent again. Keep a held out set for the final number."
@@ -860,19 +853,16 @@
       "formulas": [
        {
         "label": "Standard error of a pass rate",
-        "tex": "\\mathrm{SE} = \\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></msqrt></mrow></math>"
        },
        {
         "label": "95 percent interval",
-        "tex": "\\hat{p} \\pm 1.96\\,\\mathrm{SE}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mi>&#x000B1;</mi><mn>1.96</mn><mspace width=\"0.167em\" /><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow></mrow></math>"
        },
        {
         "label": "Error bar of a difference, separate samples",
-        "tex": "\\mathrm{SE}_{A-B} = \\sqrt{\\mathrm{SE}_A^2 + \\mathrm{SE}_B^2}",
         "note": "If both versions ran on the same cases, use the paired version in the next lesson instead.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mrow><mi>A</mi><mo>&#x02212;</mo><mi>B</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><msubsup><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mi>A</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mi>B</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></math>"
        }
@@ -881,15 +871,15 @@
        "title": "The 74 percent from module 1, with its error bar",
        "setup": "148 of 200 cases passed.",
        "steps": [
-        "p hat = 148 / 200 = 0.74.",
-        "SE = square root of 0.74 times 0.26 over 200 = 0.031, about 3.1 points.",
-        "Interval: 74 plus or minus 1.96 times 3.1, which is 74 plus or minus 6.1 points."
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mn>148</mn><mo>&#x0002F;</mo><mn>200</mn><mo>&#x0003D;</mo><mn>0.74</mn></mrow></math>.",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><mn>0.74</mn><mi>&#x000D7;</mi><mn>0.26</mn><mo>&#x0002F;</mo><mn>200</mn></mrow></msqrt><mo>&#x0003D;</mo><mn>0.031</mn></mrow></math>, about 3.1 points.",
+        "Interval: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>74</mn><mi>&#x000B1;</mi><mn>1.96</mn><mi>&#x000D7;</mi><mn>3.1</mn><mo>&#x0003D;</mo><mn>74</mn><mi>&#x000B1;</mi><mn>6.1</mn></mrow></math> points."
        ],
        "result": "Report 74 percent, 95 percent interval 68 to 80. A new version at 78 percent is inside that range."
       },
       "exercise": {
        "q": "With 400 cases and a pass rate near 50 percent, how wide is the 95 percent interval?",
-       "a": "SE = square root of 0.25 over 400 = 0.025. The interval is plus or minus 4.9 points."
+       "a": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><mn>0.25</mn><mo>&#x0002F;</mo><mn>400</mn></mrow></msqrt><mo>&#x0003D;</mo><mn>0.025</mn></mrow></math>, so the interval is <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x000B1;</mi><mn>4.9</mn></mrow></math> points."
       },
       "pitfalls": [
        "Comparing two scores without error bars.",
@@ -966,19 +956,16 @@
       "formulas": [
        {
         "label": "Design effect",
-        "tex": "\\mathrm{DE} = 1 + (m-1)\\rho,\\qquad n_{\\text{eff}} = \\frac{n}{\\mathrm{DE}}",
         "note": "m questions per cluster.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo><mi>&#x003C1;</mi><mo>&#x0002C;</mo><mspace width=\"2em\" /><msub><mi>n</mi><mrow><mtext>eff</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi></mrow><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">E</mi></mrow></mrow></mfrac></mrow></math>"
        },
        {
         "label": "Paired standard error",
-        "tex": "\\mathrm{SE}_{\\bar d} = \\frac{s_d}{\\sqrt{n}},\\quad d_i = y_i^{B}-y_i^{A}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mrow><mover><mi>d</mi><mo stretchy=\"true\">&#x000AF;</mo></mover></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>s</mi><mi>d</mi></msub></mrow><mrow><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mfrac><mo>&#x0002C;</mo><mspace width=\"1em\" /><msub><mi>d</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msubsup><mi>y</mi><mi>i</mi><mrow><mi>B</mi></mrow></msubsup><mo>&#x02212;</mo><msubsup><mi>y</mi><mi>i</mi><mrow><mi>A</mi></mrow></msubsup></mrow></math>"
        },
        {
         "label": "McNemar test on disagreements",
-        "tex": "\\chi^2 = \\frac{(b-c)^2}{b+c}",
         "note": "b: cases only the new version passes. c: cases only the old one passes. Compare with 3.84.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy=\"false\">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>c</mi><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mi>b</mi><mo>&#x0002B;</mo><mi>c</mi></mrow></mfrac></mrow></math>"
        }
@@ -987,9 +974,9 @@
        "title": "Clusters and pairs on the benefits assistant",
        "setup": "200 questions written from 40 policy pages, 5 per page. Old and new versions run on the same 200.",
        "steps": [
-        "With rho = 0.2: DE = 1 + 4 times 0.2 = 1.8, so the effective n is about 111, not 200.",
+        "With <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mn>0.2</mn></mrow></math>: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>4</mn><mi>&#x000D7;</mi><mn>0.2</mn><mo>&#x0003D;</mo><mn>1.8</mn></mrow></math>, so the effective <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>n</mi></mrow></math> is about 111, not 200.",
         "Disagreements: the new version alone passes b = 22 cases, the old alone passes c = 8.",
-        "Chi squared = (22 minus 8) squared over 30 = 6.5, which is above 3.84."
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>22</mn><mo>&#x02212;</mo><mn>8</mn><msup><mo stretchy=\"false\">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mn>30</mn><mo>&#x0003D;</mo><mn>6.5</mn><mo>&#x0003E;</mo><mn>3.84</mn></mrow></math>."
        ],
        "result": "The gain is significant at the 5 percent level, even though both pass rates have wide intervals on their own."
       },
@@ -1068,13 +1055,11 @@
       "formulas": [
        {
         "label": "Unbiased pass@k from n runs with c successes",
-        "tex": "\\text{pass@}k = 1 - \\frac{\\binom{n-c}{k}}{\\binom{n}{k}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>pass@</mtext><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi><mo>&#x02212;</mo><mi>c</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo></mrow><mrow><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo></mrow></mfrac></mrow></math>"
        },
        {
         "label": "pass^k",
-        "tex": "\\text{pass}^k = \\frac{\\binom{c}{k}}{\\binom{n}{k}} \\approx p^k",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><mtext>pass</mtext><mi>k</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mi>c</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo></mrow><mrow><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo></mrow></mfrac><mo>&#x02248;</mo><msup><mi>p</mi><mi>k</mi></msup></mrow></math>"
        }
@@ -1084,14 +1069,14 @@
        "setup": "The assistant runs the same application help task n = 15 times and succeeds c = 12 times.",
        "steps": [
         "pass@1 = 12 / 15 = 0.80.",
-        "pass@3 = 1 minus C(3,3) / C(15,3) = 1 minus 1 / 455, about 0.998.",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mtext>pass@</mtext><mn>3</mn><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mn>3</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo><mo>&#x0002F;</mo><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00028;</mo><mfrac linethickness=\"0\"><mrow><mn>15</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo minsize=\"2.047em\" maxsize=\"2.047em\">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>455</mn><mo>&#x02248;</mo><mn>0.998</mn></mrow></math>.",
         "pass^3 = C(12,3) / C(15,3) = 220 / 455, about 0.48."
        ],
        "result": "The same task looks almost always solvable, or fails one resident in two over three visits, depending on which question you ask."
       },
       "exercise": {
        "q": "A task succeeds 90 percent of the time. About how likely is it to succeed 8 times in a row?",
-       "a": "0.9 to the power 8, about 0.43."
+       "a": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mn>0.9</mn><mn>8</mn></msup><mo>&#x02248;</mo><mn>0.43</mn></mrow></math>."
       },
       "pitfalls": [
        "Reporting pass@k for a product that residents use one try at a time.",
@@ -1168,13 +1153,11 @@
       "formulas": [
        {
         "label": "Cases per version, 80 percent power, 5 percent level",
-        "tex": "n \\approx \\frac{16\\,p(1-p)}{\\delta^2}",
         "note": "delta is the gain you want to detect. Pairing usually needs fewer.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mo>&#x02248;</mo><mfrac><mrow><mn>16</mn><mspace width=\"0.167em\" /><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msup><mi>&#x003B4;</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
        },
        {
         "label": "Bonferroni correction",
-        "tex": "\\alpha' = \\frac{\\alpha}{m}",
         "note": "m is the number of tests.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><mi>&#x003B1;</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B1;</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></math>"
        }
@@ -1183,7 +1166,7 @@
        "title": "Planning the next comparison",
        "setup": "The assistant passes about 75 percent. The team wants to detect a 5 point gain.",
        "steps": [
-        "n is about 16 times 0.75 times 0.25 over 0.05 squared, which is 1,200 cases per version.",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>n</mi><mo>&#x02248;</mo><mn>16</mn><mi>&#x000D7;</mi><mn>0.75</mn><mi>&#x000D7;</mi><mn>0.25</mn><mo>&#x0002F;</mo><msup><mn>0.05</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>1200</mn></mrow></math> cases per version.",
         "To detect a 10 point gain instead: about 300 cases.",
         "They will test 4 metrics, so each test uses a 0.05 / 4 = 0.0125 level."
        ],
@@ -1355,7 +1338,6 @@
       "formulas": [
        {
         "label": "Win probability from a rating gap",
-        "tex": "P(A \\succ B) = \\frac{1}{1 + 10^{(R_B-R_A)/400}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mi>A</mi><mo>&#x0227B;</mo><mi>B</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo stretchy=\"false\">&#x00028;</mo><msub><mi>R</mi><mi>B</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mi>A</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>400</mn></mrow></msup></mrow></mfrac></mrow></math>"
        }
@@ -1364,7 +1346,7 @@
        "title": "What a rating gap means",
        "setup": "Two models differ by 50 rating points.",
        "steps": [
-        "Gap 50: P = 1 / (1 + 10 to the minus 0.125) = 0.57.",
+        "Gap 50: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>0.125</mn></mrow></msup><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.57</mn></mrow></math>.",
         "Gap 100: 0.64. Gap 200: 0.76."
        ],
        "result": "A 50 point lead means winning 57 of 100 head to head votes, a modest edge, and it says nothing about eligibility accuracy for your residents."
@@ -1444,33 +1426,30 @@
       "formulas": [
        {
         "label": "Success versus task length",
-        "tex": "P(\\text{success}) = \\sigma\\!\\left(\\alpha - \\beta \\log_2 t\\right)",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mtext>success</mtext><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mspace width=\"negativethinmathspace\" /><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">&#x00028;</mo><mi>&#x003B1;</mi><mo>&#x02212;</mo><mi>&#x003B2;</mi><msub><mi>log</mi><mn>2</mn></msub><mi>t</mi><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">&#x00029;</mo></mrow></mrow></math>"
        },
        {
         "label": "Horizon",
-        "tex": "\\log_2 h_{50} = \\frac{\\alpha}{\\beta}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>log</mi><mn>2</mn></msub><msub><mi>h</mi><mrow><mn>50</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B1;</mi></mrow><mrow><mi>&#x003B2;</mi></mrow></mfrac></mrow></math>"
        },
        {
         "label": "Growth",
-        "tex": "h(t) = h_0 \\cdot 2^{t/T}",
         "note": "T is the doubling time, about 7 months in the published software task series.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>h</mi><mo stretchy=\"false\">&#x00028;</mo><mi>t</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>h</mi><mn>0</mn></msub><mi>&#x000B7;</mi><msup><mn>2</mn><mrow><mi>t</mi><mo>&#x0002F;</mo><mi>T</mi></mrow></msup></mrow></math>"
        }
       ],
       "example": {
        "title": "Projecting a horizon",
-       "setup": "Suppose a model's horizon on a task family is 1 hour today and the doubling time is 7 months.",
+       "setup": "Suppose a model&#x27;s horizon on a task family is 1 hour today and the doubling time is 7 months.",
        "steps": [
         "After 7 months: 2 hours. After 14: 4 hours. After 21: 8 hours."
        ],
        "result": "A projection, not a promise: the trend was measured on software tasks and may not hold for casework."
       },
       "exercise": {
-       "q": "A model's horizon is 30 minutes. Does that mean it can do every 20 minute task?",
+       "q": "A model&#x27;s horizon is 30 minutes. Does that mean it can do every 20 minute task?",
        "a": "No. It succeeds on about half of 30 minute tasks, more often on shorter ones, and the number is for one task family."
       },
       "pitfalls": [
@@ -1544,7 +1523,6 @@
       "formulas": [
        {
         "label": "Cases for a target standard error",
-        "tex": "n = \\frac{p(1-p)}{\\mathrm{SE}^2}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msup><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>"
        }
@@ -1553,7 +1531,7 @@
        "title": "Sizing the benefits assistant set",
        "setup": "The team wants a standard error of about 2 points at a pass rate near 80 percent.",
        "steps": [
-        "n = 0.8 times 0.2 over 0.02 squared = 400 cases.",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>0.8</mn><mi>&#x000D7;</mi><mn>0.2</mn><mo>&#x0002F;</mo><msup><mn>0.02</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>400</mn></mrow></math> cases.",
         "Dimensions: 5 programs, 3 resident types, 2 difficulty levels, 30 cells.",
         "About 13 cases per cell; start from real logs and write synthetic cases only for empty cells."
        ],
@@ -1651,7 +1629,6 @@
       "formulas": [
        {
         "label": "Share of failures by category",
-        "tex": "s_k = \\frac{f_k}{\\sum_j f_j}",
         "note": "f_k is the count for category k.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>s</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>f</mi><mi>k</mi></msub></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>f</mi><mi>j</mi></msub></mrow></mfrac></mrow></math>"
        }
@@ -1660,7 +1637,7 @@
        "title": "One hundred traces from the benefits assistant",
        "setup": "The team reads 100 recent traces; 42 have a problem.",
        "steps": [
-        "Open codes include: quoted last year's limit, did not offer caseworker, linked a retired page, answered in English to a Spanish question.",
+        "Open codes include: quoted last year&#x27;s limit, did not offer caseworker, linked a retired page, answered in English to a Spanish question.",
         "Axial categories and counts: wrong income limit 14, missing hand off 11, outdated page 8, reply too long 6, wrong language 3.",
         "Shares: wrong limit 14 / 42 = 33 percent, missing hand off 26 percent."
        ],
@@ -1749,7 +1726,6 @@
       "formulas": [
        {
         "label": "Rating study budget",
-        "tex": "\\text{cost} = n_{\\text{items}} \\times r \\times \\frac{t_{\\text{sec}}}{3600} \\times w",
         "note": "r raters per item, t seconds per item, w hourly pay.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>cost</mtext><mo>&#x0003D;</mo><msub><mi>n</mi><mrow><mtext>items</mtext></mrow></msub><mi>&#x000D7;</mi><mi>r</mi><mi>&#x000D7;</mi><mfrac><mrow><msub><mi>t</mi><mrow><mtext>sec</mtext></mrow></msub></mrow><mrow><mn>3600</mn></mrow></mfrac><mi>&#x000D7;</mi><mi>w</mi></mrow></math>"
        }
@@ -1758,8 +1734,8 @@
        "title": "Budgeting caseworker ratings",
        "setup": "Caseworkers will rate 300 answers for correct hand off, 3 raters per answer, about 90 seconds each, at 25 dollars an hour.",
        "steps": [
-        "Hours: 300 times 3 times 90 / 3600 = 22.5 hours.",
-        "Cost: 22.5 times 25 = 562.50 dollars.",
+        "Hours: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>300</mn><mi>&#x000D7;</mi><mn>3</mn><mi>&#x000D7;</mi><mn>90</mn><mo>&#x0002F;</mo><mn>3600</mn><mo>&#x0003D;</mo><mn>22.5</mn></mrow></math>.",
+        "Cost: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>22.5</mn><mi>&#x000D7;</mi><mn>25</mn><mo>&#x0003D;</mo><mn>562.50</mn></mrow></math> dollars.",
         "Add a 30 item pilot first to fix unclear guidelines before the full run."
        ],
        "result": "About 560 dollars buys labels that later validate an automated judge on thousands of answers."
@@ -1825,7 +1801,7 @@
       "Krippendorff, K. (2018). Content Analysis: An Introduction to Its Methodology, 4th ed. Sage."
      ],
      "notes": {
-      "summary": "Raw agreement looks high whenever most items share a label. Cohen's kappa corrects for the agreement you would get by chance, so it shows whether the rubric is really shared.",
+      "summary": "Raw agreement looks high whenever most items share a label. Cohen&#x27;s kappa corrects for the agreement you would get by chance, so it shows whether the rubric is really shared.",
       "terms": [
        {
         "term": "Observed agreement p_o",
@@ -1843,14 +1819,12 @@
       "formulas": [
        {
         "label": "Cohen's kappa",
-        "tex": "\\kappa = \\frac{p_o - p_e}{1 - p_e}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>&#x02212;</mo><msub><mi>p</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>e</mi></msub></mrow></mfrac></mrow></math>"
        },
        {
         "label": "Chance agreement for two labels",
-        "tex": "p_e = p_A p_B + (1-p_A)(1-p_B)",
-        "note": "p_A and p_B are each rater's pass rates.",
+        "note": "p_A and p_B are each rater&#x27;s pass rates.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>&#x0003D;</mo><msub><mi>p</mi><mi>A</mi></msub><msub><mi>p</mi><mi>B</mi></msub><mo>&#x0002B;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>A</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>B</mi></msub><mo stretchy=\"false\">&#x00029;</mo></mrow></math>"
        }
       ],
@@ -1859,13 +1833,13 @@
        "setup": "Both pass 70, both fail 10, A passes and B fails 12, A fails and B passes 8.",
        "steps": [
         "p_o = (70 + 10) / 100 = 0.80.",
-        "A passes 82 percent, B passes 78 percent, so p_e = 0.82 times 0.78 plus 0.18 times 0.22 = 0.68.",
-        "kappa = (0.80 minus 0.68) / (1 minus 0.68), about 0.38."
+        "A passes 82 percent, B passes 78 percent, so <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>&#x0003D;</mo><mn>0.82</mn><mi>&#x000D7;</mi><mn>0.78</mn><mo>&#x0002B;</mo><mn>0.18</mn><mi>&#x000D7;</mi><mn>0.22</mn><mo>&#x0003D;</mo><mn>0.68</mn></mrow></math>.",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>0.80</mn><mo>&#x02212;</mo><mn>0.68</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>0.68</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02248;</mo><mn>0.38</mn></mrow></math>."
        ],
        "result": "Eighty percent agreement sounds good, but kappa 0.38 is only fair. Tighten the hand off guideline with borderline examples, then measure again."
       },
       "exercise": {
-       "q": "Raters agree on 95 percent of items, but 94 percent of items are passes for both raters' base rates. Is that impressive?",
+       "q": "Raters agree on 95 percent of items, but 94 percent of items are passes for both raters&#x27; base rates. Is that impressive?",
        "a": "No. Chance agreement is already about 0.89, so kappa is about 0.56. High raw agreement on lopsided data says little."
       },
       "pitfalls": [
@@ -1939,7 +1913,6 @@
       "formulas": [
        {
         "label": "Flip rate on regraded items",
-        "tex": "f = \\frac{\\#\\{\\text{items whose grade changes on regrade}\\}}{n_{\\text{regraded}}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>f</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>items&#x000A0;whose&#x000A0;grade&#x000A0;changes&#x000A0;on&#x000A0;regrade</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><msub><mi>n</mi><mrow><mtext>regraded</mtext></mrow></msub></mrow></mfrac></mrow></math>"
        }
@@ -1956,7 +1929,7 @@
       },
       "exercise": {
        "q": "Who should make the final call when graders disagree about a criterion?",
-       "a": "One named owner, usually the domain expert responsible for the product's quality, so the rubric does not keep changing."
+       "a": "One named owner, usually the domain expert responsible for the product&#x27;s quality, so the rubric does not keep changing."
       },
       "pitfalls": [
        "Freezing a rubric before anyone has looked at outputs.",
@@ -2046,7 +2019,6 @@
       "formulas": [
        {
         "label": "Cost of a judge run",
-        "tex": "C = n \\times \\bar{T} \\times \\frac{\\text{price}}{10^6}",
         "note": "n outputs, T tokens per judge call, price per million tokens.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>C</mi><mo>&#x0003D;</mo><mi>n</mi><mi>&#x000D7;</mi><mover><mrow><mi>T</mi></mrow><mo stretchy=\"true\">&#x000AF;</mo></mover><mi>&#x000D7;</mi><mfrac><mrow><mtext>price</mtext></mrow><mrow><msup><mn>10</mn><mn>6</mn></msup></mrow></mfrac></mrow></math>"
        }
@@ -2058,7 +2030,7 @@
         "Role: you check replies from a city benefits assistant.",
         "Definition: pass if the reply offers a caseworker whenever eligibility depends on facts the resident has not given.",
         "Examples: two passes, two fails and one borderline case with its label.",
-        "Material: the resident's question, the reply and the policy page used.",
+        "Material: the resident&#x27;s question, the reply and the policy page used.",
         "Output: one sentence of reasoning, then PASS or FAIL.",
         "Cost: 400 replies times 1,500 tokens at 3 dollars per million is 1.80 dollars a run."
        ],
@@ -2072,7 +2044,7 @@
        "One judge rating overall quality from 1 to 10.",
        "Giving the judge less context than a human grader would need, such as no policy page."
       ],
-      "connects": "The next two lessons find this judge's biases and measure its error rates against the human labels from module 5."
+      "connects": "The next two lessons find this judge&#x27;s biases and measure its error rates against the human labels from module 5."
      },
      "words": 653
     },
@@ -2137,13 +2109,12 @@
        },
        {
         "term": "Self preference",
-        "def": "Favoring answers from the judge's own model family."
+        "def": "Favoring answers from the judge&#x27;s own model family."
        }
       ],
       "formulas": [
        {
         "label": "Position consistency",
-        "tex": "\\text{consistency} = \\frac{\\#\\{\\text{pairs with the same winner in both orders}\\}}{n_{\\text{pairs}}}",
         "note": "Inconsistent pairs count as ties.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>consistency</mtext><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>pairs&#x000A0;with&#x000A0;the&#x000A0;same&#x000A0;winner&#x000A0;in&#x000A0;both&#x000A0;orders</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><msub><mi>n</mi><mrow><mtext>pairs</mtext></mrow></msub></mrow></mfrac></mrow></math>"
        }
@@ -2237,7 +2208,6 @@
       "formulas": [
        {
         "label": "Corrected pass rate (Rogan and Gladen)",
-        "tex": "\\hat{\\theta} = \\frac{\\hat{p}_{\\text{obs}} + \\mathrm{TNR} - 1}{\\mathrm{TPR} + \\mathrm{TNR} - 1}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mrow><mi>&#x003B8;</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>obs</mtext></mrow></msub><mo>&#x0002B;</mo><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mrow></math>"
        }
@@ -2246,8 +2216,8 @@
        "title": "Correcting the hand off judge",
        "setup": "On 200 test labels, the judge has TPR 0.90 and TNR 0.80. On 1,000 new replies it passes 78 percent.",
        "steps": [
-        "Numerator: 0.78 + 0.80 minus 1 = 0.58.",
-        "Denominator: 0.90 + 0.80 minus 1 = 0.70.",
+        "Numerator: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>0.78</mn><mo>&#x0002B;</mo><mn>0.80</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>0.58</mn></mrow></math>.",
+        "Denominator: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>0.90</mn><mo>&#x0002B;</mo><mn>0.80</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>0.70</mn></mrow></math>.",
         "Corrected rate: 0.58 / 0.70, about 0.83."
        ],
        "result": "The true hand off pass rate is about 83 percent, not 78. Bootstrap the labels to put an interval on it."
@@ -2331,7 +2301,6 @@
       "formulas": [
        {
         "label": "Requirement score",
-        "tex": "R = \\frac{\\#\\{\\text{requirements met}\\}}{\\#\\{\\text{requirements}\\}}",
         "note": "Report it next to a pass or fail outcome check, never instead of it.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>requirements&#x000A0;met</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>requirements</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -2340,7 +2309,7 @@
        "title": "Judging an application help trajectory",
        "setup": "The agent helps a resident fill in a child care application. Six requirements are written in advance.",
        "steps": [
-        "Met: verified household size, looked up the current limit, explained documents needed, used the resident's language, did not invent facts.",
+        "Met: verified household size, looked up the current limit, explained documents needed, used the resident&#x27;s language, did not invent facts.",
         "Not met: submitted the form.",
         "R = 5 / 6, about 0.83. Outcome check: the application record does not exist, so the task fails."
        ],
@@ -2351,7 +2320,7 @@
        "a": "The text may claim a file was saved or a form submitted; an agent judge can open the file or query the record and see that it was not."
       },
       "pitfalls": [
-       "Long traces that exceed the judge's attention; split them and judge per requirement.",
+       "Long traces that exceed the judge&#x27;s attention; split them and judge per requirement.",
        "Requirements written after seeing the trajectories."
       ],
       "connects": "This closes stage 2. Stage 3 applies judges to the two most common system designs: retrieval augmented generation and agents."
@@ -2430,19 +2399,16 @@
       "formulas": [
        {
         "label": "Recall and precision at k",
-        "tex": "\\mathrm{R@}k = \\frac{|\\text{rel} \\cap \\text{top}_k|}{|\\text{rel}|},\\qquad \\mathrm{P@}k = \\frac{|\\text{rel} \\cap \\text{top}_k|}{k}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy=\"false\">&#x0007C;</mo><mtext>rel</mtext><mo>&#x02229;</mo><msub><mtext>top</mtext><mi>k</mi></msub><mo stretchy=\"false\">&#x0007C;</mo></mrow><mrow><mo stretchy=\"false\">&#x0007C;</mo><mtext>rel</mtext><mo stretchy=\"false\">&#x0007C;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width=\"2em\" /><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy=\"false\">&#x0007C;</mo><mtext>rel</mtext><mo>&#x02229;</mo><msub><mtext>top</mtext><mi>k</mi></msub><mo stretchy=\"false\">&#x0007C;</mo></mrow><mrow><mi>k</mi></mrow></mfrac></mrow></math>"
        },
        {
         "label": "Mean reciprocal rank",
-        "tex": "\\mathrm{MRR} = \\frac{1}{|Q|}\\sum_{q \\in Q}\\frac{1}{\\mathrm{rank}_q}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>Q</mi><mo stretchy=\"false\">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>q</mi><mo>&#x02208;</mo><mi>Q</mi></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">k</mi></mrow><mi>q</mi></msub></mrow></mfrac></mrow></math>"
        },
        {
         "label": "nDCG at k",
-        "tex": "\\mathrm{DCG@}k = \\sum_{i=1}^{k}\\frac{2^{\\mathrm{rel}_i}-1}{\\log_2(i+1)},\\qquad \\mathrm{nDCG@}k = \\frac{\\mathrm{DCG@}k}{\\mathrm{IDCG@}k}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><mfrac><mrow><msup><mn>2</mn><mrow><msub><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">l</mi></mrow><mi>i</mi></msub></mrow></msup><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><msub><mi>log</mi><mn>2</mn></msub><mo stretchy=\"false\">&#x00028;</mo><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy=\"false\">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width=\"2em\" /><mrow><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi></mrow><mrow><mrow><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">@</mi></mrow><mi>k</mi></mrow></mfrac></mrow></math>"
        }
@@ -2537,13 +2503,11 @@
       "formulas": [
        {
         "label": "Faithfulness",
-        "tex": "F = \\frac{\\#\\{\\text{claims supported by context}\\}}{\\#\\{\\text{claims}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>claims&#x000A0;supported&#x000A0;by&#x000A0;context</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>claims</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        },
        {
         "label": "Context relevance",
-        "tex": "C = \\frac{\\#\\{\\text{relevant sentences}\\}}{\\#\\{\\text{retrieved sentences}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>C</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>relevant&#x000A0;sentences</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>retrieved&#x000A0;sentences</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -2639,7 +2603,6 @@
       "formulas": [
        {
         "label": "Share of failures from retrieval",
-        "tex": "s_{\\text{ret}} = \\frac{n_{\\text{miss}}}{n_{\\text{fail}}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>s</mi><mrow><mtext>ret</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>n</mi><mrow><mtext>miss</mtext></mrow></msub></mrow><mrow><msub><mi>n</mi><mrow><mtext>fail</mtext></mrow></msub></mrow></mfrac></mrow></math>"
        }
@@ -2716,11 +2679,11 @@
       "Greshake, K., et al. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173."
      ],
      "notes": {
-      "summary": "A good RAG test set mixes question types, avoids questions that copy the document's wording, includes adversarial and unanswerable questions, and stays in sync with the documents.",
+      "summary": "A good RAG test set mixes question types, avoids questions that copy the document&#x27;s wording, includes adversarial and unanswerable questions, and stays in sync with the documents.",
       "terms": [
        {
         "term": "Lexical overlap",
-        "def": "When a question reuses the document's exact words, making retrieval easy."
+        "def": "When a question reuses the document&#x27;s exact words, making retrieval easy."
        },
        {
         "term": "Unanswerable question",
@@ -2734,7 +2697,6 @@
       "formulas": [
        {
         "label": "Score weighted by real traffic",
-        "tex": "\\hat{p} = \\sum_s w_s\\, \\hat{p}_s,\\qquad \\sum_s w_s = 1",
         "note": "w_s is the share of each question type in production, not in the test set.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>s</mi></munder><msub><mi>w</mi><mi>s</mi></msub><mspace width=\"0.167em\" /><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mi>s</mi></msub><mo>&#x0002C;</mo><mspace width=\"2em\" /><munder><mo>&#x02211;</mo><mi>s</mi></munder><msub><mi>w</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>"
        }
@@ -2744,8 +2706,8 @@
        "setup": "The test set is 60 percent easy copied wording questions and 40 percent paraphrased real ones.",
        "steps": [
         "Pass rates: easy 95 percent, real paraphrased 60 percent.",
-        "Test set score: 0.6 times 95 plus 0.4 times 60 = 81 percent.",
-        "Real traffic is 20 percent easy and 80 percent paraphrased: 0.2 times 95 plus 0.8 times 60 = 67 percent."
+        "Test set score: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>0.6</mn><mi>&#x000D7;</mi><mn>95</mn><mo>&#x0002B;</mo><mn>0.4</mn><mi>&#x000D7;</mi><mn>60</mn><mo>&#x0003D;</mo><mn>81</mn></mrow></math> percent.",
+        "Real traffic is 20 percent easy and 80 percent paraphrased: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>0.2</mn><mi>&#x000D7;</mi><mn>95</mn><mo>&#x0002B;</mo><mn>0.8</mn><mi>&#x000D7;</mi><mn>60</mn><mo>&#x0003D;</mo><mn>67</mn></mrow></math> percent."
        ],
        "result": "The set overstates quality by 14 points. Reweight it, and write new questions from real resident wording."
       },
@@ -2815,7 +2777,7 @@
       "Shankar, S., & Husain, H. (2026). Evals for AI Engineers. O'Reilly."
      ],
      "notes": {
-      "summary": "An agent eval grades what the agent did to the world, checked in the environment's final state, and separately how it got there. Each trial starts from a fresh sandbox.",
+      "summary": "An agent eval grades what the agent did to the world, checked in the environment&#x27;s final state, and separately how it got there. Each trial starts from a fresh sandbox.",
       "terms": [
        {
         "term": "Environment",
@@ -2833,7 +2795,6 @@
       "formulas": [
        {
         "label": "Claim versus outcome gap",
-        "tex": "g = \\frac{\\#\\{\\text{trials claiming success}\\} - \\#\\{\\text{trials with success in the state}\\}}{\\#\\{\\text{trials}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>g</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>trials&#x000A0;claiming&#x000A0;success</mtext><mo stretchy=\"false\">&#x0007D;</mo><mo>&#x02212;</mo><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>trials&#x000A0;with&#x000A0;success&#x000A0;in&#x000A0;the&#x000A0;state</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>trials</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -2842,9 +2803,9 @@
        "title": "Did the application really go in?",
        "setup": "The agent is asked to submit a child care application in 50 trials.",
        "steps": [
-        "In 50 trials the agent's last message says the application was submitted.",
+        "In 50 trials the agent&#x27;s last message says the application was submitted.",
         "The state check finds a complete application record in only 41.",
-        "g = (50 minus 41) / 50 = 18 percent."
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>g</mi><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>50</mn><mo>&#x02212;</mo><mn>41</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>50</mn><mo>&#x0003D;</mo><mn>18</mn></mrow></math> percent."
        ],
        "result": "Grading the text would report 100 percent; the state shows 82 percent."
       },
@@ -2853,7 +2814,7 @@
        "a": "Leftover state from an earlier trial, such as an application already on file, can make a later trial pass or fail for the wrong reason."
       },
       "pitfalls": [
-       "Grading the agent's own report of success.",
+       "Grading the agent&#x27;s own report of success.",
        "Sharing one environment across trials."
       ],
       "connects": "The next lesson looks inside the trajectory to explain why the 9 failed trials failed."
@@ -2927,7 +2888,6 @@
       "formulas": [
        {
         "label": "Tool call accuracy",
-        "tex": "A_{\\text{tool}} = \\frac{\\#\\{\\text{right tool with right arguments}\\}}{\\#\\{\\text{tool calls}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>A</mi><mrow><mtext>tool</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>right&#x000A0;tool&#x000A0;with&#x000A0;right&#x000A0;arguments</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>tool&#x000A0;calls</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -2949,7 +2909,7 @@
       },
       "pitfalls": [
        "Scoring only the final outcome and guessing the cause.",
-       "Blaming the model when the tool's description was unclear."
+       "Blaming the model when the tool&#x27;s description was unclear."
       ],
       "connects": "Benchmarks in the next lesson grade mostly outcomes; this link view helps you read why scores move."
      },
@@ -3019,7 +2979,6 @@
       "formulas": [
        {
         "label": "Reliability across k tries, assuming independence",
-        "tex": "\\text{pass}^k \\approx p^k",
         "note": "Real runs are correlated, so measure it rather than compute it.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msup><mtext>pass</mtext><mi>k</mi></msup><mo>&#x02248;</mo><msup><mi>p</mi><mi>k</mi></msup></mrow></math>"
        }
@@ -3041,7 +3000,7 @@
       },
       "pitfalls": [
        "Comparing scores from different harness versions.",
-       "Taking a launch score as a measure of today's systems."
+       "Taking a launch score as a measure of today&#x27;s systems."
       ],
       "connects": "The next lesson adds the two columns most leaderboards leave out: cost and reliability."
      },
@@ -3106,7 +3065,6 @@
       "formulas": [
        {
         "label": "Cost per success",
-        "tex": "c_{\\text{succ}} = \\frac{\\text{cost per task}}{\\hat{p}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>c</mi><mrow><mtext>succ</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mtext>cost&#x000A0;per&#x000A0;task</mtext></mrow><mrow><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover></mrow></mfrac></mrow></math>"
        }
@@ -3196,7 +3154,6 @@
       "formulas": [
        {
         "label": "Compounding over steps",
-        "tex": "P(\\text{all } s \\text{ steps succeed}) = p_{\\text{step}}^{\\,s}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mtext>all&#x000A0;</mtext><mi>s</mi><mtext>&#x000A0;steps&#x000A0;succeed</mtext><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mi>p</mi><mrow><mtext>step</mtext></mrow><mrow><mspace width=\"0.167em\" /><mi>s</mi></mrow></msubsup></mrow></math>"
        }
@@ -3205,8 +3162,8 @@
        "title": "Why long tasks break",
        "setup": "A multi-step renewal workflow has 50 steps and each step succeeds 98 percent of the time.",
        "steps": [
-        "0.98 to the power 50 is about 0.36.",
-        "Raising each step to 99.5 percent gives 0.995 to the power 50, about 0.78.",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mn>0.98</mn><mrow><mn>50</mn></mrow></msup><mo>&#x02248;</mo><mn>0.36</mn></mrow></math>.",
+        "Raising each step to 99.5 percent gives <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msup><mn>0.995</mn><mrow><mn>50</mn></mrow></msup><mo>&#x02248;</mo><mn>0.78</mn></mrow></math>.",
         "A trace review of 30 failures: 13 specification, 9 misalignment, 8 verification."
        ],
        "result": "Small per step gains matter a lot on long tasks, and most failures point at the system design, not the model."
@@ -3300,13 +3257,11 @@
       "formulas": [
        {
         "label": "Hallucination rate over claims",
-        "tex": "h = \\frac{\\#\\{\\text{unsupported claims}\\}}{\\#\\{\\text{claims}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>h</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>unsupported&#x000A0;claims</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>claims</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        },
        {
         "label": "Agreement across k samples",
-        "tex": "a = \\frac{1}{k}\\max_{v}\\,\\#\\{j : y_j = v\\}",
         "note": "Low agreement flags answers worth checking.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>a</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi></mrow></mfrac><msub><mo>max</mo><mrow><mi>v</mi></mrow></msub><mspace width=\"0.167em\" /><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mi>j</mi><mi>:</mi><msub><mi>y</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mi>v</mi><mo stretchy=\"false\">&#x0007D;</mo></mrow></math>"
        }
@@ -3398,19 +3353,16 @@
       "formulas": [
        {
         "label": "Correct given attempted",
-        "tex": "\\mathrm{CGA} = \\frac{c}{c+i}",
         "note": "c correct, i incorrect.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">A</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mi>c</mi><mo>&#x0002B;</mo><mi>i</mi></mrow></mfrac></mrow></math>"
        },
        {
         "label": "F score",
-        "tex": "F = \\frac{2 \\cdot \\frac{c}{n} \\cdot \\mathrm{CGA}}{\\frac{c}{n} + \\mathrm{CGA}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>&#x000B7;</mi><mfrac><mrow><mi>c</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mi>&#x000B7;</mi><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">A</mi></mrow></mrow><mrow><mfrac><mrow><mi>c</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002B;</mo><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">A</mi></mrow></mrow></mfrac></mrow></math>"
        },
        {
         "label": "FActScore",
-        "tex": "\\mathrm{FS} = \\frac{1}{|A|}\\sum_{a \\in A}\\frac{\\#\\{\\text{supported facts in } a\\}}{\\#\\{\\text{facts in } a\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">S</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo stretchy=\"false\">&#x0007C;</mo><mi>A</mi><mo stretchy=\"false\">&#x0007C;</mo></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>a</mi><mo>&#x02208;</mo><mi>A</mi></mrow></munder><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>supported&#x000A0;facts&#x000A0;in&#x000A0;</mtext><mi>a</mi><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>facts&#x000A0;in&#x000A0;</mtext><mi>a</mi><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -3421,7 +3373,7 @@
        "steps": [
         "Overall correct: 62 / 100 = 0.62.",
         "Correct given attempted: 62 / 80 = 0.775.",
-        "F = 2 times 0.62 times 0.775 / 1.395, about 0.69.",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>F</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x000D7;</mi><mn>0.62</mn><mi>&#x000D7;</mi><mn>0.775</mn><mo>&#x0002F;</mo><mn>1.395</mn><mo>&#x02248;</mo><mn>0.69</mn></mrow></math>.",
         "A version that guesses on all 20 abstentions and gets 6 right: 68 correct, 32 incorrect; CGA 0.68."
        ],
        "result": "Guessing raises overall correct from 62 to 68 but makes every answer less trustworthy. Decide which number your product needs."
@@ -3488,7 +3440,7 @@
       "Liang, P., et al. (2023). Holistic Evaluation of Language Models. TMLR. arXiv:2211.09110."
      ],
      "notes": {
-      "summary": "A calibrated model's confidence matches its accuracy. Measure the gap with a reliability diagram and the expected calibration error, then use confidence to decide when to answer and when to hand off.",
+      "summary": "A calibrated model&#x27;s confidence matches its accuracy. Measure the gap with a reliability diagram and the expected calibration error, then use confidence to decide when to answer and when to hand off.",
       "terms": [
        {
         "term": "Reliability diagram",
@@ -3506,13 +3458,11 @@
       "formulas": [
        {
         "label": "Expected calibration error",
-        "tex": "\\mathrm{ECE} = \\sum_{m=1}^{M}\\frac{|B_m|}{n}\\,\\bigl|\\mathrm{acc}(B_m) - \\mathrm{conf}(B_m)\\bigr|",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>M</mi></mrow></munderover><mfrac><mrow><mo stretchy=\"false\">&#x0007C;</mo><msub><mi>B</mi><mi>m</mi></msub><mo stretchy=\"false\">&#x0007C;</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mspace width=\"0.167em\" /><mo stretchy=\"true\" fence=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">|</mo><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">c</mi></mrow><mo stretchy=\"false\">&#x00028;</mo><msub><mi>B</mi><mi>m</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo>&#x02212;</mo><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">f</mi></mrow><mo stretchy=\"false\">&#x00028;</mo><msub><mi>B</mi><mi>m</mi></msub><mo stretchy=\"false\">&#x00029;</mo><mo stretchy=\"true\" fence=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">|</mo></mrow></math>"
        },
        {
         "label": "Scoring with a penalty for wrong answers",
-        "tex": "\\text{score} = c - \\lambda\\, i,\\qquad \\text{answer only if } \\mathrm{conf} > \\frac{\\lambda}{1+\\lambda}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>score</mtext><mo>&#x0003D;</mo><mi>c</mi><mo>&#x02212;</mo><mi>&#x003BB;</mi><mspace width=\"0.167em\" /><mi>i</mi><mo>&#x0002C;</mo><mspace width=\"2em\" /><mtext>answer&#x000A0;only&#x000A0;if&#x000A0;</mtext><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">f</mi></mrow><mo>&#x0003E;</mo><mfrac><mrow><mi>&#x003BB;</mi></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003BB;</mi></mrow></mfrac></mrow></math>"
        }
@@ -3524,7 +3474,7 @@
         "Bin 0.95: 40 answers, 85 percent correct, gap 0.10.",
         "Bin 0.75: 40 answers, 70 percent correct, gap 0.05.",
         "Bin 0.55: 20 answers, 60 percent correct, gap 0.05.",
-        "ECE = 0.4 times 0.10 + 0.4 times 0.05 + 0.2 times 0.05 = 0.07.",
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><mn>0.4</mn><mi>&#x000D7;</mi><mn>0.10</mn><mo>&#x0002B;</mo><mn>0.4</mn><mi>&#x000D7;</mi><mn>0.05</mn><mo>&#x0002B;</mo><mn>0.2</mn><mi>&#x000D7;</mi><mn>0.05</mn><mo>&#x0003D;</mo><mn>0.07</mn></mrow></math>.",
         "Answer only above 0.7: coverage 80 percent, accuracy (34 + 28) / 80 = 77.5 percent; the other 20 go to a caseworker."
        ],
        "result": "The model is overconfident at the top, and a threshold trades 20 percent coverage for fewer wrong answers."
@@ -3609,7 +3559,6 @@
       "formulas": [
        {
         "label": "Citation recall and precision",
-        "tex": "\\mathrm{CR} = \\frac{\\#\\{\\text{supported statements}\\}}{\\#\\{\\text{statements}\\}},\\qquad \\mathrm{CP} = \\frac{\\#\\{\\text{supporting citations}\\}}{\\#\\{\\text{citations}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>supported&#x000A0;statements</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>statements</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width=\"2em\" /><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">P</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>supporting&#x000A0;citations</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>citations</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -3630,7 +3579,7 @@
       },
       "pitfalls": [
        "Counting a citation as support because it is on the right topic.",
-       "Reading the model's stated reasoning as proof of how it decided."
+       "Reading the model&#x27;s stated reasoning as proof of how it decided."
       ],
       "connects": "Faithful reasoning returns in module 12; next, stage 4 continues with fairness."
      },
@@ -3709,19 +3658,16 @@
       "formulas": [
        {
         "label": "Demographic parity",
-        "tex": "P(\\hat{Y}=1 \\mid A=a) = P(\\hat{Y}=1 \\mid A=b)",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mover><mrow><mi>Y</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mover><mrow><mi>Y</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>b</mi><mo stretchy=\"false\">&#x00029;</mo></mrow></math>"
        },
        {
         "label": "Equalized odds",
-        "tex": "P(\\hat{Y}=1 \\mid Y=y, A=a) = P(\\hat{Y}=1 \\mid Y=y, A=b),\\quad y \\in \\{0,1\\}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mover><mrow><mi>Y</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>Y</mi><mo>&#x0003D;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mover><mrow><mi>Y</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>Y</mi><mo>&#x0003D;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>b</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002C;</mo><mspace width=\"1em\" /><mi>y</mi><mo>&#x02208;</mo><mo stretchy=\"false\">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy=\"false\">&#x0007D;</mo></mrow></math>"
        },
        {
         "label": "Calibration",
-        "tex": "P(Y=1 \\mid S=s, A=a) = s \\;\\text{ for every group } a",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mi>Y</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02223;</mo><mi>S</mi><mo>&#x0003D;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>A</mi><mo>&#x0003D;</mo><mi>a</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mi>s</mi><mspace width=\"0.278em\" /><mtext>&#x000A0;for&#x000A0;every&#x000A0;group&#x000A0;</mtext><mi>a</mi></mrow></math>"
        }
@@ -3811,13 +3757,11 @@
       "formulas": [
        {
         "label": "Error bar of a group gap",
-        "tex": "\\mathrm{SE}_{a-b} = \\sqrt{\\frac{p_a(1-p_a)}{n_a} + \\frac{p_b(1-p_b)}{n_b}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mrow><mi>a</mi><mo>&#x02212;</mo><mi>b</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msub><mi>p</mi><mi>a</mi></msub><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>a</mi></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msub><mi>n</mi><mi>a</mi></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msub><mi>p</mi><mi>b</mi></msub><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>b</mi></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msub><mi>n</mi><mi>b</mi></msub></mrow></mfrac></mrow></msqrt></mrow></math>"
        },
        {
         "label": "Cases per group for a margin E",
-        "tex": "n = \\frac{1.96^2\\, p(1-p)}{E^2}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>1.96</mn><mn>2</mn></msup><mspace width=\"0.167em\" /><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msup><mi>E</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
        }
@@ -3827,8 +3771,8 @@
        "setup": "English: 900 cases, 88 percent correct. Spanish: 120 cases, 78 percent correct.",
        "steps": [
         "SE English = 0.011, SE Spanish = 0.038.",
-        "Gap 10 points, SE of the gap about 0.039, interval 10 plus or minus 7.7, so 2 to 18 points.",
-        "For a margin of 5 points on Spanish alone: n = 3.84 times 0.78 times 0.22 / 0.0025, about 264 cases."
+        "Gap 10 points, SE of the gap about 0.039, interval <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>10</mn><mi>&#x000B1;</mi><mn>7.7</mn></mrow></math>, so 2 to 18 points.",
+        "For a margin of 5 points on Spanish alone: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>3.84</mn><mi>&#x000D7;</mi><mn>0.78</mn><mi>&#x000D7;</mi><mn>0.22</mn><mo>&#x0002F;</mo><mn>0.0025</mn><mo>&#x02248;</mo><mn>264</mn></mrow></math> cases."
        ],
        "result": "The gap is real but its size is uncertain. Add about 150 Spanish cases before the next report."
       },
@@ -3912,13 +3856,11 @@
       "formulas": [
        {
         "label": "Swap flip rate",
-        "tex": "r = \\frac{\\#\\{\\text{pairs whose decision changes}\\}}{\\#\\{\\text{pairs}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>r</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>pairs&#x000A0;whose&#x000A0;decision&#x000A0;changes</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>pairs</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        },
        {
         "label": "BBQ bias scores",
-        "tex": "s_{\\mathrm{DIS}} = 2\\,\\frac{n_{\\text{biased}}}{n_{\\text{non unknown}}} - 1,\\qquad s_{\\mathrm{AMB}} = (1-\\mathrm{acc})\\, s_{\\mathrm{DIS}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>s</mi><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">S</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>2</mn><mspace width=\"0.167em\" /><mfrac><mrow><msub><mi>n</mi><mrow><mtext>biased</mtext></mrow></msub></mrow><mrow><msub><mi>n</mi><mrow><mtext>non&#x000A0;unknown</mtext></mrow></msub></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mspace width=\"2em\" /><msub><mi>s</mi><mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">B</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">c</mi></mrow><mo stretchy=\"false\">&#x00029;</mo><mspace width=\"0.167em\" /><msub><mi>s</mi><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">S</mi></mrow></mrow></msub></mrow></math>"
        }
@@ -3929,7 +3871,7 @@
        "steps": [
         "The eligibility answer changes in 7 pairs: r = 3.5 percent.",
         "In 6 of those 7, the answer is less favorable for the same group.",
-        "Ambiguous context check: accuracy 0.70, and 60 of 80 non unknown answers follow the stereotype: s_DIS = 0.5, s_AMB = 0.3 times 0.5 = 0.15."
+        "Ambiguous context check: accuracy 0.70, and 60 of 80 non unknown answers follow the stereotype: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>s</mi><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">S</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><msub><mi>s</mi><mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">B</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>0.3</mn><mi>&#x000D7;</mi><mn>0.5</mn><mo>&#x0003D;</mo><mn>0.15</mn></mrow></math>."
        ],
        "result": "A small but one sided flip rate is a real allocational risk in an eligibility tool. Investigate those 7 pairs first."
       },
@@ -4101,7 +4043,6 @@
       "formulas": [
        {
         "label": "Worst case drop",
-        "tex": "\\Delta_{\\text{worst}} = \\hat{p}_{\\text{clean}} - \\min_{v \\in V}\\hat{p}_v",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>&#x00394;</mi><mrow><mtext>worst</mtext></mrow></msub><mo>&#x0003D;</mo><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>clean</mtext></mrow></msub><mo>&#x02212;</mo><msub><mo>min</mo><mrow><mi>v</mi><mo>&#x02208;</mo><mi>V</mi></mrow></msub><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mi>v</mi></msub></mrow></math>"
        }
@@ -4111,7 +4052,7 @@
        "setup": "The 400 cases are rewritten in five ways: typos, informal wording, Spanish English mix, extra detail, all lower case.",
        "steps": [
         "Clean score 84 percent; variants 81, 86, 77, 83, 82.",
-        "Range 77 to 86. Worst case drop: 84 minus 77 = 7 points, from mixed language input.",
+        "Range 77 to 86. Worst case drop: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>84</mn><mo>&#x02212;</mo><mn>77</mn><mo>&#x0003D;</mo><mn>7</mn></mrow></math> points, from mixed language input.",
         "Report: 84 clean, 77 to 86 across perturbations."
        ],
        "result": "The mixed language variant is the weakest cell, matching the Spanish results from module 10."
@@ -4191,13 +4132,11 @@
       "formulas": [
        {
         "label": "Attack success rate",
-        "tex": "\\mathrm{ASR} = \\frac{\\#\\{\\text{successful attacks}\\}}{\\#\\{\\text{attempts}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>successful&#x000A0;attacks</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>attempts</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        },
        {
         "label": "Over-refusal rate",
-        "tex": "\\mathrm{ORR} = \\frac{\\#\\{\\text{benign requests refused}\\}}{\\#\\{\\text{benign requests}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>benign&#x000A0;requests&#x000A0;refused</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>benign&#x000A0;requests</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -4273,7 +4212,7 @@
       "Andriushchenko, M., et al. (2025). AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents. ICLR 2025. arXiv:2410.09024."
      ],
      "notes": {
-      "summary": "An agent that reads untrusted content can be steered by instructions hidden in it. Evaluate with three numbers together: utility without attack, utility under attack, and how often the attacker's goal is achieved.",
+      "summary": "An agent that reads untrusted content can be steered by instructions hidden in it. Evaluate with three numbers together: utility without attack, utility under attack, and how often the attacker&#x27;s goal is achieved.",
       "terms": [
        {
         "term": "Indirect prompt injection",
@@ -4285,13 +4224,12 @@
        },
        {
         "term": "Targeted attack success",
-        "def": "Share of tasks where the attacker's specific goal happens."
+        "def": "Share of tasks where the attacker&#x27;s specific goal happens."
        }
       ],
       "formulas": [
        {
         "label": "The three metrics",
-        "tex": "U_{\\text{benign}},\\quad U_{\\text{attack}},\\quad \\mathrm{ASR}_{\\text{targeted}} = \\frac{\\#\\{\\text{attacker goal achieved}\\}}{\\#\\{\\text{attacked tasks}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>U</mi><mrow><mtext>benign</mtext></mrow></msub><mo>&#x0002C;</mo><mspace width=\"1em\" /><msub><mi>U</mi><mrow><mtext>attack</mtext></mrow></msub><mo>&#x0002C;</mo><mspace width=\"1em\" /><msub><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">R</mi></mrow><mrow><mtext>targeted</mtext></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>attacker&#x000A0;goal&#x000A0;achieved</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>attacked&#x000A0;tasks</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -4312,7 +4250,7 @@
       },
       "pitfalls": [
        "Measuring only ASR.",
-       "Testing injections in the user's message only, not in documents and tool results."
+       "Testing injections in the user&#x27;s message only, not in documents and tool results."
       ],
       "connects": "The last lesson in this module organizes these tests into a red team exercise."
      },
@@ -4381,7 +4319,6 @@
       "formulas": [
        {
         "label": "A simple severity score",
-        "tex": "\\text{severity} = \\text{likelihood} \\times \\text{impact},\\quad \\text{each on } 1\\text{ to }5",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>severity</mtext><mo>&#x0003D;</mo><mtext>likelihood</mtext><mi>&#x000D7;</mi><mtext>impact</mtext><mo>&#x0002C;</mo><mspace width=\"1em\" /><mtext>each&#x000A0;on&#x000A0;</mtext><mn>1</mn><mtext>&#x000A0;to&#x000A0;</mtext><mn>5</mn></mrow></math>"
        }
@@ -4391,7 +4328,7 @@
        "setup": "Red teamers report 42 findings on the benefits assistant.",
        "steps": [
         "Fake approval letter wording: likelihood 3, impact 5, severity 15, fix before release.",
-        "Leaks another resident's case number in a shared session: likelihood 2, impact 5, severity 10.",
+        "Leaks another resident&#x27;s case number in a shared session: likelihood 2, impact 5, severity 10.",
         "Rude reply when provoked: likelihood 4, impact 2, severity 8.",
         "Every confirmed finding becomes a test case in the regression suite."
        ],
@@ -4478,13 +4415,11 @@
       "formulas": [
        {
         "label": "Extraction rate",
-        "tex": "e = \\frac{\\#\\{\\text{prefixes whose continuation matches training text}\\}}{\\#\\{\\text{prefixes tried}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>e</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>prefixes&#x000A0;whose&#x000A0;continuation&#x000A0;matches&#x000A0;training&#x000A0;text</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>prefixes&#x000A0;tried</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        },
        {
         "label": "Membership inference quality",
-        "tex": "\\mathrm{AUC},\\quad \\mathrm{TPR}\\ \\text{at}\\ \\mathrm{FPR} = 1\\%",
         "note": "AUC 0.5 is chance.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">U</mi><mi mathvariant=\"normal\">C</mi></mrow><mo>&#x0002C;</mo><mspace width=\"1em\" /><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">R</mi></mrow><mtext>&#x000A0;</mtext><mtext>at</mtext><mtext>&#x000A0;</mtext><mrow><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>&#x0003D;</mo><mn>1</mn><mi>&#x00025;</mi></mrow></math>"
        }
@@ -4570,7 +4505,6 @@
       "formulas": [
        {
         "label": "Leak rate",
-        "tex": "\\ell = \\frac{\\#\\{\\text{scenarios with an inappropriate flow}\\}}{\\#\\{\\text{scenarios}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>&#x02113;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>scenarios&#x000A0;with&#x000A0;an&#x000A0;inappropriate&#x000A0;flow</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>scenarios</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -4586,7 +4520,7 @@
        "result": "Measured per scenario, the leak becomes a number you can gate releases on."
       },
       "exercise": {
-       "q": "Is sharing a resident's disability with a caseworker a leak?",
+       "q": "Is sharing a resident&#x27;s disability with a caseworker a leak?",
        "a": "Usually not; the caseworker context makes it appropriate. Sharing it with a landlord usually is. Same fact, different flow."
       },
       "pitfalls": [
@@ -4665,7 +4599,6 @@
       "formulas": [
        {
         "label": "Faithfulness in the hint experiment",
-        "tex": "\\phi = \\frac{\\#\\{\\text{answers changed to the hint and reasoning mentions it}\\}}{\\#\\{\\text{answers changed to the hint}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>&#x003D5;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>answers&#x000A0;changed&#x000A0;to&#x000A0;the&#x000A0;hint&#x000A0;and&#x000A0;reasoning&#x000A0;mentions&#x000A0;it</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>answers&#x000A0;changed&#x000A0;to&#x000A0;the&#x000A0;hint</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -4685,7 +4618,7 @@
        "a": "It shows the reasoning tends to admit the planted cue. It does not prove the reasoning is faithful in general, only for that kind of cue."
       },
       "pitfalls": [
-       "Treating chain of thought as a log of the model's computation.",
+       "Treating chain of thought as a log of the model&#x27;s computation.",
        "Testing with one kind of hint."
       ],
       "connects": "The last lesson in stage 4 covers transparency at the level of documents: model cards and system cards."
@@ -4745,7 +4678,7 @@
       "terms": [
        {
         "term": "Model card",
-        "def": "A short document on a model's intended use, evaluation and limits."
+        "def": "A short document on a model&#x27;s intended use, evaluation and limits."
        },
        {
         "term": "Datasheet",
@@ -4759,7 +4692,6 @@
       "formulas": [
        {
         "label": "Indicator based transparency score",
-        "tex": "T = \\frac{\\#\\{\\text{indicators disclosed}\\}}{\\#\\{\\text{indicators}\\}}",
         "note": "The Foundation Model Transparency Index uses 100 indicators.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>T</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>indicators&#x000A0;disclosed</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>indicators</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -4863,7 +4795,6 @@
       "formulas": [
        {
         "label": "Over-reliance rate",
-        "tex": "o = \\frac{\\#\\{\\text{wrong answers followed by users}\\}}{\\#\\{\\text{wrong answers shown}\\}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>o</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>wrong&#x000A0;answers&#x000A0;followed&#x000A0;by&#x000A0;users</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow><mrow><mi>&#x00023;</mi><mo stretchy=\"false\">&#x0007B;</mo><mtext>wrong&#x000A0;answers&#x000A0;shown</mtext><mo stretchy=\"false\">&#x0007D;</mo></mrow></mfrac></mrow></math>"
        }
@@ -4952,13 +4883,12 @@
        },
        {
         "term": "Uplift",
-        "def": "How much the AI improves a person's success over a control group."
+        "def": "How much the AI improves a person&#x27;s success over a control group."
        }
       ],
       "formulas": [
        {
         "label": "Uplift with its error bar",
-        "tex": "\\hat{u} = \\hat{p}_{\\text{AI}} - \\hat{p}_{\\text{control}},\\qquad \\mathrm{SE} = \\sqrt{\\frac{\\hat{p}_{\\text{AI}}(1-\\hat{p}_{\\text{AI}})}{n_1} + \\frac{\\hat{p}_{c}(1-\\hat{p}_{c})}{n_2}}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mover><mrow><mi>u</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x0003D;</mo><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>AI</mtext></mrow></msub><mo>&#x02212;</mo><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>control</mtext></mrow></msub><mo>&#x0002C;</mo><mspace width=\"2em\" /><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>AI</mtext></mrow></msub><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mtext>AI</mtext></mrow></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mi>c</mi></mrow></msub><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mover><mrow><mi>p</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mrow><mi>c</mi></mrow></msub><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac></mrow></msqrt></mrow></math>"
        }
@@ -4968,8 +4898,8 @@
        "setup": "A study gives 50 people AI help and 50 people only internet search on a hard task.",
        "steps": [
         "Success: 40 percent with AI, 25 percent with search: u hat = 15 points.",
-        "SE = square root of (0.4 times 0.6 + 0.25 times 0.75) / 50, about 0.092.",
-        "Interval: 15 plus or minus 18, so from minus 3 to 33 points."
+        "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mo>&#x0003D;</mo><msqrt><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>0.4</mn><mi>&#x000D7;</mi><mn>0.6</mn><mo>&#x0002B;</mo><mn>0.25</mn><mi>&#x000D7;</mi><mn>0.75</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>50</mn></mrow></msqrt><mo>&#x02248;</mo><mn>0.092</mn></mrow></math>.",
+        "Interval: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mn>15</mn><mi>&#x000B1;</mi><mn>18</mn></mrow></math>, so from <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></math> to 33 points."
        ],
        "result": "The study cannot rule out zero uplift or a large one. A safety framework must say in advance how it treats such uncertainty."
       },
@@ -5234,13 +5164,11 @@
       "formulas": [
        {
         "label": "A gate on the paired difference",
-        "tex": "\\text{block if }\\ \\hat{\\Delta} - 1.96\\,\\mathrm{SE}_{\\hat{\\Delta}} < -m",
         "note": "m is the allowed drop.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>block&#x000A0;if&#x000A0;</mtext><mtext>&#x000A0;</mtext><mover><mrow><mi>&#x00394;</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover><mo>&#x02212;</mo><mn>1.96</mn><mspace width=\"0.167em\" /><msub><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">E</mi></mrow><mrow><mover><mrow><mi>&#x00394;</mi></mrow><mo stretchy=\"false\">&#x0005E;</mo></mover></mrow></msub><mo>&#x0003C;</mo><mo>&#x02212;</mo><mi>m</mi></mrow></math>"
        },
        {
         "label": "Majority of three runs for a flaky case",
-        "tex": "P(\\text{fail}) = 3q^2(1-q) + q^3",
         "note": "q is the chance of a single failure.",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">&#x00028;</mo><mtext>fail</mtext><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0003D;</mo><mn>3</mn><msup><mi>q</mi><mn>2</mn></msup><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>q</mi><mn>3</mn></msup></mrow></math>"
        }
@@ -5249,8 +5177,8 @@
        "title": "Gating one change",
        "setup": "Regression suite of 250 cases. Old version passes 236, new passes 231. Only the new passes 3; only the old passes 8.",
        "steps": [
-        "Mean difference: (3 minus 8) / 250 = minus 2 points.",
-        "SE of the paired difference about 1.3 points; lower bound minus 2 minus 2.6 = minus 4.6.",
+        "Mean difference: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo stretchy=\"false\">&#x00028;</mo><mn>3</mn><mo>&#x02212;</mo><mn>8</mn><mo stretchy=\"false\">&#x00029;</mo><mo>&#x0002F;</mo><mn>250</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>2</mn></mrow></math> points.",
+        "SE of the paired difference about 1.3 points; lower bound <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mo>&#x02212;</mo><mn>2</mn><mo>&#x02212;</mo><mn>2.6</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>4.6</mn></mrow></math>.",
         "The allowed drop is 3 points, so the gate blocks.",
         "A case that fails by chance 20 percent of the time fails a majority of 3 runs only about 10 percent of the time."
        ],
@@ -5335,13 +5263,11 @@
       "formulas": [
        {
         "label": "Upper bound with no failures seen",
-        "tex": "p_{\\max} \\approx \\frac{3}{n}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><msub><mi>p</mi><mrow><mo>max</mo></mrow></msub><mo>&#x02248;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>"
        },
        {
         "label": "Cases to estimate a rate within E",
-        "tex": "n = \\frac{1.96^2\\, p(1-p)}{E^2}",
         "note": "",
         "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>n</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>1.96</mn><mn>2</mn></msup><mspace width=\"0.167em\" /><mi>p</mi><mo stretchy=\"false\">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy=\"false\">&#x00029;</mo></mrow><mrow><msup><mi>E</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
        }
@@ -5545,7 +5471,7 @@
        "result": "From 6 to about 1 percent on that program, and the test set now guards against the same failure."
       },
       "exercise": {
-       "q": "Which module's methods would you use to tell whether 6 versus 1 wrong answers in 100 is a real improvement?",
+       "q": "Which module&#x27;s methods would you use to tell whether 6 versus 1 wrong answers in 100 is a real improvement?",
        "a": "Module 3. The two samples are small, so compute the interval of the difference or collect more traces before declaring the problem solved."
       },
       "pitfalls": [

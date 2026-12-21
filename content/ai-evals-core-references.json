@@ -1,0 +1,14 @@
+[
+ "Wallach, H., et al. (2025). Position: Evaluating Generative AI Systems Is a Social Science Measurement Challenge. ICML 2025. arXiv:2502.00561.",
+ "Adcock, R., & Collier, D. (2001). Measurement Validity: A Shared Standard for Qualitative and Quantitative Research. American Political Science Review, 95(3).",
+ "Efron, B., & Tibshirani, R. (1993). An Introduction to the Bootstrap. Chapman & Hall.",
+ "Miller, E. (2024). Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. arXiv:2411.00640.",
+ "Liang, P., et al. (2022). Holistic Evaluation of Language Models. arXiv:2211.09110.",
+ "Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 2023. arXiv:2306.05685.",
+ "Barocas, S., Hardt, M., & Narayanan, A. (2023). Fairness and Machine Learning: Limitations and Opportunities. MIT Press. https://fairmlbook.org/",
+ "Kleinberg, J., Mullainathan, S., & Raghavan, M. (2017). Inherent Trade-Offs in the Fair Determination of Risk Scores. ITCS 2017. arXiv:1609.05807.",
+ "Carlini, N., et al. (2021). Extracting Training Data from Large Language Models. USENIX Security 2021. arXiv:2012.07805.",
+ "Weidinger, L., et al. (2023). Sociotechnical Safety Evaluation of Generative AI Systems. arXiv:2310.11986.",
+ "NIST (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). NIST AI 100-1. https://doi.org/10.6028/NIST.AI.100-1",
+ "Kohavi, R., Tang, D., & Xu, Y. (2020). Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing. Cambridge University Press."
+]
