@@ -6,7 +6,8 @@ import { aiEvalsCourse } from "@/lib/teaching-catalog";
 import {
   aiEvalsCover, aiEvalsInstructor, aiEvalsModules, findModule, moduleJsonLd, moduleHref, moduleMinutes, splitReference, videoFile, videoMinutes,
 } from "@/lib/ai-evals-course";
-import { moduleStory, stageNumber, stageOf } from "@/lib/ai-evals-storyline";
+import { moduleOpener, moduleStory, stageNumber, stageOf } from "@/lib/ai-evals-storyline";
+import { OpenerVideo } from "../OpenerVideo";
 import { CourseMap } from "../CourseMap";
 
 type Props = { params: Promise<{ module: string }> };
@@ -43,6 +44,7 @@ export default async function ModulePage({ params }: Props) {
   const next = aiEvalsModules[i + 1];
   const story = moduleStory[m.number];
   const stage = stageOf(m.number);
+  const opener = moduleOpener(m.number);
 
   return (
     <CoursePageFrame title={aiEvalsCourse.title} href={aiEvalsCourse.href}>
@@ -59,6 +61,11 @@ export default async function ModulePage({ params }: Props) {
             <p className="mt-4"><strong>The question.</strong> {story.question}</p>
             <p className="mt-2"><strong>Builds on.</strong> {story.buildsOn}</p>
             <p className="mt-2"><strong>In the running example.</strong> {story.example}</p>
+            {opener && (
+              <div className="mt-5">
+                <OpenerVideo video={opener} title={`Module ${m.number} opener: ${m.title}`} label="Watch first: module opener" />
+              </div>
+            )}
           </section>
           <p className="mt-3 text-sm text-slate-500">{m.videos.length} videos · about {Math.round(moduleMinutes(m))} min of video</p>
           <nav aria-label="Topics in this module" className="mt-6">
