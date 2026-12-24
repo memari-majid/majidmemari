@@ -35,7 +35,7 @@ export const aiEvalsCourse = {
 
 export const aiMeasurementCourse = {
   id: "ai-measurement",
-  title: "The Science of Measuring AI",
+  title: "Foundations of AI Evaluation",
   summary: "An animated course on ability, reliability, validity and the use of AI evaluation scores.",
   href: "/teaching/ai-measurement",
 };
