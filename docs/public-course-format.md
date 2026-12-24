@@ -31,4 +31,4 @@ Majid asked on December 18, 2026 to host the full self-paced Building AI Agents 
 
 Majid asked on December 20, 2026 to publish this course (renamed Evaluating AI Systems on December 21, 2026) the same way at `/teaching/ai-evals`. Its reading text comes from `content/ai-evals-course.json` (exported by `courses/ai-evals/videos/export_site.py` in the teaching workspace), and its YouTube ids and durations go in `content/ai-evals-videos.json` in the same format.
 
-Majid asked on December 24, 2026 to publish The Science of Measuring AI the same way at `/teaching/ai-measurement`. `content/ai-measurement-course.json` holds its readings and YouTube ids, and is exported by `courses/ai-measurement/tools/export_site.py` in the teaching workspace. Do not edit it by hand. The Farsi courses stay off the site at his request.
+Majid asked on December 24, 2026 to publish Foundations of AI Evaluation the same way at `/teaching/ai-measurement`. `content/ai-measurement-course.json` holds its readings and YouTube ids, and is exported by `courses/ai-measurement/tools/export_site.py` in the teaching workspace. Do not edit it by hand. The Farsi courses stay off the site at his request.
