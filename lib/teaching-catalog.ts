@@ -33,6 +33,13 @@ export const aiEvalsCourse = {
   href: "/teaching/ai-evals",
 };
 
+export const aiMeasurementCourse = {
+  id: "ai-measurement",
+  title: "The Science of Measuring AI",
+  summary: "An animated course on ability, reliability, validity and the use of AI evaluation scores.",
+  href: "/teaching/ai-measurement",
+};
+
 export const teachingLinks = [
   {
     id: "fde",
@@ -43,6 +50,7 @@ export const teachingLinks = [
   appliedAiCourse,
   aiAgentsCourse,
   aiEvalsCourse,
+  aiMeasurementCourse,
   hciCourse,
   businessPmCourse,
   {

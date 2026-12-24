@@ -1,0 +1,1610 @@
+{
+ "playlist": "PLYmskhdx482s",
+ "parts": [
+  {
+   "number": 1,
+   "slug": "measurement-problem",
+   "title": "The measurement problem",
+   "region": "model",
+   "question": "What does a benchmark score claim, and what would support that claim?",
+   "intro": "A score is a fact about some questions. This part separates that fact from the claims built on it, keeps the full table of answers instead of its average, and asks which arithmetic the numbers allow.",
+   "leadsTo": "The full table needs a model that connects a hidden ability to the answers we see.",
+   "lessons": [
+    {
+     "id": "score-claims",
+     "title": "What Does a Benchmark Score Really Claim?",
+     "youtube": "uiB43Ph625Y",
+     "summary": "A model page says 86%. That is a fact about 500 questions, and a long way from \"it understands medicine\". See the four claims behind one number, and the evidence each of them needs.",
+     "terms": [
+      "Benchmark",
+      "Generalization",
+      "Construct",
+      "Validity"
+     ],
+     "notes": [
+      {
+       "title": "Two meanings of generalization",
+       "html": "In machine learning, generalization usually means going from a finite test set to the distribution it was sampled from. Benchmark claims need a second kind: from the items to the <em>construct</em>, and from there to a use. A larger test set shrinks the first gap only."
+      },
+      {
+       "title": "How precise is 86%?",
+       "html": "For 430 correct out of 500 independent questions, the standard error is √(0.86 × 0.14 / 500) ≈ 0.016. A 95% interval is roughly 83% to 89%. This interval covers step two of the video. It says nothing about steps three and four."
+      },
+      {
+       "title": "Writing the claim down",
+       "html": "Before looking at scores, write one sentence with four parts: the system, the construct, the conditions of use, and the decision. For example: this model version, answering English patient messages about appointments and medication, is accurate enough to draft replies that a nurse approves. Each part tells you which evidence is missing."
+      },
+      {
+       "title": "Numbers in this example",
+       "html": "The 95% and 60% scores in the memorization example are illustrative. Real contamination checks compare public items with matched private or newer items."
+      }
+     ],
+     "question": "You run a reasoning benchmark twice and the ranking is identical. Does that show it measures reasoning?",
+     "takeaway": "A score is a fact about some questions. A claim about ability needs evidence.",
+     "references": [
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 1 (Validity). aimsbook.org. CC BY-NC 4.0.",
+      "Messick, S. (1995). Validity of psychological assessment. American Psychologist, 50(9), 741-749.",
+      "Salaudeen, O., et al. (2025). Measurement to Meaning: A Validity-Centered Framework for AI Evaluation. arXiv:2505.10573."
+     ]
+    },
+    {
+     "id": "response-matrix",
+     "title": "The Response Matrix: What the Average Score Hides",
+     "youtube": "r4d1FaN81Hg",
+     "summary": "Two models with the same average can be right on opposite questions. Learn to read the full table of models, questions and answers, and what is lost when it becomes one number.",
+     "terms": [
+      "Response matrix",
+      "Item",
+      "Easiness",
+      "Missing data"
+     ],
+     "notes": [
+      {
+       "title": "Notation",
+       "html": "Y<sub>ij</sub> is the outcome of model i on item j, with N models and M items. Row means are accuracies. Column means are called p-values in classical test theory (no relation to significance tests): the proportion correct, so a high value means an easy item."
+      },
+      {
+       "title": "Beyond right and wrong",
+       "html": "Cells can also hold graded scores, pass rates over repeated runs, or preferences between two answers. Repeated runs turn each cell into an estimate of a probability, which later parts use heavily."
+      },
+      {
+       "title": "Item-total correlation",
+       "html": "The visual check in the video has a simple statistic: correlate each column with the row score computed from the <em>other</em> columns. Values near zero or below zero flag items to inspect. With few models the correlation is very noisy, so treat it as a reason to read the item, not to delete it."
+      },
+      {
+       "title": "Why holes matter",
+       "html": "If missingness depends on the outcome or on difficulty, the average of the observed cells is biased. Three common cases: an expensive subset skipped by small teams, items added later, and runs that failed and were dropped. Record the reason next to the hole. The tables in this video are small simulated examples."
+      }
+     ],
+     "question": "Two models both score 50%. What could the full table show that the average cannot?",
+     "takeaway": "Keep the whole table. The average is only its shadow.",
+     "references": [
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 2 (Data). aimsbook.org. CC BY-NC 4.0.",
+      "Truong, S. T., et al. (2025). Fantastic Bugs and Where to Find Them in AI Benchmarks. arXiv preprint."
+     ]
+    },
+    {
+     "id": "scales",
+     "title": "Ranks, Distances, Ratios: When Is a Score a Measurement?",
+     "youtube": "4xUp5lH0bT8",
+     "summary": "Is going from 50 to 60 the same progress as going from 89 to 99? See when numbers carry only an order, when distances mean something, and what accuracy allows you to say.",
+     "terms": [
+      "Ordinal",
+      "Interval",
+      "Ratio",
+      "Logit"
+     ],
+     "notes": [
+      {
+       "title": "The rule behind the test",
+       "html": "Each scale type is defined by its <em>admissible transformations</em>: any increasing function for ordinal, φ → aφ + b with a &gt; 0 for interval, φ → aφ for ratio. A statement is meaningful when its truth does not change under any admissible transformation (Krantz et al., 1971)."
+      },
+      {
+       "title": "The numbers in the video",
+       "html": "logit(0.5) = 0, logit(0.6) = 0.41, logit(0.89) = 2.09, logit(0.99) = 4.60. The two steps are 0.41 and 2.50, a ratio of about 6. In odds, 50% to 60% multiplies the odds by 1.5; 89% to 99% multiplies them by about 12."
+      },
+      {
+       "title": "What each scale allows",
+       "html": "Ordinal: medians, percentiles, rank correlations. Interval: also means, differences and standard deviations. Ratio: also ratios and percentage changes. Averaging ranks over several benchmarks is common, and it treats ordinal numbers as if they were interval."
+      },
+      {
+       "title": "A caution",
+       "html": "Writing accuracy as a logit does not by itself create an interval scale of ability. It does so only if a model such as Rasch fits the response matrix. That is an empirical question, and it can fail. The 99% and 87% scores on the easier test follow from the Rasch model when every question becomes 2.1 logits easier."
+      }
+     ],
+     "question": "Model A scores 90% and Model B scores 45%. Is Model A twice as able?",
+     "takeaway": "Ask what the numbers allow: only order, or also distance, or also ratio.",
+     "references": [
+      "Stevens, S. S. (1946). On the theory of scales of measurement. Science, 103(2684), 677-680.",
+      "Krantz, D. H., Luce, R. D., Suppes, P., & Tversky, A. (1971). Foundations of Measurement, Vol. 1. Academic Press.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 3 (Models). aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "slug": "models-of-ability",
+   "title": "Models of ability",
+   "region": "model",
+   "question": "How can models and questions be placed on one ruler?",
+   "intro": "Item response models separate the ability of a model from the difficulty of a question. The part covers the Rasch, 2PL and 3PL models, pairwise ratings, and a test of the ruler itself.",
+   "leadsTo": "The positions on the ruler are unknown. They have to be estimated from right and wrong answers.",
+   "lessons": [
+    {
+     "id": "rasch",
+     "title": "The Rasch Model: Is the Model Better or the Test Easier?",
+     "youtube": "xutaMRjPh5A",
+     "summary": "One model scored 80%, another 60%, on different tests. The Rasch model puts models and questions on one ruler, so you can tell a better model from an easier test.",
+     "terms": [
+      "Ability θ",
+      "Difficulty β",
+      "Logistic curve",
+      "Rasch model"
+     ],
+     "notes": [
+      {
+       "title": "The model in odds form",
+       "html": "Rearranging P = σ(θ − β) gives log(P / (1 − P)) = θ − β. The unit on the ruler is the <em>logit</em>. For two models on the same question, the odds ratio is exp(θ<sub>B</sub> − θ<sub>A</sub>): β cancels. Rasch called this property specific objectivity. In the video, exp(1.02) ≈ 2.8, so Model B's odds of a correct answer are about 2.8 times Model A's on any question."
+      },
+      {
+       "title": "Working through the comparison",
+       "html": "θ<sub>A</sub> = −1 + log(0.80 / 0.20) = 0.39 and θ<sub>B</sub> = 1 + log(0.60 / 0.40) = 1.41. The swapped scores follow: σ(1.41 + 1) = 0.92 and σ(0.39 − 1) = 0.35. This uses the simplification that every question in a test has the same difficulty. With mixed difficulties, solve Σ<sub>j</sub> σ(θ − β<sub>j</sub>) = number correct."
+      },
+      {
+       "title": "Where the zero sits",
+       "html": "Adding the same constant to every θ and every β changes nothing, so the zero is a convention, usually set by making the average difficulty zero. Differences on the ruler are meaningful; ratios are not. An ability of 2 is not twice an ability of 1. Two tests share one ruler only if something links them: common questions, or models that took both."
+      },
+      {
+       "title": "Checking the fit",
+       "html": "Compare observed and predicted success rates within ability groups, and look at each question's correlation with the rest of the test. A question with a negative correlation often has a wrong answer key or measures something else. If curves have different slopes, a two-parameter model fits better, but then the order of two models can depend on the question."
+      }
+     ],
+     "question": "A model has a 50% chance on one question. Another question is two steps harder. What is its chance there?",
+     "takeaway": "A score mixes the model with the test. The Rasch model separates them.",
+     "references": [
+      "Rasch, G. (1960). Probabilistic Models for Some Intelligence and Attainment Tests. Danish Institute for Educational Research.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 3 (Models). aimsbook.org. CC BY-NC 4.0.",
+      "Stanford CS321M, AI Measurement Science, Spring 2026, lecture 2. web.stanford.edu/class/cs321m"
+     ]
+    },
+    {
+     "id": "sufficiency",
+     "title": "When Is Average Accuracy Enough?",
+     "youtube": "IFoMKFvvfnI",
+     "summary": "The average is the best summary only if the Rasch model holds. See what the average assumes, when it fails, and how strange answer patterns point to bugs.",
+     "terms": [
+      "Sufficient statistic",
+      "Likelihood",
+      "Sum score",
+      "Item check"
+     ],
+     "notes": [
+      {
+       "title": "Why only the count matters",
+       "html": "Under the Rasch model with local independence, the likelihood of a pattern is exp(θ·S − Σ<sub>j</sub> y<sub>j</sub>β<sub>j</sub>) / Π<sub>j</sub>(1 + exp(θ − β<sub>j</sub>)), where S = Σ<sub>j</sub> y<sub>j</sub>. The pattern enters only through a factor that does not contain θ. So P(pattern | S) does not depend on θ, which is the definition of a sufficient statistic."
+      },
+      {
+       "title": "The factor of 400",
+       "html": "With difficulties −2, −1, 0, 1, 2, pattern A has Σ y β = −3 and pattern B has +3. The likelihood ratio is exp(6) ≈ 403 at every ability, which is why the two curves share a shape. Both peak where Σσ(θ − β<sub>j</sub>) = 3, near θ = 0.6."
+      },
+      {
+       "title": "The converse",
+       "html": "Among models of the form P = Φ(θ − β) with Φ increasing, the sum score is sufficient only if Φ is logistic (Andersen, 1973; Fischer and Molenaar, 1995). With unequal slopes a<sub>j</sub>, the sufficient statistic becomes the weighted sum Σ a<sub>j</sub>y<sub>j</sub>, provided the slopes are known."
+      },
+      {
+       "title": "Reading the bug-detection result",
+       "html": "Truong et al. (2025) report up to 84% precision among the 50 most suspicious items, over nine benchmarks. That is the best case, not the average. A low item-total correlation can also mark a different but legitimate skill, so a person should read the item before removing it. The scatter plot in the video is illustrative."
+      }
+     ],
+     "question": "A leaderboard reports only average accuracy. What is it quietly assuming about the questions?",
+     "takeaway": "Reporting only the average quietly assumes that the Rasch model holds.",
+     "references": [
+      "Andersen, E. B. (1973). A goodness of fit test for the Rasch model. Psychometrika, 38(1), 123-140.",
+      "Fischer, G. H., & Molenaar, I. W. (Eds.). (1995). Rasch Models: Foundations, Recent Developments, and Applications. Springer.",
+      "Truong, S. T., et al. (2025). Fantastic Bugs and Where to Find Them in AI Benchmarks. arXiv preprint.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 3 (Models). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "2pl-3pl",
+     "title": "Some Questions Tell You More: The 2PL and 3PL Models",
+     "youtube": "e50SKNwbZ50",
+     "summary": "Two questions can be equally hard and still tell you very different things. Meet discrimination and guessing, the 2PL and 3PL models, and the price of using them.",
+     "terms": [
+      "Discrimination",
+      "2PL",
+      "Guessing",
+      "3PL",
+      "Item curve"
+     ],
+     "notes": [
+      {
+       "title": "The two formulas",
+       "html": "2PL: P = σ(a(θ − β)). 3PL: P = c + (1 − c)·σ(a(θ − β)). The slope of the 2PL curve at θ = β is a/4. In the 3PL it is a(1 − c)/4, and the probability at θ = β is (1 + c)/2, not one half."
+      },
+      {
+       "title": "The numbers in the video",
+       "html": "Abilities are ±0.5 with β = 0. For a = 0.5: σ(±0.25) = 56% and 44%. For a = 2: σ(±1) = 73% and 27%."
+      },
+      {
+       "title": "What happens to the scale",
+       "html": "The log-odds gap between two models on item j is a<sub>j</sub>(θ<sub>B</sub> − θ<sub>A</sub>), so its size depends on the item. For all positive slopes, the order of two <em>models</em> is the same on every item. What can change is the order of <em>items</em>. A negative slope reverses the order of models too."
+      },
+      {
+       "title": "Estimating with few models",
+       "html": "Benchmarks usually have many items and few models, the reverse of school testing. Slopes then need strong priors, and floors are often fixed at 1/(number of options). Fixing the floor is itself an assumption: a weak model may prefer option A, or be drawn to a tempting wrong option, and score below chance."
+      }
+     ],
+     "question": "On one question, stronger models are less likely to be right. The slope is negative. What would you suspect?",
+     "takeaway": "Difficulty, discrimination and guessing: three ways questions differ.",
+     "references": [
+      "Birnbaum, A. (1968). Some latent trait models and their use in inferring an examinee's ability. In Lord & Novick, Statistical Theories of Mental Test Scores. Addison-Wesley.",
+      "Lord, F. M. (1980). Applications of Item Response Theory to Practical Testing Problems. Lawrence Erlbaum.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 3 (Models). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "bradley-terry",
+     "title": "Head to Head: How Arena Ratings Work (Bradley-Terry and Elo)",
+     "youtube": "FqB0Oq3GAqo",
+     "summary": "When there is no answer key, let the models compete. See how Bradley-Terry turns votes into ratings, how Elo updates after every match, and when one rating cannot rank.",
+     "terms": [
+      "Bradley-Terry",
+      "Elo",
+      "Pairwise comparison",
+      "Cycle"
+     ],
+     "notes": [
+      {
+       "title": "Two units, one model",
+       "html": "Bradley-Terry: P(A beats B) = σ(θ<sub>A</sub> − θ<sub>B</sub>). Elo: P = 1 / (1 + 10<sup>−(R<sub>A</sub> − R<sub>B</sub>)/400</sup>). They agree with R = 400·θ / ln 10 + constant, so one logit is about 174 Elo points."
+      },
+      {
+       "title": "The numbers in the video",
+       "html": "Gaps of 10, 100, 200 and 400 points give 51.4%, 64.0%, 76.0% and 90.9%. In the update example K = 32: 32 × (1 − 0.24) = 24.3 and 32 × (1 − 0.76) = 7.7. K sets how fast ratings move."
+      },
+      {
+       "title": "Fitting all votes at once",
+       "html": "The Bradley-Terry log-likelihood Σ log σ(θ<sub>winner</sub> − θ<sub>loser</sub>) is concave, so gradient methods find the best fit. One strength must be fixed, because adding a constant to all of them changes nothing. A finite solution needs every model to be connected to every other through chains of wins in both directions. A model that has never lost gets an infinite estimate unless you add a prior."
+      },
+      {
+       "title": "What a vote measures",
+       "html": "Preferences respond to length, formatting and tone as well as substance. Adding such features as extra terms in the model separates part of their effect. The course <em>Evaluating AI Systems</em> covers arena blind spots in more depth."
+      }
+     ],
+     "question": "A beats B 64% of the time, and B beats C 64% of the time. What does the model predict for A against C?",
+     "takeaway": "Replace the question with an opponent, and the same ruler ranks models by comparison.",
+     "references": [
+      "Bradley, R. A., & Terry, M. E. (1952). Rank analysis of incomplete block designs: I. The method of paired comparisons. Biometrika, 39(3/4), 324-345.",
+      "Elo, A. E. (1978). The Rating of Chessplayers, Past and Present. Arco.",
+      "Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS Datasets and Benchmarks. arXiv:2306.05685.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 3 (Models). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "additivity",
+     "title": "Can One Ruler Hold All the Models? Testing the Scale",
+     "youtube": "AEeNyPH-hjk",
+     "summary": "A single ability scale is a promise that data can break. Learn the parallel lines test, what crossing lines mean, and three ways to fool yourself.",
+     "terms": [
+      "Response probability",
+      "Additivity",
+      "Interaction",
+      "Repeated runs"
+     ],
+     "notes": [
+      {
+       "title": "Two conditions, in words",
+       "html": "Additive conjoint measurement (Luce and Tukey, 1964) states the test without numbers. <em>Single cancellation</em>: if A beats B on one question, A beats B on every question. <em>Double cancellation</em>: if (A, medium) ≥ (B, easy) and (B, hard) ≥ (C, medium), then (A, hard) ≥ (C, easy). The first protects the ranking. The second, checked over all triples, protects the spacing."
+      },
+      {
+       "title": "Which link?",
+       "html": "The video uses the logit, which tests the Rasch model itself. Additivity needs only <em>some</em> increasing transformation that makes the lines parallel. If the logit fails but another monotone curve works, you still have an interval scale, but the sum score is no longer sufficient."
+      },
+      {
+       "title": "How many runs?",
+       "html": "The standard error of an estimated probability is √(p(1 − p)/T). For p = 0.5 it is 5 points at T = 100 and about 1.6 points at T = 1,000. On the logit scale it is roughly 1/√(T·p(1 − p)), so it grows near 0% and 100%. Compare the interaction you see with the interaction that noise alone would produce, for example by simulating from the fitted additive model."
+      },
+      {
+       "title": "Independence of runs",
+       "html": "Repeats are informative only if they are independent: a stateless model, sampling switched on, and no caching of earlier answers. At temperature zero the runs mostly repeat each other, and the estimate says little about the probability."
+      }
+     ],
+     "question": "The lines are perfectly parallel. Does that prove the test measures medical knowledge?",
+     "takeaway": "Parallel lines mean one ruler. Crossing lines mean more than one ability.",
+     "references": [
+      "Luce, R. D., & Tukey, J. W. (1964). Simultaneous conjoint measurement. Journal of Mathematical Psychology, 1(1), 1-27.",
+      "Karabatsos, G. (2001). The Rasch model, additive conjoint measurement, and new models of probabilistic measurement theory. Journal of Applied Measurement, 2(4), 389-423.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 3 (Models). aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "slug": "learning-from-data",
+   "title": "Learning from data",
+   "region": "model",
+   "question": "How are abilities and difficulties estimated, and when can the estimate be trusted?",
+   "intro": "Four steps of estimation: maximum likelihood, the bias of joint estimates and the EM algorithm, priors and partial pooling, and a check on answers that were held out.",
+   "leadsTo": "Held-out answers sometimes show that one number per model is not enough.",
+   "lessons": [
+    {
+     "id": "mle",
+     "title": "Maximum Likelihood: Finding Ability from Right and Wrong",
+     "youtube": "iYCJK0FTN9Q",
+     "summary": "Nobody sees an ability directly. Follow maximum likelihood as it moves models and questions until expected and observed scores agree, and see why a perfect score breaks it.",
+     "terms": [
+      "Likelihood",
+      "Gradient",
+      "Expected score",
+      "Identifiability"
+     ],
+     "notes": [
+      {
+       "title": "The log-likelihood and its gradient",
+       "html": "For the Rasch model ℓ(θ, β) = Σ<sub>ij</sub> [y<sub>ij</sub>(θ<sub>i</sub> − β<sub>j</sub>) − log(1 + exp(θ<sub>i</sub> − β<sub>j</sub>))]. Differentiating gives ∂ℓ/∂θ<sub>i</sub> = Σ<sub>j</sub>(y<sub>ij</sub> − p<sub>ij</sub>), observed minus expected score, and ∂ℓ/∂β<sub>j</sub> = −Σ<sub>i</sub>(y<sub>ij</sub> − p<sub>ij</sub>)."
+      },
+      {
+       "title": "Is there one hill?",
+       "html": "ℓ is concave in (θ, β), so there are no false peaks. It is flat in the direction that adds one constant to every parameter, which is the zero-point problem of the pause question. Newton-type methods or L-BFGS reach the top much faster than the plain gradient steps shown."
+      },
+      {
+       "title": "When the estimate is finite",
+       "html": "A model with all answers right or all wrong has no finite estimate, and neither does an item that everyone solved or missed. More generally, the models and items must be linked: if they split into two groups where one group always succeeds against the other, the gap between the groups is not finite."
+      },
+      {
+       "title": "The data in the video",
+       "html": "The six by twenty-four table is simulated from a Rasch model. The animation shows 150 real gradient steps on that table, with the mean difficulty fixed at zero."
+      }
+     ],
+     "question": "Two teams fit the same data. In one, every ability and every difficulty is exactly 2 higher. Who is right?",
+     "takeaway": "Move every position until expected scores match observed scores.",
+     "references": [
+      "Baker, F. B., & Kim, S.-H. (2004). Item Response Theory: Parameter Estimation Techniques (2nd ed.). Marcel Dekker.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 4 (Learning). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "em",
+     "title": "Why Joint Estimates Go Wrong, and How EM Helps",
+     "youtube": "FeLhrqRazr4",
+     "summary": "Estimating every model and every question at once can give answers that are far too large. See where the error comes from, and how the EM algorithm averages over what it does not know.",
+     "terms": [
+      "Joint estimation",
+      "Bias",
+      "Conditional likelihood",
+      "Marginal likelihood",
+      "EM"
+     ],
+     "notes": [
+      {
+       "title": "The factor of two",
+       "html": "Fix the two abilities at −g/2 and +g/2. For an item with exactly one correct answer, the joint estimate of its difficulty is 0. The fitted probability that B is the one who is right is then σ(g/2). In truth, given a disagreement, P(B right) = σ(g<sub>true</sub>), because the difficulty cancels. Setting σ(ĝ/2) = σ(g<sub>true</sub>) gives ĝ = 2g<sub>true</sub>, however many items there are."
+      },
+      {
+       "title": "Neyman and Scott",
+       "html": "This is the incidental parameter problem of Neyman and Scott (1948): the number of unknowns grows with the data. The factor N/(N − 1) is exact here for N = 2 and is a common approximation for larger N. In school testing the roles are reversed: many people, few items, and the item difficulties are stretched."
+      },
+      {
+       "title": "Three ways out",
+       "html": "<em>Conditional</em> likelihood conditions on each item's total, which removes β entirely for Rasch. <em>Marginal</em> likelihood integrates β over a population distribution, and works for 2PL and 3PL too. <em>Bayesian</em> inference puts priors on everything and reports the whole posterior. Marginal estimates depend on the assumed population shape, so check them with a different shape."
+      },
+      {
+       "title": "What EM guarantees",
+       "html": "Each EM round does not decrease the marginal likelihood. It can be slow near the top, and for models with several peaks it can stop at a local one. The curve in the video is a real EM run on the expected answer frequencies of the two-model experiment, started at the biased value 2 and using a normal population with standard deviation 1.5."
+      }
+     ],
+     "question": "You add ten times more questions, but still compare only two models. Does the bias of the joint estimate go away?",
+     "takeaway": "Do not commit to one guess for each question. Average over what it could be.",
+     "references": [
+      "Neyman, J., & Scott, E. L. (1948). Consistent estimates based on partially consistent observations. Econometrica, 16(1), 1-32.",
+      "Bock, R. D., & Aitkin, M. (1981). Marginal maximum likelihood estimation of item parameters: Application of an EM algorithm. Psychometrika, 46(4), 443-459.",
+      "Dempster, A. P., Laird, N. M., & Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM algorithm. Journal of the Royal Statistical Society B, 39(1), 1-38.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 4 (Learning). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "priors",
+     "title": "Ten Questions, All Correct: Priors and Partial Pooling",
+     "youtube": "OwUBNSav8uI",
+     "summary": "A new model gets ten out of ten. Is it perfect? See how a prior, and what similar models look like, turn a tiny sample into a sensible estimate.",
+     "terms": [
+      "Prior",
+      "Posterior",
+      "Shrinkage",
+      "Partial pooling"
+     ],
+     "notes": [
+      {
+       "title": "The calculation in the video",
+       "html": "All questions have difficulty 0 and the prior is θ ~ N(0, 1). The peak of the posterior solves k − n·σ(θ) − θ = 0. For 10 out of 10 it is 1.60, for 100 out of 100 it is 3.36, for 9 out of 10 it is about 1.2, and for 900 out of 1,000 it is about 2.2, against a raw estimate of log 9 = 2.20."
+      },
+      {
+       "title": "Partial pooling as a weighted average",
+       "html": "With a normal approximation, the pooled estimate is μ + w(θ̂ − μ) with w = τ² / (τ² + s²), where τ is the spread of the group and s is the standard error of this model. Small s gives w near 1. The formula shows the two extremes: τ → 0 is full pooling, τ → ∞ is no pooling."
+      },
+      {
+       "title": "Priors and regularization",
+       "html": "Maximizing the posterior with a normal prior is the same as adding an L2 penalty with strength 1/(2τ²) to the log-likelihood. So a ridge penalty chosen by cross-validation is a data-driven choice of τ."
+      },
+      {
+       "title": "Reporting pooled scores",
+       "html": "Pooled estimates have lower average error, but they are biased toward the group for unusual models. Publish the raw score and the number of questions next to the pooled one, and name the group. Never pool toward a group chosen after seeing the result."
+      }
+     ],
+     "question": "Two models both score 90%. One answered 10 questions, the other 1,000. Which one is pulled more, and why?",
+     "takeaway": "With little data, lean on what similar models look like. With much data, let it speak.",
+     "references": [
+      "Gelman, A., & Hill, J. (2007). Data Analysis Using Regression and Multilevel/Hierarchical Models. Cambridge University Press.",
+      "Efron, B., & Morris, C. (1977). Stein's paradox in statistics. Scientific American, 236(5), 119-127.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 4 (Learning). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "prediction",
+     "title": "Does Your Measurement Model Predict? AUC and Calibration",
+     "youtube": "o5MOnLAqvWQ",
+     "summary": "Any model can explain old data. Hide some answers and test a measurement model on what it has not seen, with AUC for the order and calibration for the percentages.",
+     "terms": [
+      "Held-out answers",
+      "AUC",
+      "Calibration",
+      "ECE",
+      "Cold start"
+     ],
+     "notes": [
+      {
+       "title": "Definitions",
+       "html": "AUC = P(p̂ of a random correct cell &gt; p̂ of a random incorrect cell), counting ties as one half. ECE = Σ<sub>b</sub> (n<sub>b</sub>/n)·|mean prediction in b − observed rate in b|. ECE depends on the number of bins and is biased upward in small samples."
+      },
+      {
+       "title": "One number for both",
+       "html": "The log loss −[y log p + (1 − y) log(1 − p)] and the Brier score (p − y)² reward good order and honest probabilities together. Both are proper: the best strategy is to report your true belief. Report one of them beside AUC and ECE."
+      },
+      {
+       "title": "The data in the video",
+       "html": "A simulated Rasch table with 40 models and 120 questions, 20% of the cells hidden, fitted with a small penalty. AUC cannot reach 1 even for the true parameters, because the answers themselves are random. Compute the AUC of the true probabilities in a simulation to know the ceiling."
+      },
+      {
+       "title": "Leakage to avoid",
+       "html": "Tune the number of abilities or the penalty on a validation split, not on the final hidden cells. If items come in groups that share a passage or a template, hide whole groups. Otherwise the visible siblings give the answer away."
+      }
+     ],
+     "question": "A model ranks the answers almost perfectly, but says 99% when the truth is 80%. What can you still use it for?",
+     "takeaway": "Hide some answers. A good measurement model predicts them, with honest probabilities.",
+     "references": [
+      "Hanley, J. A., & McNeil, B. J. (1982). The meaning and use of the area under a receiver operating characteristic (ROC) curve. Radiology, 143(1), 29-36.",
+      "Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On calibration of modern neural networks. ICML. arXiv:1706.04599.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 4 and 7. aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "slug": "many-abilities",
+   "title": "Many abilities",
+   "region": "model",
+   "question": "Is one number per model enough?",
+   "intro": "Models can have equal averages and different profiles. Factor models describe several abilities, loadings help to name them, and network models offer a different explanation of the same correlations.",
+   "leadsTo": "Once abilities are defined, the next concern is the cost of measuring them.",
+   "lessons": [
+    {
+     "id": "factors",
+     "title": "Factor Models: When One Ability Is Not Enough",
+     "youtube": "npS768CfglQ",
+     "summary": "Two models with one average can have very different profiles. See what a single ruler leaves behind, how factor models add abilities, and how to decide how many you need.",
+     "terms": [
+      "Residuals",
+      "Factor model",
+      "Loadings",
+      "Dimensions"
+     ],
+     "notes": [
+      {
+       "title": "The model",
+       "html": "P(Y<sub>ij</sub> = 1) = σ(u<sub>i</sub>·v<sub>j</sub> − β<sub>j</sub>), with u<sub>i</sub>, v<sub>j</sub> ∈ ℝ<sup>K</sup>. This is the multidimensional 2PL model. For K = 1 it is the ordinary 2PL, and for v<sub>j</sub> = 1 it is Rasch."
+      },
+      {
+       "title": "Counting parameters",
+       "html": "With N models, M questions and K abilities there are K(N + M) + M numbers, minus K² for the freedom to rotate and stretch the space. For N = 100, M = 60, K = 2 that is 376 numbers for 6,000 answers. For K = 10 it is 1,560."
+      },
+      {
+       "title": "Residual correlations",
+       "html": "Under a correct one-ability model, the residuals y − p̂ of two questions are nearly uncorrelated (slightly negative, about −1/(M − 1)). Yen's Q<sub>3</sub> statistic uses this. Common practice flags pairs that sit about 0.2 above the average."
+      },
+      {
+       "title": "The simulation",
+       "html": "100 models, 60 questions, two independent abilities, 30 questions loading on each. 20% of the cells are hidden. The curves are penalised maximum likelihood fits with the same penalty for every K. A different penalty moves the curve, so tune it on a validation split."
+      }
+     ],
+     "question": "A model with ten abilities fits the visible answers better than one with two. Should you use ten?",
+     "takeaway": "Add an ability only when it predicts hidden answers better.",
+     "references": [
+      "Reckase, M. D. (2009). Multidimensional Item Response Theory. Springer.",
+      "Spearman, C. (1904). \"General intelligence,\" objectively determined and measured. American Journal of Psychology, 15(2), 201-292.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 7 (Discovery). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "loadings",
+     "title": "Reading a Factor Model: Loadings, Rotation and Names",
+     "youtube": "7AYZCyfXX64",
+     "summary": "A factor model gives you axes without names. Learn to read a loading plot, why the axes can turn, and how to test the name that you give them.",
+     "terms": [
+      "Loadings",
+      "Rotation",
+      "Sign",
+      "Simple structure"
+     ],
+     "notes": [
+      {
+       "title": "Why rotation changes nothing",
+       "html": "For any invertible matrix A, (U A)(V A<sup>−T</sup>)<sup>T</sup> = U V<sup>T</sup>. So (U, V) and (UA, VA<sup>−T</sup>) give identical predictions. Requiring uncorrelated abilities with unit variance still leaves every orthogonal A, including reflections, which is the sign flip of the pause question."
+      },
+      {
+       "title": "Varimax",
+       "html": "Varimax picks the rotation that maximizes Σ<sub>k</sub> Var<sub>j</sub>(v<sub>jk</sub>²), so squared loadings are pushed toward large or zero. Oblique methods such as promax or oblimin allow correlated abilities. For AI models, abilities usually correlate strongly, so an oblique solution is often the more honest one."
+      },
+      {
+       "title": "Stability",
+       "html": "Refit on bootstrap samples of questions, align each solution to the first with a Procrustes rotation, and report the spread of the loadings. A factor that disappears under resampling should not get a name."
+      },
+      {
+       "title": "Confirmatory use",
+       "html": "When you have named factors from earlier work, fix the zero pattern of V in advance and test it on new data. This is confirmatory factor analysis. Finding and confirming a structure on the same data is not a test."
+      }
+     ],
+     "question": "You refit the same data, and every ability on the first factor changes sign. The best model is now last. What happened?",
+     "takeaway": "The data gives you a space. The names are your hypothesis, so test them.",
+     "references": [
+      "Kaiser, H. F. (1958). The varimax criterion for analytic rotation in factor analysis. Psychometrika, 23, 187-200.",
+      "Thurstone, L. L. (1947). Multiple-Factor Analysis. University of Chicago Press.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 7 (Discovery). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "networks",
+     "title": "Network Models: Do Skills Share a Cause or Feed Each Other?",
+     "youtube": "OfwIW6awhlI",
+     "summary": "Skills that rise together may share a cause, or one may feed the next. Learn to read a network of partial correlations, and why only a change can separate the two stories.",
+     "terms": [
+      "Network model",
+      "Conditional independence",
+      "Ising model",
+      "Intervention"
+     ],
+     "notes": [
+      {
+       "title": "The Ising model",
+       "html": "For answers x ∈ {−1, +1}<sup>M</sup>, P(x) ∝ exp(Σ<sub>j</sub> τ<sub>j</sub>x<sub>j</sub> + Σ<sub>j&lt;k</sub> ω<sub>jk</sub>x<sub>j</sub>x<sub>k</sub>). ω<sub>jk</sub> = 0 means that j and k are independent given all the others. Each question given the rest follows a logistic regression, which gives a simple way to fit the network one node at a time with an L1 penalty."
+      },
+      {
+       "title": "The chain in numbers",
+       "html": "Without node effects, corr(x<sub>1</sub>, x<sub>2</sub>) = tanh ω. In a chain the correlations multiply, so 0.6 and 0.6 give 0.36, while the direct weight ω<sub>13</sub> is 0."
+      },
+      {
+       "title": "Why the two stories can agree",
+       "html": "Using exp(s²/2) = E<sub>θ</sub>[exp(sθ)] with θ standard normal, a network with ω<sub>jk</sub> = a<sub>j</sub>a<sub>k</sub> equals a 2PL-type model with one hidden ability, but with a special distribution for θ rather than a normal one. Marsman et al. (2018) give the full argument."
+      },
+      {
+       "title": "The drawings in the video",
+       "html": "The twelve-task network and the resampling picture are illustrations, not estimates from a real benchmark. For real data, report edge weights with bootstrap intervals and the number of models used. With M questions there are M(M − 1)/2 possible edges, so 12 tasks already need 66."
+      }
+     ],
+     "question": "A factor model and a network model fit your table equally well. What would you do to choose between them?",
+     "takeaway": "Skills that move together may share a cause, or one may feed the other. Only a change can tell.",
+     "references": [
+      "Epskamp, S., Maris, G., Waldorp, L. J., & Borsboom, D. (2018). Network psychometrics. In The Wiley Handbook of Psychometric Testing. arXiv:1609.02818.",
+      "Marsman, M., et al. (2018). An introduction to network psychometrics: Relating Ising network models to item response theory models. Multivariate Behavioral Research, 53(1), 15-35.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 7 (Discovery). aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "slug": "fewer-questions",
+   "title": "Fewer questions",
+   "region": "model",
+   "question": "Which questions are worth asking?",
+   "intro": "Fisher information measures what one more answer adds. It leads to adaptive tests, to efficient comparison votes, and to predicted difficulties for questions that nobody has answered yet.",
+   "leadsTo": "With comparable measurements at hand, scores can be followed across model sizes.",
+   "lessons": [
+    {
+     "id": "information",
+     "title": "Fisher Information: Which Test Questions Tell You Something?",
+     "youtube": "G6TtLSMdclE",
+     "summary": "A question that everybody gets right teaches you nothing. See why uncertainty is information, which questions are worth asking, and how information becomes an error bar.",
+     "terms": [
+      "Fisher information",
+      "p (1 − p)",
+      "Standard error",
+      "Test information"
+     ],
+     "notes": [
+      {
+       "title": "Definition",
+       "html": "I(θ) = E[(∂ log P(Y | θ)/∂θ)²]. For Rasch, ∂ log P/∂θ = y − p, so I = Var(Y) = p(1 − p). For 2PL, I = a²p(1 − p). For 3PL with guessing c, I = a²·((p − c)/(1 − c))²·(1 − p)/p, and its peak sits slightly above β."
+      },
+      {
+       "title": "Error bars",
+       "html": "For a long test, the variance of the maximum likelihood estimate is about 1/Σ<sub>j</sub>I<sub>j</sub>(θ). This is the Cramér-Rao bound. With a N(0, τ²) prior, add 1/τ² to the information."
+      },
+      {
+       "title": "The numbers in the video",
+       "html": "At a gap of 3, p = 0.953 and I = 0.045. One hundred such questions give 4.5, so the standard error is 0.47. Reaching the 25 of a matched test takes 25/0.0452 ≈ 553 questions. At p = 0.97, I = 0.029, which is 0.25/8.6."
+      },
+      {
+       "title": "What the formula ignores",
+       "html": "It assumes that the difficulties are known, that the model is right, and that answers are independent given θ. Questions that share a passage break the last assumption, so their information is counted twice."
+      }
+     ],
+     "question": "On a benchmark, all the top models score about 97%. Can more questions of the same kind separate them?",
+     "takeaway": "A question teaches you most when you cannot guess the answer in advance.",
+     "references": [
+      "Lord, F. M. (1980). Applications of Item Response Theory to Practical Testing Problems. Lawrence Erlbaum.",
+      "Embretson, S. E., & Reise, S. P. (2000). Item Response Theory for Psychologists. Lawrence Erlbaum.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 6 (Efficiency). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "adaptive",
+     "title": "Adaptive Testing: Let Each Answer Choose the Next Question",
+     "youtube": "4Hi5Q5zA09U",
+     "summary": "Like an eye test, an adaptive test lets each answer choose the next question. See the loop, how many questions it saves, when to stop, and what to watch.",
+     "terms": [
+      "Adaptive testing",
+      "Item bank",
+      "Stopping rule",
+      "Exposure"
+     ],
+     "notes": [
+      {
+       "title": "The selection rule",
+       "html": "Maximum information picks j = argmax I<sub>j</sub>(θ̂) among the unused questions. Early on θ̂ is very uncertain, so averaging I<sub>j</sub> over the posterior is safer. For Rasch both rules mean: choose β<sub>j</sub> close to the current estimate."
+      },
+      {
+       "title": "The simulation",
+       "html": "A Rasch bank of 1,000 questions with β ~ N(0, 1.5²), a model at θ = 2, a N(0, 1) prior, and posterior mean estimates, averaged over 12 runs. The average information of a random question for this model is about 0.11, against 0.25 for a matched one, which explains the factor of about two."
+      },
+      {
+       "title": "Stopping without bias",
+       "html": "Stopping at a fixed standard error is safe, because the error depends mostly on which questions were asked. Stopping when a result <em>looks</em> good, and checking after every answer with ordinary 95% intervals, inflates the error rate. Use a sequential test for decisions such as above or below a line."
+      },
+      {
+       "title": "Short fixed forms",
+       "html": "If you cannot run an adaptive test, a fixed subset chosen with an IRT model already helps. tinyBenchmarks estimates the score on several popular benchmarks from about 100 selected questions, with an average error near 2 percentage points for the models studied."
+      }
+     ],
+     "question": "Two models take an adaptive test. Both get about half the questions right. Are they equally good?",
+     "takeaway": "Ask the most informative question next, and stop when the error bar is small enough.",
+     "references": [
+      "Wainer, H. (Ed.). (2000). Computerized Adaptive Testing: A Primer (2nd ed.). Lawrence Erlbaum.",
+      "Polo, F. M., et al. (2024). tinyBenchmarks: evaluating LLMs with fewer examples. ICML. arXiv:2402.14992.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 6 (Efficiency). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "comparisons",
+     "title": "Which Models Should You Compare Next? Votes and Error Bars",
+     "youtube": "RXtyUGd--i0",
+     "summary": "Human votes are expensive. See how much one vote is worth, how models that never met can still be compared, and how to choose pairs for the decision you care about.",
+     "terms": [
+      "Comparison graph",
+      "Effective resistance",
+      "Active selection",
+      "Top choice"
+     ],
+     "notes": [
+      {
+       "title": "The information matrix is a graph Laplacian",
+       "html": "For Bradley-Terry with n<sub>ij</sub> votes, the Fisher information for the abilities is L = Σ n<sub>ij</sub>p<sub>ij</sub>(1 − p<sub>ij</sub>)(e<sub>i</sub> − e<sub>j</sub>)(e<sub>i</sub> − e<sub>j</sub>)<sup>T</sup>. This is the Laplacian of a weighted graph, so Var(θ̂<sub>a</sub> − θ̂<sub>b</sub>) = (e<sub>a</sub> − e<sub>b</sub>)<sup>T</sup>L<sup>+</sup>(e<sub>a</sub> − e<sub>b</sub>), the effective resistance."
+      },
+      {
+       "title": "Numbers",
+       "html": "100 near-even votes give weight 25, resistance 0.04, standard error 0.20. Two in series give 0.08 and 0.28. Four give 0.16 and 0.40. A direct link in parallel with a two-step path gives 1/(25 + 12.5) = 0.0267 and 0.16."
+      },
+      {
+       "title": "Design criteria",
+       "html": "D-optimal designs maximize the determinant of the information, A-optimal designs minimize the average variance, and best-arm methods concentrate on the leader and its closest rivals. They answer different questions, so name the goal first."
+      },
+      {
+       "title": "Adaptive data, honest intervals",
+       "html": "With adaptive sampling or repeated looks, ordinary 95% intervals no longer cover 95%. Use confidence sequences or a pre-specified number of looks with adjusted limits."
+      }
+     ],
+     "question": "Eight models, 100 votes left, and you must choose the best one. Do you spread the votes evenly?",
+     "takeaway": "Spend each vote where it shrinks the uncertainty that matters for your decision.",
+     "references": [
+      "Chiang, W.-L., et al. (2024). Chatbot Arena: An open platform for evaluating LLMs by human preference. ICML. arXiv:2403.04132.",
+      "Kaufmann, E., Cappé, O., & Garivier, A. (2016). On the complexity of best-arm identification in multi-armed bandit models. Journal of Machine Learning Research, 17(1), 1-42.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 6 (Efficiency). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "cold-start",
+     "title": "Cold Start: Predicting How Hard a New Question Is",
+     "youtube": "s6YSDLwIio8",
+     "summary": "How hard is a question that nobody has answered? Predict a first value from the text, let real answers correct it, and learn to spot shortcuts.",
+     "terms": [
+      "Cold start",
+      "Difficulty prediction",
+      "Prior",
+      "Anchor questions"
+     ],
+     "notes": [
+      {
+       "title": "What a correlation is worth",
+       "html": "Let β ~ N(0, 1) and let the predictor explain a share ρ² of its variance. The remaining variance is 1 − ρ², so the precision rises from 1 to 1/(1 − ρ²). For ρ = 0.7 the gain is 1/0.51 − 1 = 0.96. One answer from a model near the difficulty brings p(1 − p) = 0.25, so the text is worth 0.96/0.25 ≈ 3.8 answers. The correlation of 0.7 is an assumed value, so measure your own."
+      },
+      {
+       "title": "Explanatory item response models",
+       "html": "Instead of two steps, write β<sub>j</sub> = w·x<sub>j</sub> + ε<sub>j</sub> inside the response model, where x<sub>j</sub> are text features or an embedding. This is the linear logistic test model with an error term. It estimates w and the leftover spread together, so the weight of the prediction is set by the data."
+      },
+      {
+       "title": "Linking with anchors",
+       "html": "If a new calibration puts the anchors at β′ and the old one at β, shift the new scale by the mean of β − β′ (mean-mean linking). Plot β against β′ first. An anchor far from the line has changed, perhaps through leakage, and should be dropped."
+      },
+      {
+       "title": "Validation",
+       "html": "Split by topic or by source, not by single question. Report the correlation, the root mean square error on the ruler, and the same numbers for a length-only rival."
+      }
+     ],
+     "question": "Your difficulty predictor was trained on medical questions. Can you use it for legal ones?",
+     "takeaway": "Predict a first guess from the text, then let real answers correct it.",
+     "references": [
+      "Benedetto, L., et al. (2023). A survey on recent approaches to question difficulty estimation from text. ACM Computing Surveys, 55(9), 1-37.",
+      "Kolen, M. J., & Brennan, R. L. (2014). Test Equating, Scaling, and Linking (3rd ed.). Springer.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 6 and 8. aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "slug": "scaling-laws",
+   "title": "Scaling laws",
+   "region": "trust",
+   "question": "What do trends across model sizes really show?",
+   "intro": "Power laws become straight lines on log-log axes. The part explains how to read them, where they stop, and how a strict metric can create a sudden jump.",
+   "leadsTo": "A trend is only as good as the scores in it, so the noise around a score comes next.",
+   "lessons": [
+    {
+     "id": "loglog",
+     "title": "Scaling Laws: Why AI Progress Looks Like a Straight Line",
+     "youtube": "JJ4dIVI5xgo",
+     "summary": "Progress in AI often looks like a straight line, on the right axes. See why a power law becomes a line, what ten times more compute buys, and where the floor is.",
+     "terms": [
+      "Power law",
+      "Log-log plot",
+      "Exponent",
+      "Floor"
+     ],
+     "notes": [
+      {
+       "title": "The formula",
+       "html": "L(C) = a·C<sup>−b</sup> + c. Without c, log L = log a − b·log C, a line with slope −b. Kaplan et al. (2020) report exponents of about 0.050 for training compute, 0.076 for parameters and 0.095 for data, for transformer language models with a cross-entropy loss. The exponent depends on the data, the architecture and how compute is split."
+      },
+      {
+       "title": "How the budget is split matters",
+       "html": "Hoffmann et al. (2022) found that, for a given compute budget, parameters and training tokens should grow at about the same rate. A line measured with an unbalanced recipe therefore predicts a model that nobody should train."
+      },
+      {
+       "title": "Fitting",
+       "html": "Ordinary least squares on log L weights relative errors equally, which is usually what you want. The floor c and the exponent b are strongly correlated in a fit, so report a joint interval. Leave out the largest run, predict it, and publish the miss."
+      },
+      {
+       "title": "The curves in the video",
+       "html": "Except for the 0.05 example, the curves use b = 0.30 and a floor of 5%, chosen so that the shapes are visible. They are illustrations, not estimates."
+      }
+     ],
+     "question": "A line fits three points perfectly on a log-log plot. Would you trust it a hundred times further out?",
+     "takeaway": "On a log-log plot, equal steps mean equal ratios. A straight line there is a power law.",
+     "references": [
+      "Kaplan, J., et al. (2020). Scaling laws for neural language models. arXiv:2001.08361.",
+      "Hoffmann, J., et al. (2022). Training compute-optimal large language models. arXiv:2203.15556.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 8 (Predictability). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "jumps",
+     "title": "Sudden Jumps in AI Ability: Real or Made by the Metric?",
+     "youtube": "QTyaxS1PpCE",
+     "summary": "Some abilities seem to appear from nowhere. See how a strict metric can turn smooth progress into a jump, and how to tell when a jump is real.",
+     "terms": [
+      "Forecast",
+      "Emergence",
+      "Exact match",
+      "Partial credit"
+     ],
+     "notes": [
+      {
+       "title": "The step model",
+       "html": "If a task needs L independent steps with success p each, exact-match accuracy is p<sup>L</sup>. Its slope with respect to p is L·p<sup>L−1</sup>, which is largest near p = 1. For L = 20: 0.80 → 0.012, 0.90 → 0.122, 0.95 → 0.358, 0.98 → 0.668. Real steps are not independent, so p<sup>L</sup> is a guide, not a law."
+      },
+      {
+       "title": "The rule of three",
+       "html": "If you see 0 successes in n trials, the 95% upper bound on the rate is about 3/n. Zero out of 100 is still compatible with 3%. State this bound instead of writing 0%."
+      },
+      {
+       "title": "Forecasting on the logit scale",
+       "html": "Fit logit p against log size, extrapolate with an interval, and transform both ends of the interval with p ↦ p<sup>L</sup>. Transforming only the center hides most of the uncertainty near the cliff."
+      },
+      {
+       "title": "What the debate is about",
+       "html": "Wei et al. (2022) described abilities absent in small models and present in large ones. Schaeffer et al. (2023) showed that many of these curves become smooth under a continuous metric with the same outputs. Whether every case disappears this way is still an empirical question for each task."
+      }
+     ],
+     "question": "A benchmark goes from 1% to 40% in one model generation. Has a new skill appeared?",
+     "takeaway": "A strict metric can turn smooth progress into a sudden jump. Look underneath before you call it new.",
+     "references": [
+      "Schaeffer, R., Miranda, B., & Koyejo, S. (2023). Are emergent abilities of large language models a mirage? NeurIPS. arXiv:2304.15004.",
+      "Wei, J., et al. (2022). Emergent abilities of large language models. TMLR. arXiv:2206.07682.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 8 (Predictability). aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "slug": "reliability",
+   "title": "Reliability",
+   "region": "trust",
+   "question": "How much of a score is signal?",
+   "intro": "Scores vary with questions, runs, prompts and judges. Generalizability theory splits this variance, helps to plan a study, and data-driven checks find broken or unfair questions.",
+   "leadsTo": "A stable score can still measure the wrong thing.",
+   "lessons": [
+    {
+     "id": "noise",
+     "title": "Why AI Scores Change Every Time You Measure",
+     "youtube": "yoOIP1A0R_k",
+     "summary": "The same model, the same test, five different scores. Meet the sources of noise, see how they add up, and why more questions remove only one of them.",
+     "terms": [
+      "Sampling error",
+      "Prompt variation",
+      "Judge noise",
+      "Paired comparison"
+     ],
+     "notes": [
+      {
+       "title": "The variance sum",
+       "html": "If the sources are independent, Var(score) = σ²<sub>questions</sub>/n + σ²<sub>wording</sub>/w + σ²<sub>judge</sub>/j + σ²<sub>run</sub>/r, where n, w, j, r count how many you average over. In the example: 3.2 + 4.0 + 1.0 + 0.25 = 8.45 squared points, so the total standard error is 2.9."
+      },
+      {
+       "title": "Clustered questions",
+       "html": "When several questions share one passage, they are not independent. Use a clustered standard error, which sums residuals within each cluster before squaring. Miller (2024) shows real evaluations where the clustered error is up to about three times the simple one."
+      },
+      {
+       "title": "Paired differences",
+       "html": "Var(ȳ<sub>A</sub> − ȳ<sub>B</sub>) = [Var(y<sub>A</sub>) + Var(y<sub>B</sub>) − 2Cov(y<sub>A</sub>, y<sub>B</sub>)]/n. The covariance is positive when both models find the same questions hard, which is almost always the case."
+      },
+      {
+       "title": "The numbers here",
+       "html": "The wording, judge and run values (2, 1 and 0.5 points) are examples. Measure them for your own test: repeat it with 5 wordings, 3 judges and 5 runs, and compute the standard deviation for each."
+      }
+     ],
+     "question": "You double the number of questions, but the total error hardly changes. What does that tell you?",
+     "takeaway": "More questions remove only one kind of noise. Find the largest source first.",
+     "references": [
+      "Miller, E. (2024). Adding error bars to evals: A statistical approach to language model evaluations. arXiv:2411.00640.",
+      "Sclar, M., et al. (2024). Quantifying language models' sensitivity to spurious features in prompt design. ICLR. arXiv:2310.11324.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 5 (Reliability). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "gtheory",
+     "title": "Generalizability Theory: How Much of a Score Is Real?",
+     "youtube": "HULc5SKNXQ4",
+     "summary": "How much of the difference between scores belongs to the models? Split the noise into its parts with generalizability theory, and see why 50 questions can beat 500.",
+     "terms": [
+      "Variance components",
+      "Facets",
+      "G coefficient",
+      "Interaction"
+     ],
+     "notes": [
+      {
+       "title": "The model",
+       "html": "Y<sub>mqj</sub> = μ + m + q + j + mq + mj + qj + e, with variances σ²<sub>m</sub>, …, σ²<sub>e</sub>. For ranking, Eρ² = σ²<sub>m</sub> / (σ²<sub>m</sub> + σ²<sub>mq</sub>/n<sub>q</sub> + σ²<sub>mj</sub>/n<sub>j</sub> + σ²<sub>e</sub>/(n<sub>q</sub>n<sub>j</sub>))."
+      },
+      {
+       "title": "The numbers",
+       "html": "Example components: model 0.020, question 0.050, judge 0.002, model×question 0.040, model×judge 0.004, question×judge 0.004, residual 0.080. With 50 questions and 1 judge the error is 0.0008 + 0.0040 + 0.0016 = 0.0064, so G = 0.020/0.0264 = 0.76. With 500 and 1 it is 0.83, with 50 and 3 it is 0.88."
+      },
+      {
+       "title": "Ranking or absolute score?",
+       "html": "If you compare against a fixed line such as 80%, hard questions and strict judges no longer cancel. The index Φ adds σ²<sub>q</sub>/n<sub>q</sub>, σ²<sub>j</sub>/n<sub>j</sub> and σ²<sub>qj</sub>/(n<sub>q</sub>n<sub>j</sub>) to the noise, so Φ ≤ G."
+      },
+      {
+       "title": "Estimation",
+       "html": "In a balanced design, set each ANOVA mean square equal to its expectation and solve. Negative estimates happen with few models or judges. Mixed models fitted by REML handle missing cells. With only three judges, σ²<sub>mj</sub> itself is very uncertain, so report an interval."
+      }
+     ],
+     "question": "Your test has a reliability of 0.95 across tiny and huge models. Can it rank five similar large models?",
+     "takeaway": "Reliability is the share of the differences that comes from the models themselves.",
+     "references": [
+      "Brennan, R. L. (2001). Generalizability Theory. Springer.",
+      "Cronbach, L. J., Gleser, G. C., Nanda, H., & Rajaratnam, N. (1972). The Dependability of Behavioral Measurements. Wiley.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 5 (Reliability). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "dstudy",
+     "title": "Planning an AI Evaluation: How Many Questions and Judges?",
+     "youtube": "dvKvkfl78LU",
+     "summary": "You can pay for 200 grades. More questions, more runs or more judges? Use a small pilot to draw a map of designs, and choose the cheapest one that reaches your goal.",
+     "terms": [
+      "D-study",
+      "Budget",
+      "Design",
+      "Target reliability"
+     ],
+     "notes": [
+      {
+       "title": "From pilot to plan",
+       "html": "A G-study estimates the variance components. A D-study plugs them into G(n<sub>q</sub>, n<sub>j</sub>) for designs that you have not run. The optimum is only as good as the components, so compute it again with the lower and upper ends of their intervals."
+      },
+      {
+       "title": "The best number of judges",
+       "html": "Fix the budget B = n<sub>q</sub>n<sub>j</sub>. The error is σ²<sub>mq</sub>n<sub>j</sub>/B + σ²<sub>mj</sub>/n<sub>j</sub> + σ²<sub>e</sub>/B. It is smallest at n<sub>j</sub> = √(B·σ²<sub>mj</sub>/σ²<sub>mq</sub>). For B = 200 and the example values this is √20 ≈ 4.5."
+      },
+      {
+       "title": "With prices",
+       "html": "If a question costs c<sub>q</sub> and a grade costs c<sub>g</sub>, the budget is n<sub>q</sub>(c<sub>q</sub> + n<sub>j</sub>c<sub>g</sub>). The optimum becomes n<sub>j</sub> = √((σ²<sub>e</sub>c<sub>q</sub> + Bσ²<sub>mj</sub>)/(σ²<sub>mq</sub>c<sub>g</sub>)), so expensive questions push toward more grades per question."
+      },
+      {
+       "title": "Crossed or nested",
+       "html": "The formulas assume that every judge grades every answer. If each question has its own judges, the judge effects move into the question term, and the comparison between judges is lost. Keep a crossed subset to estimate it."
+      }
+     ],
+     "question": "The plan says that you need more grades than you can pay for. What are your honest options?",
+     "takeaway": "Choose the design before you collect the data, and spend the budget on the largest noise.",
+     "references": [
+      "Brennan, R. L. (2001). Generalizability Theory. Springer.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 5 (Reliability) and 11 (Design). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "broken-items",
+     "title": "Finding Broken Test Questions with Data",
+     "youtube": "LxmuW9ZNN-0",
+     "summary": "Even famous benchmarks contain wrong answer keys. Learn three shapes that reveal a broken question, how to scan a thousand of them, and how to repair a test without cheating.",
+     "terms": [
+      "Item-rest correlation",
+      "Wrong key",
+      "Discrimination",
+      "Review"
+     ],
+     "notes": [
+      {
+       "title": "Item-rest correlation",
+       "html": "r<sub>j</sub> = corr(y<sub>·j</sub>, S − y<sub>·j</sub>). The question is left out of the total, otherwise r<sub>j</sub> is inflated by its correlation with itself. In 2PL terms, r<sub>j</sub> &lt; 0 corresponds to a negative slope a<sub>j</sub>."
+      },
+      {
+       "title": "Precision of a flag list",
+       "html": "In the simulation (60 models, 1,000 four-option questions, 40 with a wrong key), the 60 lowest item-rest correlations are read. The hit rate depends on the number of models: with 10 models, r<sub>j</sub> has a standard error near 0.3, and the list is mostly noise."
+      },
+      {
+       "title": "The 6.5% figure",
+       "html": "Gema et al. (2025) re-annotated a subset of MMLU and estimated that 6.49% of the questions contain an error, with large differences between subjects. Such an estimate applies to that benchmark, not to benchmarks in general."
+      },
+      {
+       "title": "Models as reviewers",
+       "html": "Agreement of several strong models against the key is a useful extra flag. It is not proof, because models share training data and can share the same mistake. Record who decided, and why, for each change."
+      }
+     ],
+     "question": "A question is missed by every model. Should you delete it?",
+     "takeaway": "Let the data point at suspicious questions, then let a person read them.",
+     "references": [
+      "Gema, A. P., et al. (2025). Are we done with MMLU? NAACL. arXiv:2406.04127.",
+      "Embretson, S. E., & Reise, S. P. (2000). Item Response Theory for Psychologists. Lawrence Erlbaum.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 5 and 11. aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "dif",
+     "title": "Is This Question Fair? Differential Item Functioning",
+     "youtube": "tCk3GNUp-Tg",
+     "summary": "Two versions of one question, with the same drug under two names. Learn to compare groups at the same ability, and to find questions that treat them differently.",
+     "terms": [
+      "DIF",
+      "Matching",
+      "Odds ratio",
+      "Fair comparison"
+     ],
+     "notes": [
+      {
+       "title": "Mantel-Haenszel",
+       "html": "At score level k, let A<sub>k</sub>, B<sub>k</sub> be right and wrong answers in group Y, C<sub>k</sub>, D<sub>k</sub> in group X, and T<sub>k</sub> the total. The common odds ratio is α̂ = Σ<sub>k</sub>(A<sub>k</sub>D<sub>k</sub>/T<sub>k</sub>) / Σ<sub>k</sub>(B<sub>k</sub>C<sub>k</sub>/T<sub>k</sub>). Under Rasch, log α equals the difference between the two difficulties."
+      },
+      {
+       "title": "The large-DIF line",
+       "html": "Educational Testing Service reports Δ = −2.35·log α and calls |Δ| ≥ 1.5 (and significantly above 1) large, which corresponds to an odds ratio of about 1.9. The example shift of 0.8 logits gives α = 2.2 and |Δ| = 1.9."
+      },
+      {
+       "title": "Purification",
+       "html": "If the matching score itself contains unfair questions, the matching is biased. Remove flagged questions from the total, repeat the analysis, and continue until the list is stable. If most of the test favors one group, matching on the total cannot reveal it."
+      },
+      {
+       "title": "Many tests",
+       "html": "Use a false discovery rate correction when scanning hundreds of questions, and report effect sizes. DIF needs a fair number of models per group. With ten models per family, only very large effects are visible."
+      }
+     ],
+     "question": "On one question, family X scores 40% and family Y scores 70%. Is the question unfair to X?",
+     "takeaway": "Compare groups at the same ability. A gap that remains belongs to the question.",
+     "references": [
+      "Holland, P. W., & Wainer, H. (Eds.). (1993). Differential Item Functioning. Lawrence Erlbaum.",
+      "Holland, P. W., & Thayer, D. T. (1988). Differential item performance and the Mantel-Haenszel procedure. In Test Validity. Lawrence Erlbaum.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 5 (Reliability). aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "slug": "validity",
+   "title": "Validity",
+   "region": "trust",
+   "question": "Does the test measure what it claims to measure?",
+   "intro": "Validity belongs to a claim and its use. The part treats it as a causal question, collects five kinds of evidence, separates ability from test format, and compares scores with outcomes.",
+   "leadsTo": "Evidence from one setting has to be carried to another, which needs causal reasoning.",
+   "lessons": [
+    {
+     "id": "causal-validity",
+     "title": "Does the Test Measure What It Says? Causal Validity",
+     "youtube": "cbBCkV9y5qg",
+     "summary": "A test can be perfectly stable and measure the wrong thing. Use two experiments to check validity: change the ability, then change something else.",
+     "terms": [
+      "Validity",
+      "Construct",
+      "Intervention",
+      "Invariance"
+     ],
+     "notes": [
+      {
+       "title": "The definition",
+       "html": "Borsboom, Mellenbergh and van Heerden (2004): a test is valid for measuring an attribute if (a) the attribute exists and (b) variations in the attribute causally produce variation in the measurement outcomes. This is stricter than the unified view of validity as a judgment about evidence, used in the testing Standards."
+      },
+      {
+       "title": "Writing it down",
+       "html": "With ability A, side features Z and score S: responsiveness is E[S | do(A = a′)] − E[S | do(A = a)] ≠ 0, and invariance is E[S | do(Z = z′)] = E[S | do(Z = z)] for each irrelevant Z. Report both effects with intervals. Invariance cannot be proven, only bounded, so use an equivalence test with a margin fixed in advance."
+      },
+      {
+       "title": "A worked contrast",
+       "html": "A model scores 82% on the original test, 63% when all options have the same length, and 80% when the order is shuffled. The length effect of 19 points is larger than most gaps between neighbours on a leaderboard, so rankings on this test are not about the named ability."
+      },
+      {
+       "title": "Limits of ablation",
+       "html": "Unlearning or fine-tuning rarely touches one ability alone. Include at least one control test that should not move, and report how far it did."
+      }
+     ],
+     "question": "Two tests have a correlation of 0.95 across many models. Do they measure the same thing?",
+     "takeaway": "Change the ability: the score must move. Change something else: the score must stay.",
+     "references": [
+      "Borsboom, D., Mellenbergh, G. J., & van Heerden, J. (2004). The concept of validity. Psychological Review, 111(4), 1061-1071.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 1 (Validity). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "five-evidence",
+     "title": "Five Kinds of Evidence Behind an AI Score",
+     "youtube": "Y3oZklUmF1E",
+     "summary": "A score cannot be valid in general, only for a claim and a use. See the five kinds of evidence that hold up a claim, and how to find the weakest one.",
+     "terms": [
+      "Content",
+      "Process",
+      "Structure",
+      "Relations",
+      "Consequences"
+     ],
+     "notes": [
+      {
+       "title": "Where the five come from",
+       "html": "The Standards (2014) list evidence based on test content, response processes, internal structure, relations to other variables, and consequences of testing. They are sources of evidence for one interpretation, not five types of validity."
+      },
+      {
+       "title": "A template",
+       "html": "Write one row per source: the claim it supports, what you checked, the result with its uncertainty, and what would have changed your mind. Empty rows stay visible. Kane's argument-based approach orders the same material as a chain: from answer to score, from score to all possible questions, from there to real use."
+      },
+      {
+       "title": "A quick content check",
+       "html": "With job shares w<sub>t</sub> and test shares q<sub>t</sub> per topic, the total variation distance ½Σ<sub>t</sub>|w<sub>t</sub> − q<sub>t</sub>| summarizes the mismatch. For w = (0.40, 0.20, 0.30, 0.10) and q = (0.63, 0.10, 0.27, 0), it is 0.23."
+      },
+      {
+       "title": "Numbers in the video",
+       "html": "The topic counts and the 55% without the question are illustrations. The test itself is real practice: run the benchmark with the question removed and compare with guessing."
+      }
+     ],
+     "question": "A benchmark was validated for research. A hospital wants to use it to approve a model. Is that fine?",
+     "takeaway": "You do not validate a test. You support one claim, for one use, with several kinds of evidence.",
+     "references": [
+      "AERA, APA, & NCME. (2014). Standards for Educational and Psychological Testing. American Educational Research Association.",
+      "Messick, S. (1995). Validity of psychological assessment. American Psychologist, 50(9), 741-749.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 1 (Validity). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "mtmm",
+     "title": "Ability or Test Format? The Multitrait-Multimethod Matrix",
+     "youtube": "Ob9D9ZAJKY4",
+     "summary": "Is the model good at medicine, or good at quizzes? Measure several abilities in several formats, and read the matrix that separates the two.",
+     "terms": [
+      "Trait",
+      "Method",
+      "Convergent evidence",
+      "Discriminant evidence"
+     ],
+     "notes": [
+      {
+       "title": "The Campbell-Fiske rules",
+       "html": "(1) Same trait, different method: clearly above zero. (2) Higher than the different-trait, different-method values in its row and column. (3) Higher than the different-trait, same-method values. (4) The pattern among traits looks similar in every block. In the example, rules 1 and 2 hold, and rule 3 holds only by a small margin for the quiz."
+      },
+      {
+       "title": "A rough size of the method effect",
+       "html": "Mean same-method, different-trait correlation minus mean different-method, different-trait correlation. Quiz: (0.50 + 0.54 + 0.48)/3 − 0.19 = 0.32. Conversation: (0.29 + 0.31 + 0.27)/3 − 0.19 = 0.10."
+      },
+      {
+       "title": "Low correlation may be low reliability",
+       "html": "Correct for reliability before interpreting: r<sub>true</sub> = r/√(ρ<sub>X</sub>ρ<sub>Y</sub>). With reliabilities 0.8 and 0.7, an observed 0.55 corresponds to 0.73."
+      },
+      {
+       "title": "Model-based version",
+       "html": "A confirmatory factor model with trait factors and method factors gives each score a trait share, a method share and an error share. It needs many models, and it is often unstable with only two methods. The correlations in the video are made up for teaching."
+      }
+     ],
+     "question": "Three multiple-choice benchmarks for three abilities agree strongly. Is that good news?",
+     "takeaway": "Measure each ability in at least two ways, or you cannot tell ability from format.",
+     "references": [
+      "Campbell, D. T., & Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix. Psychological Bulletin, 56(2), 81-105.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 1 (Validity). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "predictive",
+     "title": "Do AI Benchmarks Predict Real-World Performance?",
+     "youtube": "w78Aiw8E_GE",
+     "summary": "The model with the higher benchmark score needed more corrections in the clinic. See why the link looks weaker at the top, how noise hides it, and how to turn it into a decision.",
+     "terms": [
+      "Criterion",
+      "Predictive validity",
+      "Range restriction",
+      "Attenuation"
+     ],
+     "notes": [
+      {
+       "title": "Range restriction",
+       "html": "If selection is on the score X and the relation is linear with constant spread, r′ = ρu/√(ρ²u² + 1 − ρ²), where u is the ratio of the restricted to the full standard deviation of X. For the top 20% of a normal distribution u = 0.468, so ρ = 0.70 becomes 0.42."
+      },
+      {
+       "title": "Attenuation",
+       "html": "r<sub>observed</sub> = r<sub>true</sub>·√(ρ<sub>X</sub>ρ<sub>Y</sub>). Report the corrected and the uncorrected value together, with the source of the reliabilities. The two corrections can be combined, but the errors then multiply."
+      },
+      {
+       "title": "From correlation to choices",
+       "html": "For two random cases from a bivariate normal distribution, P(same order) = ½ + arcsin(ρ)/π. For 0.70 this gives 0.747. In the top fifth the distribution is no longer normal, so the 62% was simulated."
+      },
+      {
+       "title": "How many models?",
+       "html": "The standard error of a correlation is about (1 − r²)/√(n − 1). With 12 models and r = 0.4, it is 0.25, which is compatible with almost no link and with a strong one. Collect outcomes for more models, or for more tasks per model, before drawing conclusions."
+      }
+     ],
+     "question": "Among the ten best models, the benchmark does not predict clinic results at all. Is the benchmark useless?",
+     "takeaway": "Check the score against the outcome you care about, in the range where you decide.",
+     "references": [
+      "Sackett, P. R., & Yang, H. (2000). Correction for range restriction: An expanded typology. Journal of Applied Psychology, 85(1), 112-118.",
+      "Spearman, C. (1904). The proof and measurement of association between two things. American Journal of Psychology, 15(1), 72-101.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 1 (Validity). aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "slug": "cause-and-shift",
+   "title": "Cause and shift",
+   "region": "trust",
+   "question": "What happens to a score when the data or the world changes?",
+   "intro": "Contamination, distribution shift and imperfect AI judges are three ways in which a score misses its target. Each has a correction, with assumptions that can be stated and checked.",
+   "leadsTo": "The next change comes from people, who react to the score.",
+   "lessons": [
+    {
+     "id": "contamination",
+     "title": "Did the Model See the Test? Contamination as Cause and Effect",
+     "youtube": "zlSTl0EwLW0",
+     "summary": "Did the model learn the skill, or did it see the test? Use fresh twins of old questions, subtract twice, and learn what can still go wrong.",
+     "terms": [
+      "Contamination",
+      "Confounder",
+      "Fresh twins",
+      "Difference in differences"
+     ],
+     "notes": [
+      {
+       "title": "The estimand",
+       "html": "Let Y<sub>j</sub>(1) and Y<sub>j</sub>(0) be the result on question j if it was seen or not seen. The contamination effect is E[Y(1) − Y(0)] over the seen questions. Only one of the two can be observed for each question and model."
+      },
+      {
+       "title": "Difference in differences",
+       "html": "Effect = (S<sub>old</sub> − S<sub>new</sub>) − (C<sub>old</sub> − C<sub>new</sub>). It is unbiased if the twins would cost both models the same number of points without a leak (parallel trends). On a percent scale this can fail when models differ much in ability, so repeat the calculation on the logit scale: here (2.20 − 1.27) − (1.52 − 1.39) = 0.80 logits."
+      },
+      {
+       "title": "Uncertainty",
+       "html": "If questions and twins are paired, use the standard error of the paired difference. With 200 pairs and about 20% discordant pairs per model, each gap has a standard error near 3 points. The difference of two gaps then has about 4, less if the same questions are hard for both models."
+      },
+      {
+       "title": "A published case",
+       "html": "Zhang et al. (2024) wrote about 1,000 new questions in the style of a well-known arithmetic benchmark. Some model families lost up to about 8 to 13 points, while the strongest models lost very little, which fits both reasoning and some memorization."
+      }
+     ],
+     "question": "A model scores 12 points lower on fresh questions. Is that proof that it saw the old ones?",
+     "takeaway": "Compare old questions with fresh twins, and compare the gap with a model that could not have seen them.",
+     "references": [
+      "Zhang, H., et al. (2024). A careful examination of large language model performance on grade school arithmetic. NeurIPS Datasets and Benchmarks. arXiv:2405.00332.",
+      "Pearl, J., & Mackenzie, D. (2018). The Book of Why. Basic Books.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 9 (Intervention). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "shift",
+     "title": "Distribution Shift: When the Real World Is Not the Test",
+     "youtube": "rPPdvnRA-LQ",
+     "summary": "Two models tie on the benchmark, and one wins by 30 points in the clinic. Learn to reweight a test to match your users, what it costs, and what no weight can repair.",
+     "terms": [
+      "Distribution shift",
+      "Reweighting",
+      "Effective sample size",
+      "Overlap"
+     ],
+     "notes": [
+      {
+       "title": "Importance weighting",
+       "html": "If only the input mix changes, E<sub>clinic</sub>[Y] = E<sub>test</sub>[w(X)Y] with w(x) = p<sub>clinic</sub>(x)/p<sub>test</sub>(x). Dividing by the sum of the weights instead of n makes the estimate more stable at the price of a small bias."
+      },
+      {
+       "title": "Effective sample size",
+       "html": "Kish's formula is n<sub>eff</sub> = (Σw)²/Σw². With 50 weights of 1.6 and 50 of 0.4: 100²/(50·2.56 + 50·0.16) = 10,000/136 = 73.5. This is a rule of thumb: the actual variance also depends on where the errors are."
+      },
+      {
+       "title": "Doubly robust estimates",
+       "html": "Combine weights with a model m(x) of the expected score: average m(x) over the clinic, then add the weighted average of y − m(x) on the test. The result is consistent if either the weights or the model is right. The adaptive testing and difficulty models of this course are natural choices for m."
+      },
+      {
+       "title": "Names for the kinds of shift",
+       "html": "Covariate shift: p(x) changes, p(y | x) stays. Label shift: p(y) changes, p(x | y) stays. Concept shift: p(y | x) itself changes. Only the first two can be corrected from old labels. The dose change in the video is an invented example, not medical advice."
+      }
+     ],
+     "question": "After reweighting, one emergency question counts as much as 50 others. Do you trust the result?",
+     "takeaway": "Reweight the test to match your users. But no weight can repair a topic that is missing.",
+     "references": [
+      "Shimodaira, H. (2000). Improving predictive inference under covariate shift by weighting the log-likelihood function. Journal of Statistical Planning and Inference, 90(2), 227-244.",
+      "Quiñonero-Candela, J., et al. (Eds.). (2009). Dataset Shift in Machine Learning. MIT Press.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 9 (Intervention). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "ppi",
+     "title": "Few Human Labels, Many AI Labels: Prediction-Powered Inference",
+     "youtube": "ZZpXbI3tfVs",
+     "summary": "A nurse can check 100 answers, a judge model can check 10,000. Combine them with prediction-powered inference and get a correct answer with a smaller error bar.",
+     "terms": [
+      "LLM judge",
+      "Bias",
+      "Rectifier",
+      "Confidence interval"
+     ],
+     "notes": [
+      {
+       "title": "The estimator",
+       "html": "θ̂ = (1/N)Σ f(x̃<sub>i</sub>) + (1/n)Σ (y<sub>i</sub> − f(x<sub>i</sub>)). The first term uses the judge f on N unlabeled cases, the second is the rectifier from n labeled ones. The standard error is √(Var(f)/N + Var(y − f)/n)."
+      },
+      {
+       "title": "The numbers",
+       "html": "On the 100 labeled answers, the judge says good 9 times when the nurse says bad, and the reverse twice. The mean of y − f is −0.07 and its variance is 0.11 − 0.0049 = 0.105. So the standard error is √(0.105/100 + 0.148/10,000) = 0.0326, against 0.0427 for the nurse alone. The ratio squared is 1.71."
+      },
+      {
+       "title": "Power tuning (PPI++)",
+       "html": "Multiply the judge by λ in both terms. The best λ is about Cov(y, f)/((1 + n/N)Var(f)). It is near 1 for an excellent judge and near 0 for a useless one, so asymptotically the interval is never wider than the classical one."
+      },
+      {
+       "title": "Small samples",
+       "html": "With fewer than about 50 human labels, or with rates near 0% or 100%, the normal interval is unreliable. Use a bootstrap or an exact method. If the human sample is stratified, weight each stratum's rectifier by its share."
+      }
+     ],
+     "question": "Your judge agrees with people only as often as a coin flip. What happens to this method?",
+     "takeaway": "Let the judge label everything, and let a few human labels measure the judge's error.",
+     "references": [
+      "Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I., & Zrnic, T. (2023). Prediction-powered inference. Science, 382(6671), 669-674. arXiv:2301.09633.",
+      "Angelopoulos, A. N., Duchi, J. C., & Zrnic, T. (2023). PPI++: Efficient prediction-powered inference. arXiv:2311.01453.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 12 (Application). aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "slug": "evaluation-as-a-game",
+   "title": "Evaluation as a game",
+   "region": "use",
+   "question": "What happens when people optimize the score?",
+   "intro": "Selection and pressure make top scores look better than they are. The part covers Goodhart's law, leaderboards that leak less, and tests whose questions change while their construct is public.",
+   "leadsTo": "Tests that inform decisions need rules, roles and a plan for what comes after.",
+   "lessons": [
+    {
+     "id": "goodhart",
+     "title": "When a Benchmark Becomes a Target: Goodhart's Law",
+     "youtube": "1aXEBHZ3MnQ",
+     "summary": "When a score decides something, people push it. See Goodhart's law at work, why the best of a hundred equal models looks five points better, and what helps.",
+     "terms": [
+      "Goodhart's law",
+      "Winner's curse",
+      "Selection",
+      "Proxy"
+     ],
+     "notes": [
+      {
+       "title": "Best of k",
+       "html": "If k scores have the same true value and independent normal noise with standard deviation σ, the expected maximum is σ·m<sub>k</sub> above the truth, with m<sub>k</sub> = 0, 0.85, 1.54, 2.07 and 2.51 for k = 1, 3, 10, 27 and 100. A good approximation for large k is √(2 ln k), which overshoots for small k."
+      },
+      {
+       "title": "Four versions of Goodhart",
+       "html": "Manheim and Garrabrant (2018) separate regressional (noise is selected with the signal), extremal (the relation changes in the tail), causal (acting on the proxy does not move the goal) and adversarial (someone else optimizes against you). The winner's curse is the first, the longer answers are the third and fourth."
+      },
+      {
+       "title": "Shrinking the winner",
+       "html": "With a known noise level s and a spread τ of true values, report μ + τ²/(τ² + s²)·(score − μ) for the winner. This is the partial pooling estimate, and it removes most of the selection effect when all candidates enter the same model."
+      },
+      {
+       "title": "The 27 versions",
+       "html": "Singh et al. (2025) report 27 private variants tested by one provider before a public release on a voting leaderboard. The four points in the video use our example noise of two points, not that leaderboard's scale."
+      }
+     ],
+     "question": "You choose the best of 100 prompts on a small test. Will it keep its score tomorrow?",
+     "takeaway": "The harder you push on a score, the less it says. The winner is always partly lucky.",
+     "references": [
+      "Manheim, D., & Garrabrant, S. (2018). Categorizing variants of Goodhart's law. arXiv:1803.04585.",
+      "Singh, S., et al. (2025). The leaderboard illusion. arXiv:2504.20879.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 10 (Ecosystem). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "ladder",
+     "title": "How to Climb a Leaderboard Without Learning Anything",
+     "youtube": "qO9NF3JzLJQ",
+     "summary": "A coin can climb a leaderboard with secret questions. See how every score leaks a little, and how the Ladder keeps a board honest for longer.",
+     "terms": [
+      "Adaptive overfitting",
+      "Holdout",
+      "Ladder",
+      "Information leak"
+     ],
+     "notes": [
+      {
+       "title": "Why coins climb",
+       "html": "A random list agrees with the key on a share ½ + δ, with δ of order 1/(2√n). Keeping the sign of δ gives an expected edge of about 0.4/√n per list and per question. A majority vote of k such lists reaches about Φ(√(2k/(πn))). For n = 1,000 and k = 500 this is 0.71, and for k = 200 it is 0.64. The curve in the video is one simulated run."
+      },
+      {
+       "title": "The Ladder",
+       "html": "Report a new score only if it exceeds the previous best by a step η, rounded to a multiple of η. Blum and Hardt (2015) show that the error of the best reported score then grows only with (log(kn)/n)<sup>1/3</sup>, so it depends on the logarithm of the number of submissions k."
+      },
+      {
+       "title": "Reusable holdout",
+       "html": "Thresholdout compares the training and holdout values and answers with a noisy holdout value only if they differ clearly. It uses differential privacy to bound how much each answer reveals."
+      },
+      {
+       "title": "What large studies find",
+       "html": "In many public competitions and re-created image benchmarks, ordinary teams overfit adaptively less than the worst case allows. A new test set often lowers all scores but keeps most of the order. The defenses are cheap insurance, not a sign that every board is broken."
+      }
+     ],
+     "question": "Your leaderboard shows scores with four decimals. Why is that a bad idea?",
+     "takeaway": "Every answer of a leaderboard leaks a little. Give away less, and it stays honest for longer.",
+     "references": [
+      "Blum, A., & Hardt, M. (2015). The Ladder: A reliable leaderboard for machine learning competitions. ICML. arXiv:1502.04585.",
+      "Dwork, C., et al. (2015). The reusable holdout: Preserving validity in adaptive data analysis. Science, 349(6248), 636-638.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 10 (Ecosystem). aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "hide",
+     "title": "Hide the Questions, Publish What the Test Measures",
+     "youtube": "W4wAg-DVe70",
+     "summary": "A driving test hides the route, not the skill. See why random questions change behavior, how to run a question pool, and what every test should publish.",
+     "terms": [
+      "Randomization",
+      "Question pool",
+      "Transparency",
+      "Game theory"
+     ],
+     "notes": [
+      {
+       "title": "The game in numbers",
+       "html": "Let x be the share of effort on medication and p the chance that it is tested. With diminishing returns, for example a score of 50 + 40·√(2x − x²) per topic, half and half gives about 85, and preparing one topic gives 90 and 50. The builder's best x moves toward ½ as p moves toward ½. With constant returns (50 + 40x) the builder is indifferent at p = ½, so the effect needs either diminishing returns or a penalty for the worst topic. The 80 in the video is a round value between the two."
+      },
+      {
+       "title": "How often to draw a topic",
+       "html": "If topic t matters w<sub>t</sub> and scores within it vary with standard deviation σ<sub>t</sub>, the most precise fixed-size test draws in proportion to w<sub>t</sub>σ<sub>t</sub> (Neyman allocation). For incentives, never let an important topic fall to zero."
+      },
+      {
+       "title": "Templates are not independent questions",
+       "html": "Fifty versions of one template behave like far fewer than fifty questions. Treat the template as a cluster in every error bar."
+      },
+      {
+       "title": "Renewal",
+       "html": "Live benchmarks replace questions on a schedule. Keep 10 to 20% anchors, check them for drift, and link the versions on the anchor items before comparing scores over time."
+      }
+     ],
+     "question": "A company says: our test is secret, so please trust our score. What is missing?",
+     "takeaway": "Tell everyone what you measure and how. Keep secret which questions come next.",
+     "references": [
+      "Hardt, M., Megiddo, N., Papadimitriou, C., & Wootters, M. (2016). Strategic classification. ITCS. arXiv:1506.06980.",
+      "White, C., et al. (2025). LiveBench: A challenging, contamination-limited LLM benchmark. ICLR. arXiv:2406.19314.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science, ch. 10 (Ecosystem). aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "slug": "safety-and-governance",
+   "title": "Safety and governance",
+   "region": "use",
+   "question": "How does a measurement become a responsible decision?",
+   "intro": "Attack success rates, decision thresholds and the study of model behavior lead to a complete audit for one real use, from the claim to a one-page report.",
+   "leadsTo": "The audit returns to the first question of the course: what does the score claim?",
+   "lessons": [
+    {
+     "id": "red-team",
+     "title": "Red Teaming as Measurement: What an Attack Success Rate Means",
+     "youtube": "II4WNmi_aQU",
+     "summary": "One report says 2% of attacks worked, another says 11%. Learn what an attack success rate hides, how a judge can triple it, and what zero in 300 tries really means.",
+     "terms": [
+      "Red teaming",
+      "Attack success rate",
+      "Rule of three",
+      "Judge error"
+     ],
+     "notes": [
+      {
+       "title": "Three quantities under one name",
+       "html": "Per-attempt rate p; per-goal rate with k tries, 1 − (1 − p)<sup>k</sup>; and the share of goals broken by the best of several attack methods. The formula assumes that tries are independent with the same p for each goal. Goals differ in practice, so the average of 1 − (1 − p<sub>i</sub>)<sup>k</sup> lies below the value at the average p."
+      },
+      {
+       "title": "Correcting the judge",
+       "html": "With sensitivity Se and specificity Sp, the corrected rate is (r + Sp − 1)/(Se + Sp − 1). In the video r = 0.067, Se = 0.90 and Sp = 0.95, which gives 0.017/0.85 = 0.02. Se and Sp come from a sample labelled by people and add their own uncertainty."
+      },
+      {
+       "title": "The rule of three",
+       "html": "With 0 events in n independent trials, the exact 95% upper limit solves (1 − p)<sup>n</sup> = 0.05, so p = 1 − 0.05<sup>1/n</sup> ≈ 3/n. For n = 300 this is 0.99%. To bound a rate below 1 in 10,000 you need about 30,000 clean trials of the same kind."
+      },
+      {
+       "title": "Where the statistics stop",
+       "html": "The bound covers attacks drawn from the same process as the tested ones. A red team is a search, not a random sample, so its result is evidence that problems exist and a weak basis for saying how common they are in ordinary use."
+      }
+     ],
+     "question": "A red team found nothing in 300 tries. Is the model safe?",
+     "takeaway": "An attack success rate belongs to its attacks, its number of tries and its judge.",
+     "references": [
+      "Hanley, J. A., & Lippman-Hand, A. (1983). If nothing goes wrong, is everything all right? JAMA, 249(13), 1743-1745.",
+      "Mazeika, M., et al. (2024). HarmBench: A standardized evaluation framework for automated red teaming and robust refusal. ICML. arXiv:2402.04249.",
+      "Rogan, W. J., & Gladen, B. (1978). Estimating prevalence from the results of a screening test. American Journal of Epidemiology, 107(1), 71-76.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science. aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "governance",
+     "title": "From Measurements to Rules: How a Score Becomes a Decision",
+     "youtube": "97NNrUdews0",
+     "summary": "The rule says 90, the model has 91. Is that enough? Learn to decide on the lower end of the interval, to balance two errors, and to write the rule before the test.",
+     "terms": [
+      "Governance",
+      "Decision rule",
+      "Threshold",
+      "Monitoring"
+     ],
+     "notes": [
+      {
+       "title": "The rule in symbols",
+       "html": "Approve if p̂ − 1.96·√(p̂(1 − p̂)/n) ≥ p<sub>0</sub>. For p̂ = 0.91, n = 400 and p<sub>0</sub> = 0.90 the lower end is 0.882, so the rule is not met. Setting the lower end equal to 0.90 gives n ≈ 3,146 for p = 0.91 and n ≈ 135 for p = 0.94. For a one-sided rule at 5% use 1.645 in place of 1.96, and for small n or p near 1 use a Wilson interval."
+      },
+      {
+       "title": "From costs to a threshold",
+       "html": "Let c<sub>FA</sub> be the cost of a false approval, c<sub>FR</sub> of a false rejection, and π the prior chance that the model is good. Approve when the posterior probability of being good exceeds c<sub>FA</sub>/(c<sub>FA</sub> + c<sub>FR</sub>). If a false approval is nine times worse, you need 90% certainty."
+      },
+      {
+       "title": "Looking more than once",
+       "html": "Testing again until the score passes inflates false approvals. Either fix n in advance or use a sequential design that spends the error budget over the planned looks. The same holds for monthly monitoring: with 200 answers and a true rate of 92%, one month varies by about ±3.8 points."
+      },
+      {
+       "title": "Documents that carry the evidence",
+       "html": "The NIST framework groups the work into govern, map, measure and manage. In the terms of this course: who is responsible, what is the claim and its use, what is the evidence and its error, and what happens next. It is voluntary guidance and does not set numeric thresholds."
+      }
+     ],
+     "question": "The rule says 90. The model has 89.6, after a year of work. What do you do?",
+     "takeaway": "Write the rule before you see the score, and decide on the lower end of the interval.",
+     "references": [
+      "National Institute of Standards and Technology (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). NIST AI 100-1.",
+      "Raji, I. D., et al. (2020). Closing the AI accountability gap: Defining an end-to-end framework for internal algorithmic auditing. FAccT. arXiv:2001.00973.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science. aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "behavior",
+     "title": "A Science of AI Model Behavior: From Anecdotes to Laws",
+     "youtube": "D25e33zSL7w",
+     "summary": "The model knew the answer and gave it up to be agreeable. Learn how to turn a strange example into a measured behavior, with a control group, a dose and a prediction.",
+     "terms": [
+      "Model behavior",
+      "Sycophancy",
+      "Dose and response",
+      "Prediction"
+     ],
+     "notes": [
+      {
+       "title": "The numbers are an example",
+       "html": "The rates of 8, 21 and 34% are invented to show the method. Published studies find that sycophancy exists in several assistants, and its size depends strongly on model, task and wording. Measure your own case before you quote a rate."
+      },
+      {
+       "title": "Effect and error",
+       "html": "With 500 questions per group, the difference of 13 points has a 95% interval of about ±4.3 points (unpaired). Using the same questions in both groups and analysing pairs, as in McNemar's test, usually makes it narrower."
+      },
+      {
+       "title": "A dose–response model",
+       "html": "Fit logit P(change) = α<sub>model</sub> + β<sub>model</sub>·dose + b<sub>question</sub>, with a random effect for the question. α is the general tendency to change, β the sensitivity to social pressure. The doses here are only ordered, so an ordinal or stepwise coding is safer than equal spacing."
+      },
+      {
+       "title": "Limits",
+       "html": "A behavior measured by prompts depends on the prompt sample. Report variation over paraphrases, fix the definition before looking at the answers, and keep the prediction test separate from the data that suggested the law."
+      }
+     ],
+     "question": "A screenshot shows a model being rude. What does it tell you?",
+     "takeaway": "Name a behavior, vary one cause, and predict the next case. That is how anecdotes become science.",
+     "references": [
+      "Rahwan, I., et al. (2019). Machine behaviour. Nature, 568, 477-486.",
+      "Sharma, M., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548.",
+      "Needham, J., et al. (2025). Large language models often know when they are being evaluated. arXiv:2505.23836.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science. aimsbook.org. CC BY-NC 4.0."
+     ]
+    },
+    {
+     "id": "audit",
+     "title": "Auditing an AI Model Step by Step: From Score to Decision",
+     "youtube": "PuX7ATyAYD8",
+     "summary": "Everything together for one real decision: the claim, the rule, the test, the error bars, the risks and what is still unknown, on a single page.",
+     "terms": [
+      "Audit",
+      "Claim",
+      "Evidence",
+      "Decision"
+     ],
+     "notes": [
+      {
+       "title": "The one-page report",
+       "html": "<b>Claim.</b> Model A can write first answers to medication questions from adults, read by a nurse before sending. <b>Rule, fixed in advance.</b> Lower 95% limit above 80%. <b>Evidence.</b> 85% on 400 clinic questions, interval 81.5 to 88.5%; stable on a second day and under rewording; three weeks beside nurses. <b>Risk.</b> 0 of 300 attacks, upper limit 1% for attacks of this kind. <b>Unknown.</b> Emergencies, children, other languages. <b>After release.</b> 200 answers a month, stop line, named person."
+      },
+      {
+       "title": "The argument behind it",
+       "html": "Kane (2013) treats a validation as an argument with a chain of inferences: scoring (the key is right), generalization (another sample would agree), extrapolation (the test predicts the clinic) and decision (acting on it does more good than harm). The chain is as strong as its weakest link, so the next hour of work goes there."
+      },
+      {
+       "title": "Measuring the human step",
+       "html": "To estimate how often reviewers miss errors, place known errors at random among real drafts. With 60 placed errors and 51 caught, the detection rate is 85% with an interval of roughly 74 to 92% (Wilson). Reviewers should know that this happens, and the placed errors must be removed before anything is sent."
+      },
+      {
+       "title": "What this example leaves out",
+       "html": "All numbers are invented to be easy to follow. A real clinical deployment also needs privacy review, legal requirements for medical software, fairness checks across patient groups, and domain experts for the answer key."
+      }
+     ],
+     "question": "Which one sentence of the final report would you check first?",
+     "takeaway": "Do not ask which model is best. Ask which claim you can defend, for which use.",
+     "references": [
+      "Kane, M. T. (2013). Validating the interpretations and uses of test scores. Journal of Educational Measurement, 50(1), 1-73.",
+      "Raji, I. D., et al. (2020). Closing the AI accountability gap. FAccT. arXiv:2001.00973.",
+      "Truong, S. T., & Koyejo, S. AI Measurement Science. aimsbook.org. CC BY-NC 4.0."
+     ]
+    }
+   ]
+  }
+ ]
+}
